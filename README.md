@@ -1,0 +1,88 @@
+# Antiquity Curator
+
+An Elder Scrolls Online addon that puts every antiquity lead you hold in one
+sortable list, so you can see at a glance **which leads to do first**.
+
+The game's Antiquities codex shows leads one zone at a time and hides what they
+pay out. With dozens of leads it is hard to tell which ones are about to run
+out, which are worth the trip, and which you have already dug up enough times
+to finish the codex.
+
+> Status: in development, not yet released on ESOUI.
+
+## Where it lives
+
+- **A Journal tab**, right after Antiquities, in the keyboard UI.
+- **A floating window**, in gamepad mode, when the "Open in the Journal" setting
+  is off, or if a game patch ever stops the tab from being added.
+
+`/curator` (or the keybind) opens whichever applies; `/curator window` always
+opens the window.
+
+## What the list shows
+
+| Column    | What it means | Read from |
+|-----------|---------------|-----------|
+| Antiquity | Name, coloured by quality | `GetAntiquityName`, `GetAntiquityQuality` |
+| Zone      | Where to scry it ("Any zone" for zone 0) | `GetAntiquityZoneId` |
+| Expires   | Time left on the lead: red under 2 days, yellow under 7 (both configurable) | `GetAntiquityLeadTimeRemainingSeconds` |
+| Reward    | Furnishing, treasure (with sell value), mythic, motif, recipe, gear, collectible... For a set fragment, the set's reward and how many fragments you have | `GetAntiquityRewardId`, `GetAntiquitySetRewardId` |
+| Done      | Times recovered against codex entries: `1/3`, `4/3` once past the codex. Green when never dug up, grey once the codex is complete | `GetNumAntiquitiesRecovered`, `GetNumAntiquityLoreEntries` |
+
+Every column sorts. Filters: all leads, scryable in this zone, expiring soon,
+furnishings, treasures, motifs, set fragments, never dug up; plus a free-text
+search.
+
+Hovering a row adds difficulty (in red when your Scrying skill is too low),
+scrying progress once started, codex entries found and, when known, where the
+lead came from. Click a row to track it and open the map; right-click to scry
+or link the reward in chat.
+
+`/curator expiring` lists the leads running out soon in chat.
+
+## Where a lead comes from
+
+The game has no API for this. The addon records the zone you were in each time
+a lead drops (`EVENT_ANTIQUITY_LEAD_ACQUIRED`), so leads picked up after you
+install it show where they were found. `Sources.KNOWN` in `Sources.lua` is the
+place for a hand-made table of specific sources (bosses, fishing, quests); it
+is empty for now.
+
+## Requirements
+
+- [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html),
+  optional, for the settings panel.
+
+## Development
+
+Tests run outside the game with [lupa](https://pypi.org/project/lupa/)
+(`py -3 -m pip install lupa`):
+
+```
+py -3 tests/run.py                 # Classify.lua unit tests
+py -3 tests/check_globals.py       # fails if the addon leaks a global
+py -3 tests/check_localization.py  # every translation matches en.lua
+py -3 install.py                   # copy into live/AddOns
+py -3 package.py                   # build dist/AntiquityCurator-<version>.zip
+```
+
+Layout of `AntiquityCurator/`:
+
+| File | Role |
+|------|------|
+| `Constants.lua` | Namespace, enums, saved-variable defaults |
+| `Classify.lua` | Reward kinds, urgency, codex progress, filters, sort keys. No game API, unit tested |
+| `Model.lua` | Reads leads from the antiquity API into plain entries |
+| `Sources.lua` | Lead-origin log and the (empty) known-sources table |
+| `UI.xml`, `UI.lua` | The list (a `ZO_SortFilterList`), shared by the window and the Journal tab |
+| `Journal.lua` | Adds the Journal tab |
+| `Settings.lua` | LibAddonMenu panel |
+| `AntiquityCurator.lua` | Boot, events, slash commands |
+
+## License
+
+GPL-3.0, see [LICENSE](LICENSE). Copyright (C) 2026 Mounir Lamouri.
+
+This add-on is not created by, affiliated with or sponsored by ZeniMax Media
+Inc. or its affiliates. The Elder Scrolls and related logos are registered
+trademarks or trademarks of ZeniMax Media Inc.
