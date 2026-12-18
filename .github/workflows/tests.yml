@@ -1,0 +1,39 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install lupa
+        run: python -m pip install lupa
+
+      - name: Lua tests
+        run: python tests/run.py
+
+      - name: Every file compiles as Lua 5.1, every XML file is well-formed
+        run: python tests/check_syntax.py
+
+      - name: No globals besides AntiquityCurator
+        run: python tests/check_globals.py
+
+      - name: Translations match English
+        run: python tests/check_localization.py
+
+      - name: Every SI_ACUR_* id used is defined
+        run: python tests/check_strings.py
+
+      - name: Release zip builds
+        run: python package.py --dry-run
