@@ -163,3 +163,104 @@ function Classify.Summarize(entries, now, urgentDays, soonDays)
     end
     return summary
 end
+
+--------------------------------------------------------------------------------
+-- Reminders
+--------------------------------------------------------------------------------
+
+-- Which reminder band a lead is in: very soon (urgent or already expired),
+-- soon, or nil when it is further out than both thresholds.
+function Classify.Band(secondsLeft, urgentDays, soonDays)
+    local urgency = Classify.Urgency(secondsLeft, urgentDays, soonDays)
+    if urgency == ACUR.URGENCY_EXPIRED or urgency == ACUR.URGENCY_URGENT then
+        return ACUR.BAND_VERY_SOON
+    elseif urgency == ACUR.URGENCY_SOON then
+        return ACUR.BAND_SOON
+    end
+    return nil
+end
+
+local function NewCounts(zoneName)
+    return { total = 0, verySoon = 0, soon = 0, zoneName = zoneName }
+end
+
+local function AddToCounts(counts, entry, band)
+    counts.total = counts.total + 1
+    if band == ACUR.BAND_VERY_SOON then
+        counts.verySoon = counts.verySoon + 1
+        -- Only read when verySoon is 1, to name the lead.
+        counts.verySoonName = counts.verySoonName or entry.name
+    elseif band == ACUR.BAND_SOON then
+        counts.soon = counts.soon + 1
+    end
+end
+
+-- Band counts for every held lead, and per zone. Returns
+--   overall = { total, verySoon, soon, verySoonName }
+--   byZone  = { [zoneId] = { total, verySoon, soon, verySoonName, zoneName } }
+-- A lead with zone 0 can be scryed anywhere: it counts overall but in no
+-- zone, or every zone would announce it.
+function Classify.ReminderCounts(entries, now, urgentDays, soonDays)
+    local overall, byZone = NewCounts(), {}
+    for _, entry in ipairs(entries) do
+        local band = Classify.Band(entry.expiresAt - now, urgentDays, soonDays)
+        AddToCounts(overall, entry, band)
+        if entry.zoneId ~= 0 then
+            local zone = byZone[entry.zoneId]
+            if not zone then
+                zone = NewCounts(entry.zoneName)
+                byZone[entry.zoneId] = zone
+            end
+            AddToCounts(zone, entry, band)
+        end
+    end
+    return overall, byZone
+end
+
+-- True when any lead is in either band: the login line has something to say.
+function Classify.HasBandedLeads(counts)
+    return counts ~= nil and (counts.verySoon + counts.soon) > 0
+end
+
+-- Whether arriving in a zone gets a chat line. `counts` is the zone's entry
+-- from ReminderCounts (nil when no lead is there).
+function Classify.ShouldAnnounceZone(counts, enabled, onlyExpiring)
+    if not enabled or not counts or counts.total == 0 then
+        return false
+    end
+    return not onlyExpiring or Classify.HasBandedLeads(counts)
+end
+
+-- The parts of a chat line after its lead count, in order. The soon part is
+-- `short` when it follows a very-soon part: "2 ... very soon, 4 soon".
+function Classify.ReminderClauses(counts)
+    local clauses = {}
+    if counts.verySoon > 0 then
+        clauses[#clauses + 1] = { band = ACUR.BAND_VERY_SOON, count = counts.verySoon, short = false }
+    end
+    if counts.soon > 0 then
+        clauses[#clauses + 1] = { band = ACUR.BAND_SOON, count = counts.soon, short = #clauses > 0 }
+    end
+    return clauses
+end
+
+-- How a centre-screen warning reads: nil when no lead is very soon, the lead
+-- by name when there is one, a count when there are several.
+function Classify.WarningShape(counts)
+    if not counts or counts.verySoon == 0 then
+        return nil
+    elseif counts.verySoon == 1 then
+        return ACUR.WARNING_ONE
+    end
+    return ACUR.WARNING_COUNT
+end
+
+-- Whether the first activation of a UI load starts a new reminder session, or
+-- continues the one started at `startedAt` (a /reloadui shortly after login).
+function Classify.IsNewReminderSession(now, startedAt, gapSeconds)
+    if not startedAt or startedAt <= 0 then
+        return true
+    end
+    local elapsed = now - startedAt
+    return elapsed < 0 or elapsed >= gapSeconds
+end

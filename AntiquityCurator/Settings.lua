@@ -50,6 +50,42 @@ function Settings.Initialize()
             default = defaults.soonDays,
         },
 
+        -- The two sliders above set the reminders' "very soon" and "soon" bands.
+        { type = "header", name = GetString(SI_ACUR_SET_REMINDERS) },
+        {
+            type = "checkbox",
+            name = GetString(SI_ACUR_SET_REMIND_LOGIN),
+            tooltip = GetString(SI_ACUR_SET_REMIND_LOGIN_TT),
+            getFunc = function() return db.remindLoginChat end,
+            setFunc = function(value) db.remindLoginChat = value end,
+            default = defaults.remindLoginChat,
+        },
+        {
+            type = "checkbox",
+            name = GetString(SI_ACUR_SET_REMIND_ZONE),
+            tooltip = GetString(SI_ACUR_SET_REMIND_ZONE_TT),
+            getFunc = function() return db.remindZoneChat end,
+            setFunc = function(value) db.remindZoneChat = value end,
+            default = defaults.remindZoneChat,
+        },
+        {
+            type = "checkbox",
+            name = GetString(SI_ACUR_SET_REMIND_ZONE_ONLY),
+            tooltip = GetString(SI_ACUR_SET_REMIND_ZONE_ONLY_TT),
+            getFunc = function() return db.remindZoneOnlyExpiring end,
+            setFunc = function(value) db.remindZoneOnlyExpiring = value end,
+            disabled = function() return not db.remindZoneChat end,
+            default = defaults.remindZoneOnlyExpiring,
+        },
+        {
+            type = "checkbox",
+            name = GetString(SI_ACUR_SET_REMIND_CENTER),
+            tooltip = GetString(SI_ACUR_SET_REMIND_CENTER_TT),
+            getFunc = function() return db.remindCenterScreen end,
+            setFunc = function(value) db.remindCenterScreen = value end,
+            default = defaults.remindCenterScreen,
+        },
+
         { type = "header", name = GetString(SI_ACUR_SET_WINDOW) },
         {
             type = "checkbox",

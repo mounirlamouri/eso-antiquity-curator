@@ -40,6 +40,33 @@ or link the reward in chat.
 
 `/curator expiring` lists the leads running out soon in chat.
 
+## Reminders
+
+Reminders never give hours. They speak of two bands, set by the same two
+sliders that colour the Expires column: leads under the "Very soon/urgent"
+threshold (2 days by default, expired leads included) expire **very soon**, in
+red; leads under the "Soon" threshold (7 days) expire **soon**, in yellow.
+Leads further out only count in totals.
+
+- **At login**, one chat line when any lead is in either band:
+  "Antiquity Curator: 2 leads expiring very soon, 4 soon. Type /curator to see
+  your leads." Nothing when both bands are empty. A `/reloadui` within 30
+  minutes of the session starting does not repeat it.
+- **On arriving in a zone** where you hold leads, one chat line: "Glenumbra: 3
+  leads, 1 expiring very soon, 1 soon". The zone you log in to gets its line
+  right after the login line. Each zone speaks once per session, so wayshrine
+  hops, delves and subzones do not repeat it. Leads scryable in any zone are
+  left out of zone lines, or every zone would announce them.
+- **A centre-screen warning**, through the game's own announcement queue, only
+  for leads expiring very soon: "2 leads expire very soon" at login (the lead's
+  name when there is one), "Glenumbra: Breton Well expires very soon" on
+  arriving in a zone. After a loading screen it waits a few seconds so it is
+  not shown behind it.
+
+Settings, under "Reminders": chat at login (on), chat on arriving in a zone
+(on), only zones with leads expiring soon (off), centre-screen warning for
+leads expiring very soon (on).
+
 ## Where a lead comes from
 
 The game has no API for this. The addon records the zone you were in each time
@@ -77,11 +104,12 @@ Layout of `AntiquityCurator/`:
 | File | Role |
 |------|------|
 | `Constants.lua` | Namespace, enums, saved-variable defaults |
-| `Classify.lua` | Reward kinds, urgency, codex progress, filters, sort keys. No game API, unit tested |
+| `Classify.lua` | Reward kinds, urgency, codex progress, filters, sort keys, reminder bands and message shapes. No game API, unit tested |
 | `Model.lua` | Reads leads from the antiquity API into plain entries |
 | `Sources.lua` | Lead-origin log and the (empty) known-sources table |
 | `UI.xml`, `UI.lua` | The list (a `ZO_SortFilterList`), shared by the window and the Journal tab |
 | `Journal.lua` | Adds the Journal tab |
+| `Reminders.lua` | Login and zone-arrival reminders in chat and centre screen |
 | `Settings.lua` | LibAddonMenu panel |
 | `AntiquityCurator.lua` | Boot, events, slash commands |
 

@@ -24,6 +24,22 @@ ACUR.URGENCY_URGENT  = 1   -- inside the "urgent" window (default 2 days)
 ACUR.URGENCY_SOON    = 2   -- inside the "soon" window (default 7 days)
 ACUR.URGENCY_OK      = 3
 
+-- The two bands reminders talk about. They never give hours: "very soon" is
+-- the urgent window (expired leads included), "soon" the soon window.
+ACUR.BAND_VERY_SOON = "verySoon"
+ACUR.BAND_SOON      = "soon"
+
+-- How a centre-screen warning names its very-soon leads.
+ACUR.WARNING_ONE   = "one"     -- exactly one: by name
+ACUR.WARNING_COUNT = "count"   -- several: how many
+
+-- A /reloadui or relog this soon after a session started continues it: no
+-- second login reminder, and zones already announced stay quiet.
+ACUR.REMINDER_SESSION_GAP = 30 * 60
+-- The login warning waits this long after activation, so it is not shown
+-- while the loading screen is still fading out.
+ACUR.REMINDER_WARNING_DELAY_MS = 4000
+
 -- How far digging an antiquity has got towards its codex entries. Each
 -- recovery unlocks the next entry, so recovered / entries is the progress.
 ACUR.CODEX_NEW      = "new"       -- never recovered
@@ -71,6 +87,15 @@ ACUR.defaults = {
     lastFilter   = ACUR.FILTER_ALL,
     sortKey      = "expiresAt",
     sortAscending = true,
+
+    -- Reminders (Reminders.lua)
+    remindLoginChat        = true,   -- chat line at login
+    remindZoneChat         = true,   -- chat line on arriving in a zone with leads
+    remindZoneOnlyExpiring = false,  -- ...only when one of them is in a band
+    remindCenterScreen     = true,   -- centre-screen warning for very-soon leads
+    -- When the current reminder session started and which zones it has
+    -- announced, so a /reloadui does not repeat them: { startedAt, zones = { [zoneId] = true } }.
+    reminderSession = { startedAt = 0, zones = {} },
 
     -- Where the player was when each lead dropped, since the game keeps no
     -- record of it: [antiquityId] = { zoneId = n, at = timestamp }.
