@@ -60,11 +60,17 @@ Tests run outside the game with [lupa](https://pypi.org/project/lupa/)
 
 ```
 py -3 tests/run.py                 # Classify.lua unit tests
+py -3 tests/check_syntax.py        # every .lua compiles as Lua 5.1, every .xml parses
 py -3 tests/check_globals.py       # fails if the addon leaks a global
 py -3 tests/check_localization.py  # every translation matches en.lua
+py -3 tests/check_strings.py       # every SI_ACUR_* id used is defined in en.lua
+py -3 package.py --dry-run         # fails if the manifest lists a missing file
 py -3 install.py                   # copy into live/AddOns
 py -3 package.py                   # build dist/AntiquityCurator-<version>.zip
 ```
+
+GitHub Actions runs the five `tests/` scripts and `package.py --dry-run` on
+every push and pull request (`.github/workflows/tests.yml`).
 
 Layout of `AntiquityCurator/`:
 
