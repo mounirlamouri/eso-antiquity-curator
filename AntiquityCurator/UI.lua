@@ -47,6 +47,9 @@ local window, windowView, journalView
 --------------------------------------------------------------------------------
 
 local function ExpiresText(entry, now)
+    if entry.noExpiry then
+        return ACUR.COLOR.dim .. GetString(SI_ACUR_NO_EXPIRY) .. ACUR.COLOR.r
+    end
     local secondsLeft = entry.expiresAt - now
     local urgency = ACUR.Classify.Urgency(secondsLeft, ACUR.db.urgentDays, ACUR.db.soonDays)
     if urgency == ACUR.URGENCY_EXPIRED then

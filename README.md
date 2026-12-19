@@ -25,7 +25,7 @@ opens the window.
 |-----------|---------------|-----------|
 | Antiquity | Name, coloured by quality | `GetAntiquityName`, `GetAntiquityQuality` |
 | Zone      | Where to scry it ("Any zone" for zone 0) | `GetAntiquityZoneId` |
-| Expires   | Time left on the lead: red under 2 days, yellow under 7 (both configurable) | `GetAntiquityLeadTimeRemainingSeconds` |
+| Expires   | Time left on the lead: red under 2 days, yellow under 7 (both configurable). "No expiry" for a lead the game gives no time limit, which reminders ignore | `GetAntiquityLeadTimeRemainingSeconds` |
 | Reward    | Furnishing, treasure (with sell value), mythic, motif, recipe, gear, collectible... For a set fragment, the set's reward and how many fragments you have | `GetAntiquityRewardId`, `GetAntiquitySetRewardId` |
 | Done      | Times recovered against codex entries: `1/3`, `4/3` once past the codex. Green when never dug up, grey once the codex is complete | `GetNumAntiquitiesRecovered`, `GetNumAntiquityLoreEntries` |
 

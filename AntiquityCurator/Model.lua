@@ -139,7 +139,7 @@ local function BuildEntry(antiquityId, now)
         entry[key] = value
     end
 
-    entry.expiresAt    = now + GetAntiquityLeadTimeRemainingSeconds(antiquityId)
+    entry.expiresAt, entry.noExpiry = ACUR.Classify.ExpiresAt(now, GetAntiquityLeadTimeRemainingSeconds(antiquityId))
     entry.numRecovered = GetNumAntiquitiesRecovered(antiquityId)
     entry.difficulty   = GetAntiquityDifficulty(antiquityId)
     entry.skillTooLow  = not MeetsAntiquitySkillRequirementsForScrying(antiquityId)

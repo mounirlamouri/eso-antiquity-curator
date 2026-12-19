@@ -141,6 +141,51 @@ do
     checkEqual("soon", summary.soon, 1)
 end
 
+print("\nleads with no expiry")
+do
+    -- The game returns 0 from GetAntiquityLeadTimeRemainingSeconds for a lead
+    -- that never expires; it used to show as Expired and would have become a
+    -- "very soon" reminder at every login.
+    local now = 1000000
+    local expiresAt, noExpiry = Classify.ExpiresAt(now, 0)
+    checkEqual("0 seconds left never expires", expiresAt, math.huge)
+    checkEqual("0 seconds left is flagged", noExpiry, true)
+    checkEqual("negative seconds left never expires", (Classify.ExpiresAt(now, -3)), math.huge)
+    checkEqual("nil seconds left never expires", (Classify.ExpiresAt(now, nil)), math.huge)
+    local realAt, realFlag = Classify.ExpiresAt(now, 3 * DAY)
+    checkEqual("a real time left adds to now", realAt, now + 3 * DAY)
+    checkEqual("a real time left is not flagged", realFlag, false)
+
+    local secondsLeft = expiresAt - now
+    checkEqual("infinite time left is OK", Classify.Urgency(secondsLeft, 2, 7), ACUR.URGENCY_OK)
+    checkEqual("infinite time left has no band", Classify.Band(secondsLeft, 2, 7), nil)
+    checkEqual("a real lead that ran out is still expired", Classify.Urgency(realAt - (now + 4 * DAY), 2, 7), ACUR.URGENCY_EXPIRED)
+
+    local never = { name = "Eternal", zoneId = 3, zoneName = "Glenumbra", expiresAt = expiresAt, noExpiry = true }
+    local soon = { name = "Soon", zoneId = 3, zoneName = "Glenumbra", expiresAt = now + 4 * DAY }
+    local overall, byZone = Classify.ReminderCounts({ never, soon }, now, 2, 7)
+    checkEqual("no-expiry lead counts in the total", overall.total, 2)
+    checkEqual("no-expiry lead is not very soon", overall.verySoon, 0)
+    checkEqual("only the real lead is soon", overall.soon, 1)
+    checkEqual("no-expiry lead counts in its zone's total", byZone[3].total, 2)
+    checkEqual("no-expiry lead is in no zone band", byZone[3].verySoon, 0)
+
+    local summary = Classify.Summarize({ never }, now, 2, 7)
+    checkEqual("summary: total", summary.total, 1)
+    checkEqual("summary: not urgent", summary.urgent, 0)
+    checkEqual("summary: not soon", summary.soon, 0)
+
+    check("expiring filter drops it",
+        not Classify.PassesFilter(never, ACUR.FILTER_EXPIRING, { zoneId = 3, soonDays = 7, now = now }))
+
+    -- What ZO_TableOrderingFunction does with isNumeric expiresAt: compare
+    -- with < and >, and on neither go to the tiebreaker (name).
+    check("sorts after any real time", soon.expiresAt < never.expiresAt and not (never.expiresAt < soon.expiresAt))
+    check("two no-expiry leads tie, so the tiebreaker decides",
+        not (math.huge < math.huge) and not (math.huge > math.huge))
+    check("expiresAt stays a number for the sort", type(tonumber(never.expiresAt)) == "number")
+end
+
 print("\nreminder bands")
 do
     checkEqual("expired is very soon", Classify.Band(-5, 2, 7), ACUR.BAND_VERY_SOON)

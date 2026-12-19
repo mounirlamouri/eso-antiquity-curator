@@ -93,6 +93,21 @@ end
 -- Urgency
 --------------------------------------------------------------------------------
 
+-- When a lead runs out, from GetAntiquityLeadTimeRemainingSeconds read at
+-- `now`. The game returns 0 for a lead that never expires and hides its expiry
+-- line then (antiquityjournal_keyboard.lua, antiquitymanager.lua), so 0 or less
+-- means never: expiresAt is math.huge, which sorts after every real time
+-- ascending and leaves math.huge - now infinite, so Urgency says OK.
+-- Returns expiresAt, noExpiry.
+function Classify.ExpiresAt(now, secondsRemaining)
+    if not secondsRemaining or secondsRemaining <= 0 then
+        return math.huge, true
+    end
+    return now + secondsRemaining, false
+end
+
+-- `secondsLeft` is expiresAt - now: 0 or less once a lead with a real expiry
+-- time has run out while the list is open, infinite for one that never expires.
 function Classify.Urgency(secondsLeft, urgentDays, soonDays)
     if not secondsLeft or secondsLeft <= 0 then
         return ACUR.URGENCY_EXPIRED

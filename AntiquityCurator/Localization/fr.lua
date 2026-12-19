@@ -17,6 +17,7 @@ ZO_CreateStringId("SI_ACUR_COL_DONE", "Faites")
 -- Cells
 ZO_CreateStringId("SI_ACUR_ANY_ZONE", "Toutes zones")
 ZO_CreateStringId("SI_ACUR_EXPIRED", "Expirée")
+ZO_CreateStringId("SI_ACUR_NO_EXPIRY", "Sans expiration")
 ZO_CreateStringId("SI_ACUR_CODEX_PROGRESS", "<<1>>/<<2>>")
 ZO_CreateStringId("SI_ACUR_GOLD", "<<1>> or")
 ZO_CreateStringId("SI_ACUR_FRAGMENT_OF", "<<3>> <<1>>/<<2>>")
