@@ -19,6 +19,7 @@ Sources.lua
 UI.xml
 UI.lua
 Journal.lua
+Reminders.lua
 Settings.lua
 AntiquityCurator.lua
 Bindings.xml
