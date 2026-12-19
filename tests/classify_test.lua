@@ -282,6 +282,32 @@ do
     checkEqual("two: a count", Classify.WarningShape({ verySoon = 2, soon = 0 }), ACUR.WARNING_COUNT)
 end
 
+print("\nlogin warning vs login zone warning")
+do
+    local overall = { total = 5, verySoon = 2, soon = 1 }
+    check("zone holds every very-soon lead: zone warning covers it",
+        Classify.ZoneWarningCoversLogin(overall, { total = 3, verySoon = 2, soon = 0 }))
+    check("one very-soon lead, in the login zone",
+        Classify.ZoneWarningCoversLogin({ total = 1, verySoon = 1, soon = 0 }, { total = 1, verySoon = 1, soon = 0 }))
+    check("zone holds only some: both warnings",
+        not Classify.ZoneWarningCoversLogin(overall, { total = 3, verySoon = 1, soon = 0 }))
+    check("zone has no very-soon lead: login warning",
+        not Classify.ZoneWarningCoversLogin(overall, { total = 3, verySoon = 0, soon = 1 }))
+    check("no leads in the login zone: login warning", not Classify.ZoneWarningCoversLogin(overall, nil))
+    check("nothing very soon anywhere: nothing to cover",
+        not Classify.ZoneWarningCoversLogin({ total = 2, verySoon = 0, soon = 0 }, { total = 2, verySoon = 0, soon = 0 }))
+
+    -- End to end on counts: every very-soon lead in Glenumbra, one elsewhere only soon.
+    local now = 0
+    local overallCounts, byZone = Classify.ReminderCounts({
+        { name = "Breton Well", zoneId = 3,  zoneName = "Glenumbra",  expiresAt = DAY },
+        { name = "Urn",         zoneId = 19, zoneName = "Stormhaven", expiresAt = 5 * DAY },
+        { name = "Rune",        zoneId = 0,  zoneName = "Any zone",   expiresAt = 3 * DAY },
+    }, now, 2, 7)
+    check("login in Glenumbra: only the zone warning", Classify.ZoneWarningCoversLogin(overallCounts, byZone[3]))
+    check("login in Stormhaven: the login warning", not Classify.ZoneWarningCoversLogin(overallCounts, byZone[19]))
+end
+
 print("\nreminder session")
 do
     local gap = ACUR.REMINDER_SESSION_GAP

@@ -93,14 +93,16 @@ local function BuildCounts()
     return Classify.ReminderCounts(ACUR.Model.BuildLeads(), GetTimeStamp(), db.urgentDays, db.soonDays)
 end
 
-local function RemindAtLogin(overall)
+-- `zoneCounts`: the leads of the zone you log in to, whose own warning
+-- RemindForZone queues right after this one.
+local function RemindAtLogin(overall, zoneCounts)
     local db = ACUR.db
     if db.remindLoginChat and Classify.HasBandedLeads(overall) then
         local clauses = ZO_GenerateCommaSeparatedListWithoutAnd(ClauseTexts(overall, SI_ACUR_REMIND_LOGIN_CLAUSE))
         Say(zo_strformat(SI_ACUR_REMIND_LOGIN, GetString(SI_ACUR_TITLE), clauses))
     end
 
-    if db.remindCenterScreen then
+    if db.remindCenterScreen and not Classify.ZoneWarningCoversLogin(overall, zoneCounts) then
         local shape = Classify.WarningShape(overall)
         if shape == ACUR.WARNING_ONE then
             Warn(zo_strformat(SI_ACUR_WARN_ONE, overall.verySoonName, BandText(ACUR.BAND_VERY_SOON)), true)
@@ -174,7 +176,9 @@ local function OnPlayerActivated()
             ZO_ClearTable(session.zones)
             local overall
             overall, byZone = BuildCounts()
-            RemindAtLogin(overall)
+            -- The zone's warning follows below: it cannot have been announced
+            -- (the session's zones were just cleared) nor looked at yet.
+            RemindAtLogin(overall, byZone[ACUR.Model.CurrentZoneId()])
         end
     end
 

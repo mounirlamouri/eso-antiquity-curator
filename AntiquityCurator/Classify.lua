@@ -270,6 +270,17 @@ function Classify.WarningShape(counts)
     return ACUR.WARNING_COUNT
 end
 
+-- At login, whether the centre-screen warning for the zone you log in to
+-- already covers every very-soon lead. Then the login warning ("1 lead
+-- expires very soon") would only repeat it, and the zone one ("Glenumbra:
+-- Breton Well expires very soon") says more, so the login one is skipped.
+-- `zoneCounts` is the login zone's entry from ReminderCounts, or nil.
+function Classify.ZoneWarningCoversLogin(overall, zoneCounts)
+    return zoneCounts ~= nil
+        and zoneCounts.verySoon > 0
+        and zoneCounts.verySoon == overall.verySoon
+end
+
 -- Whether the first activation of a UI load starts a new reminder session, or
 -- continues the one started at `startedAt` (a /reloadui shortly after login).
 function Classify.IsNewReminderSession(now, startedAt, gapSeconds)
