@@ -18,8 +18,6 @@ local Classify = ACUR.Classify
 local isActive = false        -- between EVENT_PLAYER_ACTIVATED and EVENT_PLAYER_DEACTIVATED
 local sessionChecked = false  -- the first activation of this UI load has run
 local lastZoneId = nil        -- zone last looked at, so subzone changes cost nothing
-local pendingWarnings = {}    -- centre-screen texts waiting for the loading screen to clear
-local warningsScheduled = false
 
 --------------------------------------------------------------------------------
 -- Text
@@ -44,7 +42,7 @@ local function ClauseTexts(counts, longFormat)
     return texts
 end
 
-local function Say(text)
+local function ShowChat(text)
     CHAT_ROUTER:AddSystemMessage(text)
 end
 
@@ -58,27 +56,50 @@ local function ShowWarning(text)
     CENTER_SCREEN_ANNOUNCE:AddMessageWithParams(messageParams)
 end
 
-local function FlushWarnings()
-    warningsScheduled = false
-    -- Another loading screen started meanwhile: wait for the next activation.
-    if not isActive then return end
-    for _, text in ipairs(pendingWarnings) do
-        ShowWarning(text)
+-- Texts produced during an activation wait `delayMs`, then `show` runs on
+-- each in order. Kept for the next activation if another loading screen
+-- started meanwhile.
+local function NewDelayedQueue(delayMs, show)
+    local queue = { items = {}, scheduled = false }
+
+    local function Flush()
+        queue.scheduled = false
+        if not isActive then return end
+        for _, text in ipairs(queue.items) do
+            show(text)
+        end
+        ZO_ClearTable(queue.items)
     end
-    ZO_ClearTable(pendingWarnings)
+
+    function queue.Add(text)
+        table.insert(queue.items, text)
+    end
+
+    function queue.Schedule()
+        if queue.scheduled or #queue.items == 0 then return end
+        queue.scheduled = true
+        zo_callLater(Flush, delayMs)
+    end
+
+    return queue
 end
 
-local function ScheduleWarnings()
-    if warningsScheduled or #pendingWarnings == 0 then return end
-    warningsScheduled = true
-    zo_callLater(FlushWarnings, ACUR.REMINDER_WARNING_DELAY_MS)
+local chatQueue = NewDelayedQueue(ACUR.REMINDER_CHAT_DELAY_MS, ShowChat)
+local warningQueue = NewDelayedQueue(ACUR.REMINDER_WARNING_DELAY_MS, ShowWarning)
+
+-- `afterLoading`: the text comes from an activation, so it waits (see the
+-- delays in Constants.lua); otherwise (walking into a zone) it shows at once.
+local function Say(text, afterLoading)
+    if afterLoading then
+        chatQueue.Add(text)
+    else
+        ShowChat(text)
+    end
 end
 
--- `afterLoading`: the warning comes from an activation, so it waits a few
--- seconds; otherwise (walking into a zone) it shows at once.
 local function Warn(text, afterLoading)
     if afterLoading then
-        table.insert(pendingWarnings, text)
+        warningQueue.Add(text)
     else
         ShowWarning(text)
     end
@@ -99,7 +120,7 @@ local function RemindAtLogin(overall, zoneCounts)
     local db = ACUR.db
     if db.remindLoginChat and Classify.HasBandedLeads(overall) then
         local clauses = ZO_GenerateCommaSeparatedListWithoutAnd(ClauseTexts(overall, SI_ACUR_REMIND_LOGIN_CLAUSE))
-        Say(zo_strformat(SI_ACUR_REMIND_LOGIN, GetString(SI_ACUR_TITLE), clauses))
+        Say(zo_strformat(SI_ACUR_REMIND_LOGIN, GetString(SI_ACUR_TITLE), clauses), true)
     end
 
     if db.remindCenterScreen and not Classify.ZoneWarningCoversLogin(overall, zoneCounts) then
@@ -137,7 +158,7 @@ local function RemindForZone(byZone, afterLoading)
         for _, text in ipairs(ClauseTexts(counts, SI_ACUR_REMIND_ZONE_CLAUSE)) do
             parts[#parts + 1] = text
         end
-        Say(ZO_GenerateCommaSeparatedListWithoutAnd(parts))
+        Say(ZO_GenerateCommaSeparatedListWithoutAnd(parts), afterLoading)
         spoke = true
     end
 
@@ -184,7 +205,8 @@ local function OnPlayerActivated()
 
     -- After the login line, so the zone you log in to comes second.
     RemindForZone(byZone, true)
-    ScheduleWarnings()
+    chatQueue.Schedule()
+    warningQueue.Schedule()
 end
 
 local function OnPlayerDeactivated()

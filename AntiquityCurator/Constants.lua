@@ -36,8 +36,13 @@ ACUR.WARNING_COUNT = "count"   -- several: how many
 -- A /reloadui or relog this soon after a session started continues it: no
 -- second login reminder, and zones already announced stay quiet.
 ACUR.REMINDER_SESSION_GAP = 30 * 60
--- The login warning waits this long after activation, so it is not shown
--- while the loading screen is still fading out.
+-- Chat lines wait this long after an activation. On the first one the game
+-- builds its chat windows in its own EVENT_PLAYER_ACTIVATED handler
+-- (SharedChatSystem:InitializeSharedEvents), and a message sent before that
+-- finds no window and is dropped without an error.
+ACUR.REMINDER_CHAT_DELAY_MS = 1000
+-- Centre-screen warnings wait this long after an activation, so they are not
+-- shown while the loading screen is still fading out.
 ACUR.REMINDER_WARNING_DELAY_MS = 4000
 
 -- How far digging an antiquity has got towards its codex entries. Each
