@@ -175,17 +175,7 @@ local function CheckLogin()
 
     if not firstCheckAt then
         firstCheckAt = now
-        if Classify.IsReminderDue(now, session.startedAt, ACUR.REMINDER_SESSION_GAP) then
-            session.startedAt = now
-            ZO_ClearTable(session.zones)
-        end
     elseif now - firstCheckAt > ACUR.REMINDER_LOGIN_RETRY_SECONDS then
-        loginPending = false
-        return nil
-    end
-
-    if not Classify.IsReminderDue(now, session.loginShownAt, ACUR.REMINDER_SESSION_GAP) then
-        Log("login reminder skipped: last shown %d seconds ago", now - session.loginShownAt)
         loginPending = false
         return nil
     end
@@ -196,7 +186,7 @@ local function CheckLogin()
     local zoneId = ACUR.Model.CurrentZoneId()
     local zoneCounts = not session.zones[zoneId] and byZone[zoneId] or nil
     if RemindAtLogin(overall, zoneCounts) then
-        session.loginShownAt = now
+        session.loginShown = true
         loginPending = false
     end
     return byZone
@@ -249,7 +239,29 @@ local function OnAntiquitiesUpdated()
     end
 end
 
+-- Tells a login from a /reloadui, which continues the session it interrupts.
+-- The API documents nothing that says which one a UI load is, so note the
+-- reload as it is called.
+local function StartOrContinueSession()
+    local db = ACUR.db
+    if Classify.IsReload(GetTimeStamp(), db.reminderSession.reloadAt, ACUR.RELOAD_MAX_SECONDS) then
+        loginPending = not db.reminderSession.loginShown
+        Log("UI reload: login reminder %s", loginPending and "still to show" or "already shown")
+    else
+        db.reminderSession = { loginShown = false, zones = {} }
+        Log("login")
+    end
+    db.reminderSession.reloadAt = 0
+
+    -- Saved variables are written after this, as the UI unloads.
+    ZO_PreHook("ReloadUI", function()
+        db.reminderSession.reloadAt = GetTimeStamp()
+    end)
+end
+
 function Reminders.Initialize()
+    StartOrContinueSession()
+
     local name = ACUR.name .. "Reminders"
     EVENT_MANAGER:RegisterForEvent(name, EVENT_PLAYER_ACTIVATED, OnPlayerActivated)
     EVENT_MANAGER:RegisterForEvent(name, EVENT_PLAYER_DEACTIVATED, OnPlayerDeactivated)

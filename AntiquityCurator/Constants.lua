@@ -33,10 +33,11 @@ ACUR.BAND_SOON      = "soon"
 ACUR.WARNING_ONE   = "one"     -- exactly one: by name
 ACUR.WARNING_COUNT = "count"   -- several: how many
 
--- The login reminder is not repeated this soon after it was last shown, and
--- zones already announced stay quiet this long after the session started, so a
--- /reloadui does not say everything again.
-ACUR.REMINDER_SESSION_GAP = 30 * 60
+-- A /reloadui repeats no reminder; a login always reminds. The addon notes the
+-- time when ReloadUI is called, and a UI load within this many seconds of it is
+-- that reload. The limit is for a crash after a reload, which leaves the note
+-- behind for the next login.
+ACUR.RELOAD_MAX_SECONDS = 2 * 60
 -- After a loading screen, leads are read and reminders sent this much later.
 -- During the first activation the chat windows may not exist yet, the loading
 -- screen is still up, and lead timers may still read 0.
@@ -98,10 +99,10 @@ ACUR.defaults = {
     remindZoneChat         = true,   -- chat line on arriving in a zone with leads
     remindZoneOnlyExpiring = false,  -- ...only when one of them is in a band
     remindCenterScreen     = true,   -- centre-screen warning for very-soon leads
-    -- Kept so a /reloadui does not repeat reminders: when the session started
-    -- and the zones announced since ({ [zoneId] = true }), and when the login
-    -- reminder was last really shown.
-    reminderSession = { startedAt = 0, loginShownAt = 0, zones = {} },
+    -- Kept so a /reloadui does not repeat reminders, cleared at each login: when
+    -- ReloadUI was called, whether the login reminder was shown, and the zones
+    -- announced ({ [zoneId] = true }).
+    reminderSession = { reloadAt = 0, loginShown = false, zones = {} },
 
     -- Where the player was when each lead dropped, since the game keeps no
     -- record of it: [antiquityId] = { zoneId = n, at = timestamp }.

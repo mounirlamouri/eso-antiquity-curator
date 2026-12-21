@@ -39,7 +39,10 @@ end
 function ZO_GenerateCommaSeparatedListWithoutAnd(list) return table.concat(list, ", ") end
 -- Nearest whole day, so the minutes that pass in a test do not show.
 function ZO_FormatTimeLargestTwo(seconds) return string.format("%.0fd", seconds / (24 * 60 * 60)) end
-function ZO_ClearTable(t) for key in pairs(t) do t[key] = nil end end
+function ZO_PreHook(name, hook)
+    local original = _G[name]
+    _G[name] = function(...) if not hook(...) then return original(...) end end
+end
 
 local sent, logged = {}, {}
 local function Plain(text) return (text:gsub("|c%x%x%x%x%x%x", ""):gsub("|r", "")) end
@@ -91,14 +94,21 @@ local function NewDb()
     ACUR.db = {
         urgentDays = 2, soonDays = 7,
         remindLoginChat = true, remindZoneChat = true, remindZoneOnlyExpiring = false, remindCenterScreen = true,
-        reminderSession = { startedAt = 0, loginShownAt = 0, zones = {} },
+        reminderSession = { reloadAt = 0, loginShown = false, zones = {} },
     }
 end
 
-local function LoadUI() -- a login or a /reloadui: fresh Lua state, same saved variables
+local function LoadUI() -- a login: fresh Lua state, same saved variables
     handlers, timers = {}, {}
+    ReloadUI = function() end
     LoadAddonFile("Reminders.lua")
     ACUR.Reminders.Initialize()
+end
+
+local function Reload()
+    ReloadUI("ingame")
+    now = now + 20
+    LoadUI()
 end
 
 local function RunTimers()
@@ -138,22 +148,32 @@ do
     RunTimers()
     checkSent("a soon lead gets the login line once chat exists", Take(), { LOGIN_SOON })
     checkSent("the log says what was read and sent", logged, {
+        "login",
         "1 leads: 0 very soon (2 days), 1 soon (7 days), 0 with no timer",
         "chat: Antiquity Curator: 1 lead expiring |cE8C15Asoon|r (in 5d). Type /curator to see your leads.",
     })
 
     now = now + 10 * 60
+    Reload(); Activate(); RunTimers()
+    checkSent("a /reloadui does not repeat it", Take(), {})
+    now = now + 2 * 60 * 60
+    Reload(); Activate(); RunTimers()
+    checkSent("nor does a second one, hours later", Take(), {})
+
+    -- Regression: logging out and back in within 30 minutes said nothing.
+    now = now + 60
     LoadUI(); Activate(); RunTimers()
-    checkSent("a reload 10 minutes later does not repeat it", Take(), {})
-    now = now + 25 * 60
+    checkSent("logging back in a minute later does", Take(), { LOGIN_SOON })
+
+    ReloadUI("ingame")
+    now = now + ACUR.RELOAD_MAX_SECONDS + 1
     LoadUI(); Activate(); RunTimers()
-    checkSent("a reload 35 minutes after it was shown does", Take(), { LOGIN_SOON })
+    checkSent("so does a login after a reload that crashed", Take(), { LOGIN_SOON })
 end
 
 print("\nreminders: a login that said nothing")
 do
-    -- Regression: the 30 minutes ran from the session start, so a login that
-    -- showed nothing kept the next reloads silent too.
+    -- Regression: a login that showed nothing kept the next reloads silent too.
     NewDb(); LoadUI()
     zone = 3
     leads = {}
@@ -161,7 +181,7 @@ do
     checkSent("no leads, nothing sent", Take(), {})
     leads = { Lead("Coin", 19, "Stormhaven", 5) }
     now = now + 5 * 60
-    LoadUI(); Activate(); RunTimers()
+    Reload(); Activate(); RunTimers()
     checkSent("a reload 5 minutes later still reminds", Take(), { LOGIN_SOON })
 end
 
@@ -212,6 +232,8 @@ do
     })
     Travel(3)
     checkSent("a zone speaks once per session", Take(), {})
+    Reload(); Activate(); RunTimers()
+    checkSent("also after a /reloadui", Take(), {})
     ACUR.db.remindZoneOnlyExpiring = true
     Travel(20)
     checkSent("only-expiring skips a zone with no banded lead", Take(), {})
@@ -226,6 +248,17 @@ do
     })
     handlers[EVENT_ANTIQUITIES_UPDATED](); RunTimers()
     checkSent("and the login warning does not follow later", Take(), {})
+end
+
+print("\nreminders: zones after logging back in")
+do
+    NewDb(); LoadUI()
+    zone = 3
+    leads = { Lead("Pot", 3, "Glenumbra", 20) }
+    Activate(); RunTimers()
+    checkSent("the zone line", Take(), { "chat: Glenumbra: 1 lead" })
+    LoadUI(); Activate(); RunTimers()
+    checkSent("again after logging back in", Take(), { "chat: Glenumbra: 1 lead" })
 end
 
 print("\nreminders: a second loading screen before the check")

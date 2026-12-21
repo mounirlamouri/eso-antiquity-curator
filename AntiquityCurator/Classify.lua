@@ -288,13 +288,13 @@ function Classify.ZoneWarningCoversLogin(overall, zoneCounts)
         and zoneCounts.verySoon == overall.verySoon
 end
 
--- Whether something last done at `at` (session started, login reminder shown)
--- is long enough ago to do again. Never done, or a clock that moved back,
--- counts as long ago.
-function Classify.IsReminderDue(now, at, gapSeconds)
-    if not at or at <= 0 then
-        return true
+-- Whether a UI load at `now` is the /reloadui called at `reloadAt` (0 when
+-- there was none) rather than a login. When in doubt it is a login: better a
+-- reminder twice than none.
+function Classify.IsReload(now, reloadAt, maxSeconds)
+    if not reloadAt or reloadAt <= 0 then
+        return false
     end
-    local elapsed = now - at
-    return elapsed < 0 or elapsed >= gapSeconds
+    local elapsed = now - reloadAt
+    return elapsed >= 0 and elapsed <= maxSeconds
 end

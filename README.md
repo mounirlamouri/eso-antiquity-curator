@@ -50,8 +50,8 @@ totals. Chat lines end with the time left on the first lead to expire.
 
 - **At login**, one chat line when any lead is in either band:
   "Antiquity Curator: 2 leads expiring very soon, 4 soon (earliest in 1d 4h).
-  Type /curator to see your leads." Nothing when both bands are empty. It is not
-  repeated within 30 minutes of last being shown, so a `/reloadui` stays quiet.
+  Type /curator to see your leads." Nothing when both bands are empty. Every
+  login shows it; a `/reloadui` does not repeat it.
 - **On arriving in a zone** where you hold leads, one chat line: "Glenumbra: 3
   leads, 1 expiring very soon, 1 soon (earliest in 1d 4h)". The zone you log in
   to gets its line right after the login line. Each zone speaks once per

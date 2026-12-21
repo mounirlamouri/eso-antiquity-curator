@@ -321,17 +321,16 @@ do
     check("login in Stormhaven: the login warning", not Classify.ZoneWarningCoversLogin(overallCounts, byZone[19]))
 end
 
-print("\nreminder session")
+print("\nlogin or reload")
 do
-    local gap = ACUR.REMINDER_SESSION_GAP
+    local limit = ACUR.RELOAD_MAX_SECONDS
     local now = 50000
-    check("never started", Classify.IsReminderDue(now, 0, gap))
-    check("nil start", Classify.IsReminderDue(now, nil, gap))
-    check("reload 5 minutes in continues", not Classify.IsReminderDue(now, now - 5 * 60, gap))
-    check("reload at the same second continues", not Classify.IsReminderDue(now, now, gap))
-    check("30 minutes later is new", Classify.IsReminderDue(now, now - gap, gap))
-    check("a day later is new", Classify.IsReminderDue(now, now - DAY, gap))
-    check("a start in the future (clock change) is new", Classify.IsReminderDue(now, now + 60, gap))
+    check("no reload noted is a login", not Classify.IsReload(now, 0, limit))
+    check("nil is a login", not Classify.IsReload(now, nil, limit))
+    check("20 seconds after ReloadUI is the reload", Classify.IsReload(now, now - 20, limit))
+    check("the same second is the reload", Classify.IsReload(now, now, limit))
+    check("a note left by a crash is a login", not Classify.IsReload(now, now - limit - 1, limit))
+    check("a note in the future (clock change) is a login", not Classify.IsReload(now, now + 60, limit))
 end
 
 print("\nreminder defaults")
@@ -341,8 +340,8 @@ do
     checkEqual("zone chat on", defaults.remindZoneChat, true)
     checkEqual("only expiring zones off", defaults.remindZoneOnlyExpiring, false)
     checkEqual("centre-screen warning on", defaults.remindCenterScreen, true)
-    checkEqual("session starts empty", defaults.reminderSession.startedAt, 0)
-    checkEqual("login reminder never shown", defaults.reminderSession.loginShownAt, 0)
+    checkEqual("no reload noted", defaults.reminderSession.reloadAt, 0)
+    checkEqual("login reminder not shown", defaults.reminderSession.loginShown, false)
 end
 
 print(string.format("\n%d checks, %d failed", checks, failures))
