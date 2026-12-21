@@ -70,6 +70,8 @@ ZO_CreateStringId("SI_ACUR_BAND_SOON", "soon")
 ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>: <<2>>. Type /curator to see your leads.")
 ZO_CreateStringId("SI_ACUR_REMIND_LOGIN_CLAUSE", "<<1>> <<1[lead/leads]>> expiring <<2>>")
 ZO_CreateStringId("SI_ACUR_REMIND_SHORT_CLAUSE", "<<1>> <<2>>")
+-- <<1>> the counts, <<2>> how many leads they add up to, <<3>> the time left on the first to expire.
+ZO_CreateStringId("SI_ACUR_REMIND_EARLIEST", "<<1>> (<<2[in/earliest in]>> <<3>>)")
 ZO_CreateStringId("SI_ACUR_REMIND_ZONE", "<<1>>: <<2>> <<2[lead/leads]>>")
 ZO_CreateStringId("SI_ACUR_REMIND_ZONE_CLAUSE", "<<1>> expiring <<2>>")
 ZO_CreateStringId("SI_ACUR_WARN_ONE", "<<1>> expires <<2>>")

@@ -24,8 +24,8 @@ ACUR.URGENCY_URGENT  = 1   -- inside the "urgent" window (default 2 days)
 ACUR.URGENCY_SOON    = 2   -- inside the "soon" window (default 7 days)
 ACUR.URGENCY_OK      = 3
 
--- The two bands reminders talk about. They never give hours: "very soon" is
--- the urgent window (expired leads included), "soon" the soon window.
+-- The two bands reminders talk about: "very soon" is the urgent window
+-- (expired leads included), "soon" the soon window.
 ACUR.BAND_VERY_SOON = "verySoon"
 ACUR.BAND_SOON      = "soon"
 

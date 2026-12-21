@@ -54,6 +54,14 @@ local function ClauseTexts(counts, longFormat)
     return texts
 end
 
+-- Adds when the first of the expiring leads runs out, written like the list's
+-- Expires column: "4 soon (earliest in 1d 4h)".
+local function WithEarliest(text, counts)
+    if not counts.earliestSeconds then return text end
+    local timeLeft = ZO_FormatTimeLargestTwo(counts.earliestSeconds, TIME_FORMAT_STYLE_DESCRIPTIVE_MINIMAL_HIDE_ZEROES)
+    return zo_strformat(SI_ACUR_REMIND_EARLIEST, text, counts.verySoon + counts.soon, timeLeft)
+end
+
 local function Say(text)
     Log("chat: %s", text)
     CHAT_ROUTER:AddSystemMessage(text)
@@ -96,7 +104,7 @@ local function RemindAtLogin(overall, zoneCounts)
     local spoke = false
     if db.remindLoginChat and Classify.HasBandedLeads(overall) then
         local clauses = ZO_GenerateCommaSeparatedListWithoutAnd(ClauseTexts(overall, SI_ACUR_REMIND_LOGIN_CLAUSE))
-        Say(zo_strformat(SI_ACUR_REMIND_LOGIN, GetString(SI_ACUR_TITLE), clauses))
+        Say(zo_strformat(SI_ACUR_REMIND_LOGIN, GetString(SI_ACUR_TITLE), WithEarliest(clauses, overall)))
         spoke = true
     end
 
@@ -143,7 +151,7 @@ local function RemindForZone(byZone)
         for _, text in ipairs(ClauseTexts(counts, SI_ACUR_REMIND_ZONE_CLAUSE)) do
             parts[#parts + 1] = text
         end
-        Say(ZO_GenerateCommaSeparatedListWithoutAnd(parts))
+        Say(WithEarliest(ZO_GenerateCommaSeparatedListWithoutAnd(parts), counts))
         announced[zoneId] = true
     end
 

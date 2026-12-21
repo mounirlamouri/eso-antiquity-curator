@@ -42,21 +42,22 @@ or link the reward in chat.
 
 ## Reminders
 
-Reminders never give hours. They speak of two bands, set by the same two
-sliders that colour the Expires column: leads under the "Very soon/urgent"
-threshold (2 days by default, expired leads included) expire **very soon**, in
-red; leads under the "Soon" threshold (7 days) expire **soon**, in yellow.
-Leads further out only count in totals.
+Reminders speak of two bands, set by the same two sliders that colour the
+Expires column: leads under the "Very soon/urgent" threshold (2 days by default,
+expired leads included) expire **very soon**, in red; leads under the "Soon"
+threshold (7 days) expire **soon**, in yellow. Leads further out only count in
+totals. Chat lines end with the time left on the first lead to expire.
 
 - **At login**, one chat line when any lead is in either band:
-  "Antiquity Curator: 2 leads expiring very soon, 4 soon. Type /curator to see
-  your leads." Nothing when both bands are empty. It is not repeated within 30
-  minutes of last being shown, so a `/reloadui` stays quiet.
+  "Antiquity Curator: 2 leads expiring very soon, 4 soon (earliest in 1d 4h).
+  Type /curator to see your leads." Nothing when both bands are empty. It is not
+  repeated within 30 minutes of last being shown, so a `/reloadui` stays quiet.
 - **On arriving in a zone** where you hold leads, one chat line: "Glenumbra: 3
-  leads, 1 expiring very soon, 1 soon". The zone you log in to gets its line
-  right after the login line. Each zone speaks once per session, so wayshrine
-  hops, delves and subzones do not repeat it. Leads scryable in any zone are
-  left out of zone lines, or every zone would announce them.
+  leads, 1 expiring very soon, 1 soon (earliest in 1d 4h)". The zone you log in
+  to gets its line right after the login line. Each zone speaks once per
+  session, so wayshrine hops, delves and subzones do not repeat it. Leads
+  scryable in any zone are left out of zone lines, or every zone would announce
+  them.
 - **A centre-screen warning**, through the game's own announcement queue, only
   for leads expiring very soon: "2 leads expire very soon" at login (the lead's
   name when there is one), "Glenumbra: Breton Well expires very soon" on

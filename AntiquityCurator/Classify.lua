@@ -199,8 +199,12 @@ local function NewCounts(zoneName)
     return { total = 0, verySoon = 0, soon = 0, zoneName = zoneName }
 end
 
-local function AddToCounts(counts, entry, band)
+local function AddToCounts(counts, entry, band, secondsLeft)
     counts.total = counts.total + 1
+    -- An expired lead has no time left to show.
+    if band and secondsLeft > 0 then
+        counts.earliestSeconds = math.min(counts.earliestSeconds or secondsLeft, secondsLeft)
+    end
     if band == ACUR.BAND_VERY_SOON then
         counts.verySoon = counts.verySoon + 1
         -- Only read when verySoon is 1, to name the lead.
@@ -211,22 +215,25 @@ local function AddToCounts(counts, entry, band)
 end
 
 -- Band counts for every held lead, and per zone. Returns
---   overall = { total, verySoon, soon, verySoonName }
---   byZone  = { [zoneId] = { total, verySoon, soon, verySoonName, zoneName } }
+--   overall = { total, verySoon, soon, verySoonName, earliestSeconds }
+--   byZone  = { [zoneId] = the same, plus zoneName }
+-- earliestSeconds is the time left on the lead in a band that expires first,
+-- nil when no lead is in one.
 -- A lead with zone 0 can be scryed anywhere: it counts overall but in no
 -- zone, or every zone would announce it.
 function Classify.ReminderCounts(entries, now, urgentDays, soonDays)
     local overall, byZone = NewCounts(), {}
     for _, entry in ipairs(entries) do
-        local band = Classify.Band(entry.expiresAt - now, urgentDays, soonDays)
-        AddToCounts(overall, entry, band)
+        local secondsLeft = entry.expiresAt - now
+        local band = Classify.Band(secondsLeft, urgentDays, soonDays)
+        AddToCounts(overall, entry, band, secondsLeft)
         if entry.zoneId ~= 0 then
             local zone = byZone[entry.zoneId]
             if not zone then
                 zone = NewCounts(entry.zoneName)
                 byZone[entry.zoneId] = zone
             end
-            AddToCounts(zone, entry, band)
+            AddToCounts(zone, entry, band, secondsLeft)
         end
     end
     return overall, byZone

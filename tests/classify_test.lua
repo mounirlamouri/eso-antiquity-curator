@@ -167,6 +167,7 @@ do
     checkEqual("no-expiry lead counts in the total", overall.total, 2)
     checkEqual("no-expiry lead is not very soon", overall.verySoon, 0)
     checkEqual("only the real lead is soon", overall.soon, 1)
+    checkEqual("only the real lead sets the earliest", overall.earliestSeconds, soon.expiresAt - now)
     checkEqual("no-expiry lead counts in its zone's total", byZone[3].total, 2)
     checkEqual("no-expiry lead is in no zone band", byZone[3].verySoon, 0)
 
@@ -227,6 +228,18 @@ do
 
     local emptyOverall, emptyZones = Classify.ReminderCounts({}, now, 2, 7)
     checkEqual("no leads: total", emptyOverall.total, 0)
+    checkEqual("no leads: no earliest", emptyOverall.earliestSeconds, nil)
+
+    local timed, timedZones = Classify.ReminderCounts({
+        { name = "Gone",  zoneId = 3,  zoneName = "Glenumbra",  expiresAt = now - DAY },
+        { name = "Later", zoneId = 3,  zoneName = "Glenumbra",  expiresAt = now + 6 * DAY },
+        { name = "First", zoneId = 3,  zoneName = "Glenumbra",  expiresAt = now + 5 * DAY },
+        { name = "Any",   zoneId = 0,  zoneName = "Any zone",   expiresAt = now + 3 * DAY },
+        { name = "Far",   zoneId = 20, zoneName = "Rivenspire", expiresAt = now + 20 * DAY },
+    }, now, 2, 7)
+    checkEqual("earliest overall, not the expired one", timed.earliestSeconds, 3 * DAY)
+    checkEqual("earliest in the zone, whatever the order", timedZones[3].earliestSeconds, 5 * DAY)
+    checkEqual("a zone with no lead in a band has none", timedZones[20].earliestSeconds, nil)
     checkEqual("no leads: no zones", next(emptyZones), nil)
 end
 

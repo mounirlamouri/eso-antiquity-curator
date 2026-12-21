@@ -37,6 +37,8 @@ function zo_strformat(id, ...)
     return (text:gsub("<<(%d)>>", function(n) return tostring(args[tonumber(n)]) end))
 end
 function ZO_GenerateCommaSeparatedListWithoutAnd(list) return table.concat(list, ", ") end
+-- Nearest whole day, so the minutes that pass in a test do not show.
+function ZO_FormatTimeLargestTwo(seconds) return string.format("%.0fd", seconds / (24 * 60 * 60)) end
 function ZO_ClearTable(t) for key in pairs(t) do t[key] = nil end end
 
 local sent, logged = {}, {}
@@ -120,7 +122,7 @@ local function Travel(zoneId)
     RunTimers()
 end
 
-local LOGIN_SOON = "chat: Antiquity Curator: 1 lead expiring soon. Type /curator to see your leads."
+local LOGIN_SOON = "chat: Antiquity Curator: 1 lead expiring soon (in 5d). Type /curator to see your leads."
 
 --------------------------------------------------------------------------------
 
@@ -137,7 +139,7 @@ do
     checkSent("a soon lead gets the login line once chat exists", Take(), { LOGIN_SOON })
     checkSent("the log says what was read and sent", logged, {
         "1 leads: 0 very soon (2 days), 1 soon (7 days), 0 with no timer",
-        "chat: Antiquity Curator: 1 lead expiring |cE8C15Asoon|r. Type /curator to see your leads.",
+        "chat: Antiquity Curator: 1 lead expiring |cE8C15Asoon|r (in 5d). Type /curator to see your leads.",
     })
 
     now = now + 10 * 60
@@ -196,9 +198,9 @@ do
     }
     Activate(); RunTimers()
     checkSent("login line first, then the zone's", Take(), {
-        "chat: Antiquity Curator: 2 leads expiring very soon, 1 soon. Type /curator to see your leads.",
+        "chat: Antiquity Curator: 2 leads expiring very soon, 1 soon (earliest in 1d). Type /curator to see your leads.",
         "screen: 2 leads expire very soon",
-        "chat: Glenumbra: 2 leads, 1 expiring very soon, 1 soon",
+        "chat: Glenumbra: 2 leads, 1 expiring very soon, 1 soon (earliest in 1d)",
         "screen: Glenumbra: Breton Well expires very soon",
     })
     handlers[EVENT_ZONE_CHANGED]()
@@ -206,7 +208,7 @@ do
     zone = 19
     handlers[EVENT_ZONE_CHANGED]()
     checkSent("walking into a zone speaks at once", Take(), {
-        "chat: Stormhaven: 1 lead, 1 expiring very soon", "screen: Stormhaven: Urn expires very soon",
+        "chat: Stormhaven: 1 lead, 1 expiring very soon (in 1d)", "screen: Stormhaven: Urn expires very soon",
     })
     Travel(3)
     checkSent("a zone speaks once per session", Take(), {})
@@ -220,7 +222,7 @@ do
     ACUR.db.remindLoginChat = false
     Activate(); RunTimers()
     checkSent("the zone warning replaces a login warning it covers", Take(), {
-        "chat: Glenumbra: 1 lead, 1 expiring very soon", "screen: Glenumbra: Breton Well expires very soon",
+        "chat: Glenumbra: 1 lead, 1 expiring very soon (in 1d)", "screen: Glenumbra: Breton Well expires very soon",
     })
     handlers[EVENT_ANTIQUITIES_UPDATED](); RunTimers()
     checkSent("and the login warning does not follow later", Take(), {})
