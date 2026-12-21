@@ -281,12 +281,13 @@ function Classify.ZoneWarningCoversLogin(overall, zoneCounts)
         and zoneCounts.verySoon == overall.verySoon
 end
 
--- Whether the first activation of a UI load starts a new reminder session, or
--- continues the one started at `startedAt` (a /reloadui shortly after login).
-function Classify.IsNewReminderSession(now, startedAt, gapSeconds)
-    if not startedAt or startedAt <= 0 then
+-- Whether something last done at `at` (session started, login reminder shown)
+-- is long enough ago to do again. Never done, or a clock that moved back,
+-- counts as long ago.
+function Classify.IsReminderDue(now, at, gapSeconds)
+    if not at or at <= 0 then
         return true
     end
-    local elapsed = now - startedAt
+    local elapsed = now - at
     return elapsed < 0 or elapsed >= gapSeconds
 end

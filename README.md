@@ -50,8 +50,8 @@ Leads further out only count in totals.
 
 - **At login**, one chat line when any lead is in either band:
   "Antiquity Curator: 2 leads expiring very soon, 4 soon. Type /curator to see
-  your leads." Nothing when both bands are empty. A `/reloadui` within 30
-  minutes of the session starting does not repeat it.
+  your leads." Nothing when both bands are empty. It is not repeated within 30
+  minutes of last being shown, so a `/reloadui` stays quiet.
 - **On arriving in a zone** where you hold leads, one chat line: "Glenumbra: 3
   leads, 1 expiring very soon, 1 soon". The zone you log in to gets its line
   right after the login line. Each zone speaks once per session, so wayshrine
@@ -60,8 +60,11 @@ Leads further out only count in totals.
 - **A centre-screen warning**, through the game's own announcement queue, only
   for leads expiring very soon: "2 leads expire very soon" at login (the lead's
   name when there is one), "Glenumbra: Breton Well expires very soon" on
-  arriving in a zone. After a loading screen it waits a few seconds so it is
-  not shown behind it.
+  arriving in a zone.
+
+After a loading screen, reminders wait 4 seconds: before that the chat windows
+may not exist and lead timers may not be loaded. With LibDebugLogger installed,
+each check logs the leads it counted and every line it sent.
 
 Settings, under "Reminders": chat at login (on), chat on arriving in a zone
 (on), only zones with leads expiring soon (off), centre-screen warning for
@@ -86,7 +89,7 @@ Tests run outside the game with [lupa](https://pypi.org/project/lupa/)
 (`py -3 -m pip install lupa`):
 
 ```
-py -3 tests/run.py                 # Classify.lua unit tests
+py -3 tests/run.py                 # Classify.lua unit tests, Reminders.lua against a stubbed game
 py -3 tests/check_syntax.py        # every .lua compiles as Lua 5.1, every .xml parses
 py -3 tests/check_globals.py       # fails if the addon leaks a global
 py -3 tests/check_localization.py  # every translation matches en.lua

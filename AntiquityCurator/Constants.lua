@@ -33,17 +33,17 @@ ACUR.BAND_SOON      = "soon"
 ACUR.WARNING_ONE   = "one"     -- exactly one: by name
 ACUR.WARNING_COUNT = "count"   -- several: how many
 
--- A /reloadui or relog this soon after a session started continues it: no
--- second login reminder, and zones already announced stay quiet.
+-- The login reminder is not repeated this soon after it was last shown, and
+-- zones already announced stay quiet this long after the session started, so a
+-- /reloadui does not say everything again.
 ACUR.REMINDER_SESSION_GAP = 30 * 60
--- Chat lines wait this long after an activation. On the first one the game
--- builds its chat windows in its own EVENT_PLAYER_ACTIVATED handler
--- (SharedChatSystem:InitializeSharedEvents), and a message sent before that
--- finds no window and is dropped without an error.
-ACUR.REMINDER_CHAT_DELAY_MS = 1000
--- Centre-screen warnings wait this long after an activation, so they are not
--- shown while the loading screen is still fading out.
-ACUR.REMINDER_WARNING_DELAY_MS = 4000
+-- After a loading screen, leads are read and reminders sent this much later.
+-- During the first activation the chat windows may not exist yet, the loading
+-- screen is still up, and lead timers may still read 0.
+ACUR.REMINDER_DELAY_MS = 4000
+-- If the login check found nothing to say, lead data arriving within this many
+-- seconds (EVENT_ANTIQUITIES_UPDATED) runs it again.
+ACUR.REMINDER_LOGIN_RETRY_SECONDS = 60
 
 -- How far digging an antiquity has got towards its codex entries. Each
 -- recovery unlocks the next entry, so recovered / entries is the progress.
@@ -98,9 +98,10 @@ ACUR.defaults = {
     remindZoneChat         = true,   -- chat line on arriving in a zone with leads
     remindZoneOnlyExpiring = false,  -- ...only when one of them is in a band
     remindCenterScreen     = true,   -- centre-screen warning for very-soon leads
-    -- When the current reminder session started and which zones it has
-    -- announced, so a /reloadui does not repeat them: { startedAt, zones = { [zoneId] = true } }.
-    reminderSession = { startedAt = 0, zones = {} },
+    -- Kept so a /reloadui does not repeat reminders: when the session started
+    -- and the zones announced since ({ [zoneId] = true }), and when the login
+    -- reminder was last really shown.
+    reminderSession = { startedAt = 0, loginShownAt = 0, zones = {} },
 
     -- Where the player was when each lead dropped, since the game keeps no
     -- record of it: [antiquityId] = { zoneId = n, at = timestamp }.

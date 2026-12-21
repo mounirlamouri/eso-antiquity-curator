@@ -312,13 +312,13 @@ print("\nreminder session")
 do
     local gap = ACUR.REMINDER_SESSION_GAP
     local now = 50000
-    check("never started", Classify.IsNewReminderSession(now, 0, gap))
-    check("nil start", Classify.IsNewReminderSession(now, nil, gap))
-    check("reload 5 minutes in continues", not Classify.IsNewReminderSession(now, now - 5 * 60, gap))
-    check("reload at the same second continues", not Classify.IsNewReminderSession(now, now, gap))
-    check("30 minutes later is new", Classify.IsNewReminderSession(now, now - gap, gap))
-    check("a day later is new", Classify.IsNewReminderSession(now, now - DAY, gap))
-    check("a start in the future (clock change) is new", Classify.IsNewReminderSession(now, now + 60, gap))
+    check("never started", Classify.IsReminderDue(now, 0, gap))
+    check("nil start", Classify.IsReminderDue(now, nil, gap))
+    check("reload 5 minutes in continues", not Classify.IsReminderDue(now, now - 5 * 60, gap))
+    check("reload at the same second continues", not Classify.IsReminderDue(now, now, gap))
+    check("30 minutes later is new", Classify.IsReminderDue(now, now - gap, gap))
+    check("a day later is new", Classify.IsReminderDue(now, now - DAY, gap))
+    check("a start in the future (clock change) is new", Classify.IsReminderDue(now, now + 60, gap))
 end
 
 print("\nreminder defaults")
@@ -329,6 +329,7 @@ do
     checkEqual("only expiring zones off", defaults.remindZoneOnlyExpiring, false)
     checkEqual("centre-screen warning on", defaults.remindCenterScreen, true)
     checkEqual("session starts empty", defaults.reminderSession.startedAt, 0)
+    checkEqual("login reminder never shown", defaults.reminderSession.loginShownAt, 0)
 end
 
 print(string.format("\n%d checks, %d failed", checks, failures))

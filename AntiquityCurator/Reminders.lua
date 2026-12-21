@@ -16,8 +16,20 @@ local Classify = ACUR.Classify
 -- UI-load state, reset by /reloadui. Whatever must survive a reload lives in
 -- ACUR.db.reminderSession instead.
 local isActive = false        -- between EVENT_PLAYER_ACTIVATED and EVENT_PLAYER_DEACTIVATED
-local sessionChecked = false  -- the first activation of this UI load has run
+local checkScheduled = false  -- a delayed check is waiting to run
+local loginPending = true     -- the login reminder may still have to be shown
+local firstCheckAt = nil      -- when the first check of this UI load ran
 local lastZoneId = nil        -- zone last looked at, so subzone changes cost nothing
+
+-- What the reminders saw and sent goes to LibDebugLogger when it is installed.
+-- Chat lines leave no trace in it otherwise, so a missing one could not be
+-- told from one that was never sent.
+local logger
+local function Log(...)
+    if not LibDebugLogger then return end
+    logger = logger or LibDebugLogger(ACUR.name)
+    logger:Info(...)
+end
 
 --------------------------------------------------------------------------------
 -- Text
@@ -42,67 +54,20 @@ local function ClauseTexts(counts, longFormat)
     return texts
 end
 
-local function ShowChat(text)
+local function Say(text)
+    Log("chat: %s", text)
     CHAT_ROUTER:AddSystemMessage(text)
 end
 
 -- Built like the game's own "Lead Acquired" announcement
 -- (centerscreenannouncehandlers.lua), with the type and sound the game uses
 -- for scripted announcements (EVENT_DISPLAY_ANNOUNCEMENT).
-local function ShowWarning(text)
+local function Warn(text)
+    Log("centre screen: %s", text)
     local messageParams = CENTER_SCREEN_ANNOUNCE:CreateMessageParams(CSA_CATEGORY_LARGE_TEXT, SOUNDS.DISPLAY_ANNOUNCEMENT)
     messageParams:SetText(text)
     messageParams:SetCSAType(CENTER_SCREEN_ANNOUNCE_TYPE_DISPLAY_ANNOUNCEMENT)
     CENTER_SCREEN_ANNOUNCE:AddMessageWithParams(messageParams)
-end
-
--- Texts produced during an activation wait `delayMs`, then `show` runs on
--- each in order. Kept for the next activation if another loading screen
--- started meanwhile.
-local function NewDelayedQueue(delayMs, show)
-    local queue = { items = {}, scheduled = false }
-
-    local function Flush()
-        queue.scheduled = false
-        if not isActive then return end
-        for _, text in ipairs(queue.items) do
-            show(text)
-        end
-        ZO_ClearTable(queue.items)
-    end
-
-    function queue.Add(text)
-        table.insert(queue.items, text)
-    end
-
-    function queue.Schedule()
-        if queue.scheduled or #queue.items == 0 then return end
-        queue.scheduled = true
-        zo_callLater(Flush, delayMs)
-    end
-
-    return queue
-end
-
-local chatQueue = NewDelayedQueue(ACUR.REMINDER_CHAT_DELAY_MS, ShowChat)
-local warningQueue = NewDelayedQueue(ACUR.REMINDER_WARNING_DELAY_MS, ShowWarning)
-
--- `afterLoading`: the text comes from an activation, so it waits (see the
--- delays in Constants.lua); otherwise (walking into a zone) it shows at once.
-local function Say(text, afterLoading)
-    if afterLoading then
-        chatQueue.Add(text)
-    else
-        ShowChat(text)
-    end
-end
-
-local function Warn(text, afterLoading)
-    if afterLoading then
-        warningQueue.Add(text)
-    else
-        ShowWarning(text)
-    end
 end
 
 --------------------------------------------------------------------------------
@@ -111,31 +76,50 @@ end
 
 local function BuildCounts()
     local db = ACUR.db
-    return Classify.ReminderCounts(ACUR.Model.BuildLeads(), GetTimeStamp(), db.urgentDays, db.soonDays)
+    local leads = ACUR.Model.BuildLeads()
+    local overall, byZone = Classify.ReminderCounts(leads, GetTimeStamp(), db.urgentDays, db.soonDays)
+
+    local noTimer = 0
+    for _, entry in ipairs(leads) do
+        if entry.noExpiry then noTimer = noTimer + 1 end
+    end
+    Log("%d leads: %d very soon (%d days), %d soon (%d days), %d with no timer",
+        overall.total, overall.verySoon, db.urgentDays, overall.soon, db.soonDays, noTimer)
+    return overall, byZone
 end
 
--- `zoneCounts`: the leads of the zone you log in to, whose own warning
--- RemindForZone queues right after this one.
+-- `zoneCounts`: the leads of the zone you log in to, when RemindForZone is
+-- about to warn about them. Returns whether the login reminder is done: shown
+-- here, or left to that zone's warning.
 local function RemindAtLogin(overall, zoneCounts)
     local db = ACUR.db
+    local spoke = false
     if db.remindLoginChat and Classify.HasBandedLeads(overall) then
         local clauses = ZO_GenerateCommaSeparatedListWithoutAnd(ClauseTexts(overall, SI_ACUR_REMIND_LOGIN_CLAUSE))
-        Say(zo_strformat(SI_ACUR_REMIND_LOGIN, GetString(SI_ACUR_TITLE), clauses), true)
+        Say(zo_strformat(SI_ACUR_REMIND_LOGIN, GetString(SI_ACUR_TITLE), clauses))
+        spoke = true
     end
 
-    if db.remindCenterScreen and not Classify.ZoneWarningCoversLogin(overall, zoneCounts) then
+    if db.remindCenterScreen then
+        if Classify.ZoneWarningCoversLogin(overall, zoneCounts) then
+            return true
+        end
         local shape = Classify.WarningShape(overall)
+        local veryText = BandText(ACUR.BAND_VERY_SOON)
         if shape == ACUR.WARNING_ONE then
-            Warn(zo_strformat(SI_ACUR_WARN_ONE, overall.verySoonName, BandText(ACUR.BAND_VERY_SOON)), true)
+            Warn(zo_strformat(SI_ACUR_WARN_ONE, overall.verySoonName, veryText))
+            spoke = true
         elseif shape == ACUR.WARNING_COUNT then
-            Warn(zo_strformat(SI_ACUR_WARN_COUNT, overall.verySoon, BandText(ACUR.BAND_VERY_SOON)), true)
+            Warn(zo_strformat(SI_ACUR_WARN_COUNT, overall.verySoon, veryText))
+            spoke = true
         end
     end
+    return spoke
 end
 
 -- Announces the zone the player is in, once per zone per session. `byZone`
 -- comes from the caller when it already counted the leads.
-local function RemindForZone(byZone, afterLoading)
+local function RemindForZone(byZone)
     local zoneId = ACUR.Model.CurrentZoneId()
     if not zoneId or zoneId == 0 or zoneId == lastZoneId then return end
     lastZoneId = zoneId
@@ -152,61 +136,90 @@ local function RemindForZone(byZone, afterLoading)
     local counts = byZone[zoneId]
     if not counts then return end
 
-    local spoke = false
+    -- A zone that said nothing stays unannounced, so coming back after
+    -- picking up a lead there still gets a line.
     if Classify.ShouldAnnounceZone(counts, db.remindZoneChat, db.remindZoneOnlyExpiring) then
         local parts = { zo_strformat(SI_ACUR_REMIND_ZONE, counts.zoneName, counts.total) }
         for _, text in ipairs(ClauseTexts(counts, SI_ACUR_REMIND_ZONE_CLAUSE)) do
             parts[#parts + 1] = text
         end
-        Say(ZO_GenerateCommaSeparatedListWithoutAnd(parts), afterLoading)
-        spoke = true
+        Say(ZO_GenerateCommaSeparatedListWithoutAnd(parts))
+        announced[zoneId] = true
     end
 
     if db.remindCenterScreen then
         local shape = Classify.WarningShape(counts)
         local veryText = BandText(ACUR.BAND_VERY_SOON)
         if shape == ACUR.WARNING_ONE then
-            Warn(zo_strformat(SI_ACUR_WARN_ZONE_ONE, counts.zoneName, counts.verySoonName, veryText), afterLoading)
-            spoke = true
+            Warn(zo_strformat(SI_ACUR_WARN_ZONE_ONE, counts.zoneName, counts.verySoonName, veryText))
+            announced[zoneId] = true
         elseif shape == ACUR.WARNING_COUNT then
-            Warn(zo_strformat(SI_ACUR_WARN_ZONE_COUNT, counts.zoneName, counts.verySoon, veryText), afterLoading)
-            spoke = true
+            Warn(zo_strformat(SI_ACUR_WARN_ZONE_COUNT, counts.zoneName, counts.verySoon, veryText))
+            announced[zoneId] = true
         end
     end
+end
 
-    -- A zone that said nothing stays unannounced, so coming back after
-    -- picking up a lead there still gets a line.
-    if spoke then
-        announced[zoneId] = true
+-- The login part of a check. Returns the counts per zone it read, if any.
+local function CheckLogin()
+    local now = GetTimeStamp()
+    local session = ACUR.db.reminderSession
+
+    if not firstCheckAt then
+        firstCheckAt = now
+        if Classify.IsReminderDue(now, session.startedAt, ACUR.REMINDER_SESSION_GAP) then
+            session.startedAt = now
+            ZO_ClearTable(session.zones)
+        end
+    elseif now - firstCheckAt > ACUR.REMINDER_LOGIN_RETRY_SECONDS then
+        loginPending = false
+        return nil
     end
+
+    if not Classify.IsReminderDue(now, session.loginShownAt, ACUR.REMINDER_SESSION_GAP) then
+        Log("login reminder skipped: last shown %d seconds ago", now - session.loginShownAt)
+        loginPending = false
+        return nil
+    end
+
+    local overall, byZone = BuildCounts()
+    -- Look at the zone again too: an earlier check may have read no leads.
+    lastZoneId = nil
+    local zoneId = ACUR.Model.CurrentZoneId()
+    local zoneCounts = not session.zones[zoneId] and byZone[zoneId] or nil
+    if RemindAtLogin(overall, zoneCounts) then
+        session.loginShownAt = now
+        loginPending = false
+    end
+    return byZone
 end
 
 --------------------------------------------------------------------------------
 -- Events
 --------------------------------------------------------------------------------
 
+local function RunCheck()
+    checkScheduled = false
+    -- Another loading screen started meanwhile: its activation schedules anew.
+    if not isActive then return end
+
+    local byZone
+    if loginPending then
+        byZone = CheckLogin()
+    end
+    -- After the login line, so the zone you log in to comes second.
+    RemindForZone(byZone)
+end
+
+local function ScheduleCheck()
+    if checkScheduled then return end
+    checkScheduled = true
+    zo_callLater(RunCheck, ACUR.REMINDER_DELAY_MS)
+end
+
 local function OnPlayerActivated()
     isActive = true
-    local byZone
-
-    if not sessionChecked then
-        sessionChecked = true
-        local session = ACUR.db.reminderSession
-        if Classify.IsNewReminderSession(GetTimeStamp(), session.startedAt, ACUR.REMINDER_SESSION_GAP) then
-            session.startedAt = GetTimeStamp()
-            ZO_ClearTable(session.zones)
-            local overall
-            overall, byZone = BuildCounts()
-            -- The zone's warning follows below: it cannot have been announced
-            -- (the session's zones were just cleared) nor looked at yet.
-            RemindAtLogin(overall, byZone[ACUR.Model.CurrentZoneId()])
-        end
-    end
-
-    -- After the login line, so the zone you log in to comes second.
-    RemindForZone(byZone, true)
-    chatQueue.Schedule()
-    warningQueue.Schedule()
+    ScheduleCheck()
 end
 
 local function OnPlayerDeactivated()
@@ -216,8 +229,15 @@ end
 -- Walking into another zone without a loading screen. Subzone changes land
 -- here too; RemindForZone ignores them when the zone id stays the same.
 local function OnZoneChanged()
-    if isActive then
-        RemindForZone(nil, false)
+    if isActive and not checkScheduled then
+        RemindForZone(nil)
+    end
+end
+
+-- Lead data that arrives after a login check with nothing to say.
+local function OnAntiquitiesUpdated()
+    if isActive and loginPending and firstCheckAt then
+        ScheduleCheck()
     end
 end
 
@@ -226,4 +246,5 @@ function Reminders.Initialize()
     EVENT_MANAGER:RegisterForEvent(name, EVENT_PLAYER_ACTIVATED, OnPlayerActivated)
     EVENT_MANAGER:RegisterForEvent(name, EVENT_PLAYER_DEACTIVATED, OnPlayerDeactivated)
     EVENT_MANAGER:RegisterForEvent(name, EVENT_ZONE_CHANGED, OnZoneChanged)
+    EVENT_MANAGER:RegisterForEvent(name, EVENT_ANTIQUITIES_UPDATED, OnAntiquitiesUpdated)
 end
