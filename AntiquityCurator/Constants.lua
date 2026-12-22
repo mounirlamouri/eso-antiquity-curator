@@ -2,7 +2,7 @@ local ADDON_NAME = "AntiquityCurator"
 
 local ACUR = {}
 ACUR.name = ADDON_NAME
-ACUR.version = "0.1.0"
+ACUR.version = "1.0.0"
 _G[ADDON_NAME] = ACUR
 
 -- What a lead pays out, as the list shows it. A set fragment reports the kind of

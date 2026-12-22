@@ -3,12 +3,9 @@
 An Elder Scrolls Online addon that puts every antiquity lead you hold in one
 sortable list, so you can see at a glance **which leads to do first**.
 
-The game's Antiquities codex shows leads one zone at a time and hides what they
-pay out. With dozens of leads it is hard to tell which ones are about to run
-out, which are worth the trip, and which you have already dug up enough times
-to finish the codex.
-
-> Status: in development, not yet released on ESOUI.
+The game's Antiquities codex has no way to sort your leads. With dozens of them
+it is hard to tell which ones are about to run out, which are worth the trip,
+and which you have already dug up enough times to finish the codex.
 
 ## Where it lives
 

@@ -1,0 +1,51 @@
+[size=4][b]See which antiquity leads to do first[/b][/size]
+
+Antiquity Curator puts every antiquity lead you hold in one sortable list: where to scry it, when it expires, what it gives you and how far you are with its codex entries. It adds its own tab to the Journal, right after Antiquities, and reminds you before a lead runs out.
+
+[size=3][b]How to use[/b][/size]
+[list=1]
+[*]Open the Journal and click the vase icon, or type [i]/curator[/i].
+[*]Click a column to sort. Pick a filter, or type in the search box.
+[*]Click a lead to track it and open the map. Right-click it to scry it or link its reward in chat.
+[/list]
+
+[size=3][b]What the list shows[/b][/size]
+[list]
+[*][b]Zone[/b]: where to scry it.
+[*][b]Expires[/b]: the time left, in red when it is urgent and yellow when it is soon. You choose how many days each means.
+[*][b]Reward[/b]: furnishing, motif, mythic, treasure with its gold value, and so on. For a set fragment, what the set gives and how many fragments you have.
+[*][b]Done[/b]: how many times you dug it up, against its number of codex entries (1/3).
+[*][b]Tooltip[/b]: difficulty, scrying progress, codex entries, and the zone you found the lead in.
+[/list]
+Filters: scryable in this zone, expiring soon, furnishings, treasures, motifs, set fragments, never dug up.
+
+[size=3][b]Reminders[/b][/size]
+[list]
+[*][b]At login[/b]: a chat line counting the leads that expire soon.
+[*][b]On arriving in a zone[/b] where you hold leads: a chat line about them, once per session.
+[*][b]In the middle of the screen[/b]: a warning when leads expire very soon.
+[/list]
+Each one can be turned off in the settings.
+
+[size=3][b]Commands[/b][/size]
+[list]
+[*][b]/curator[/b]: open the list. It can also be bound to a key.
+[*][b]/curator window[/b]: the same list in a movable window.
+[*][b]/curator expiring[/b]: the leads running out soon, in chat.
+[*][b]/curator settings[/b]: the settings, also behind the gear next to the search box.
+[/list]
+
+[size=3][b]Limits[/b][/size]
+[list]
+[*]The game does not tell addons where a lead comes from. The addon notes the zone you are in when you find one, so this only covers leads found after you install it.
+[*]PC only, made for the keyboard interface. In gamepad mode the list opens in the movable window, which has not been tested there yet.
+[*]In English and French. Other languages show the addon's own text in English.
+[/list]
+
+[size=3][b]Dependencies[/b][/size]
+None required.
+[b]Optional:[/b] [url=https://www.esoui.com/downloads/info7-LibAddonMenu.html]LibAddonMenu-2.0[/url] (the settings panel), [url=https://www.esoui.com/downloads/info2275-LibDebugLogger.html]LibDebugLogger[/url] (logs what the reminders did).
+
+[b]AI disclosure:[/b] this addon was written with the help of an AI coding assistant (Claude). I review every change and test it in game.
+
+Source code and issues: [url=https://github.com/mounirlamouri/eso-antiquity-curator]github.com/mounirlamouri/eso-antiquity-curator[/url] (GPL-3.0).

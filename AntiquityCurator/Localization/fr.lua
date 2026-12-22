@@ -1,5 +1,5 @@
 ZO_CreateStringId("SI_ACUR_TITLE", "Antiquity Curator")
-ZO_CreateStringId("SI_BINDING_NAME_ACUR_TOGGLE", "Afficher la fenêtre des pistes")
+ZO_CreateStringId("SI_BINDING_NAME_ACUR_TOGGLE", "Ouvrir la liste des pistes")
 
 -- Window
 ZO_CreateStringId("SI_ACUR_SEARCH_DEFAULT", "Chercher un nom, une zone, une récompense")

@@ -1,5 +1,5 @@
 ZO_CreateStringId("SI_ACUR_TITLE", "Antiquity Curator")
-ZO_CreateStringId("SI_BINDING_NAME_ACUR_TOGGLE", "Toggle the leads window")
+ZO_CreateStringId("SI_BINDING_NAME_ACUR_TOGGLE", "Open the leads list")
 
 -- Window
 ZO_CreateStringId("SI_ACUR_SEARCH_DEFAULT", "Search name, zone or reward")
