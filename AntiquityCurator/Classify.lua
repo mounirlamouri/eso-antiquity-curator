@@ -209,16 +209,19 @@ local function AddToCounts(counts, entry, band, secondsLeft)
         counts.verySoon = counts.verySoon + 1
         -- Only read when verySoon is 1, to name the lead.
         counts.verySoonName = counts.verySoonName or entry.name
+        if secondsLeft > 0 then
+            counts.verySoonSeconds = math.min(counts.verySoonSeconds or secondsLeft, secondsLeft)
+        end
     elseif band == ACUR.BAND_SOON then
         counts.soon = counts.soon + 1
     end
 end
 
 -- Band counts for every held lead, and per zone. Returns
---   overall = { total, verySoon, soon, verySoonName, earliestSeconds }
+--   overall = { total, verySoon, soon, verySoonName, earliestSeconds, verySoonSeconds }
 --   byZone  = { [zoneId] = the same, plus zoneName }
 -- earliestSeconds is the time left on the lead in a band that expires first,
--- nil when no lead is in one.
+-- nil when no lead is in one; verySoonSeconds the same for very-soon leads only.
 -- A lead with zone 0 can be scryed anywhere: it counts overall but in no
 -- zone, or every zone would announce it.
 function Classify.ReminderCounts(entries, now, urgentDays, soonDays)

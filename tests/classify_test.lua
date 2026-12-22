@@ -240,6 +240,13 @@ do
     checkEqual("earliest overall, not the expired one", timed.earliestSeconds, 3 * DAY)
     checkEqual("earliest in the zone, whatever the order", timedZones[3].earliestSeconds, 5 * DAY)
     checkEqual("a zone with no lead in a band has none", timedZones[20].earliestSeconds, nil)
+    -- "Gone" is very soon but has no time; a warning must not borrow a soon lead's.
+    checkEqual("no very-soon time from an expired or soon lead", timed.verySoonSeconds, nil)
+    local very = Classify.ReminderCounts({
+        { name = "Two", zoneId = 3, zoneName = "Glenumbra", expiresAt = now + 1.5 * DAY },
+        { name = "One", zoneId = 3, zoneName = "Glenumbra", expiresAt = now + DAY },
+    }, now, 2, 7)
+    checkEqual("earliest of the very-soon leads", very.verySoonSeconds, DAY)
     checkEqual("no leads: no zones", next(emptyZones), nil)
 end
 

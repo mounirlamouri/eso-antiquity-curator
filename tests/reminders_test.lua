@@ -219,16 +219,16 @@ do
     Activate(); RunTimers()
     checkSent("login line first, then the zone's", Take(), {
         "chat: Antiquity Curator: 2 leads expiring very soon, 1 soon (earliest in 1d). Type /curator to see your leads.",
-        "screen: 2 leads expire very soon",
+        "screen: 2 leads expire very soon (earliest in 1d)",
         "chat: Glenumbra: 2 leads, 1 expiring very soon, 1 soon (earliest in 1d)",
-        "screen: Glenumbra: Breton Well expires very soon",
+        "screen: Glenumbra: Breton Well expires very soon (in 1d)",
     })
     handlers[EVENT_ZONE_CHANGED]()
     checkSent("a subzone change says nothing", Take(), {})
     zone = 19
     handlers[EVENT_ZONE_CHANGED]()
     checkSent("walking into a zone speaks at once", Take(), {
-        "chat: Stormhaven: 1 lead, 1 expiring very soon (in 1d)", "screen: Stormhaven: Urn expires very soon",
+        "chat: Stormhaven: 1 lead, 1 expiring very soon (in 1d)", "screen: Stormhaven: Urn expires very soon (in 1d)",
     })
     Travel(3)
     checkSent("a zone speaks once per session", Take(), {})
@@ -244,7 +244,7 @@ do
     ACUR.db.remindLoginChat = false
     Activate(); RunTimers()
     checkSent("the zone warning replaces a login warning it covers", Take(), {
-        "chat: Glenumbra: 1 lead, 1 expiring very soon (in 1d)", "screen: Glenumbra: Breton Well expires very soon",
+        "chat: Glenumbra: 1 lead, 1 expiring very soon (in 1d)", "screen: Glenumbra: Breton Well expires very soon (in 1d)",
     })
     handlers[EVENT_ANTIQUITIES_UPDATED](); RunTimers()
     checkSent("and the login warning does not follow later", Take(), {})

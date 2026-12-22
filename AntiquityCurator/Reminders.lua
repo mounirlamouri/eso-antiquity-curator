@@ -54,12 +54,17 @@ local function ClauseTexts(counts, longFormat)
     return texts
 end
 
--- Adds when the first of the expiring leads runs out, written like the list's
--- Expires column: "4 soon (earliest in 1d 4h)".
-local function WithEarliest(text, counts)
-    if not counts.earliestSeconds then return text end
-    local timeLeft = ZO_FormatTimeLargestTwo(counts.earliestSeconds, TIME_FORMAT_STYLE_DESCRIPTIVE_MINIMAL_HIDE_ZEROES)
-    return zo_strformat(SI_ACUR_REMIND_EARLIEST, text, counts.verySoon + counts.soon, timeLeft)
+-- Adds when the first of the `leadCount` leads in `text` runs out, written like
+-- the list's Expires column: "4 soon (earliest in 1d 4h)".
+local function WithEarliest(text, leadCount, seconds)
+    if not seconds then return text end
+    local timeLeft = ZO_FormatTimeLargestTwo(seconds, TIME_FORMAT_STYLE_DESCRIPTIVE_MINIMAL_HIDE_ZEROES)
+    return zo_strformat(SI_ACUR_REMIND_EARLIEST, text, leadCount, timeLeft)
+end
+
+-- Chat lines speak of both bands, warnings of very-soon leads only.
+local function WithEarliestOfBoth(text, counts)
+    return WithEarliest(text, counts.verySoon + counts.soon, counts.earliestSeconds)
 end
 
 local function Say(text)
@@ -70,7 +75,8 @@ end
 -- Built like the game's own "Lead Acquired" announcement
 -- (centerscreenannouncehandlers.lua), with the type and sound the game uses
 -- for scripted announcements (EVENT_DISPLAY_ANNOUNCEMENT).
-local function Warn(text)
+local function Warn(text, counts)
+    text = WithEarliest(text, counts.verySoon, counts.verySoonSeconds)
     Log("centre screen: %s", text)
     local messageParams = CENTER_SCREEN_ANNOUNCE:CreateMessageParams(CSA_CATEGORY_LARGE_TEXT, SOUNDS.DISPLAY_ANNOUNCEMENT)
     messageParams:SetText(text)
@@ -104,7 +110,7 @@ local function RemindAtLogin(overall, zoneCounts)
     local spoke = false
     if db.remindLoginChat and Classify.HasBandedLeads(overall) then
         local clauses = ZO_GenerateCommaSeparatedListWithoutAnd(ClauseTexts(overall, SI_ACUR_REMIND_LOGIN_CLAUSE))
-        Say(zo_strformat(SI_ACUR_REMIND_LOGIN, GetString(SI_ACUR_TITLE), WithEarliest(clauses, overall)))
+        Say(zo_strformat(SI_ACUR_REMIND_LOGIN, GetString(SI_ACUR_TITLE), WithEarliestOfBoth(clauses, overall)))
         spoke = true
     end
 
@@ -115,10 +121,10 @@ local function RemindAtLogin(overall, zoneCounts)
         local shape = Classify.WarningShape(overall)
         local veryText = BandText(ACUR.BAND_VERY_SOON)
         if shape == ACUR.WARNING_ONE then
-            Warn(zo_strformat(SI_ACUR_WARN_ONE, overall.verySoonName, veryText))
+            Warn(zo_strformat(SI_ACUR_WARN_ONE, overall.verySoonName, veryText), overall)
             spoke = true
         elseif shape == ACUR.WARNING_COUNT then
-            Warn(zo_strformat(SI_ACUR_WARN_COUNT, overall.verySoon, veryText))
+            Warn(zo_strformat(SI_ACUR_WARN_COUNT, overall.verySoon, veryText), overall)
             spoke = true
         end
     end
@@ -151,7 +157,7 @@ local function RemindForZone(byZone)
         for _, text in ipairs(ClauseTexts(counts, SI_ACUR_REMIND_ZONE_CLAUSE)) do
             parts[#parts + 1] = text
         end
-        Say(WithEarliest(ZO_GenerateCommaSeparatedListWithoutAnd(parts), counts))
+        Say(WithEarliestOfBoth(ZO_GenerateCommaSeparatedListWithoutAnd(parts), counts))
         announced[zoneId] = true
     end
 
@@ -159,10 +165,10 @@ local function RemindForZone(byZone)
         local shape = Classify.WarningShape(counts)
         local veryText = BandText(ACUR.BAND_VERY_SOON)
         if shape == ACUR.WARNING_ONE then
-            Warn(zo_strformat(SI_ACUR_WARN_ZONE_ONE, counts.zoneName, counts.verySoonName, veryText))
+            Warn(zo_strformat(SI_ACUR_WARN_ZONE_ONE, counts.zoneName, counts.verySoonName, veryText), counts)
             announced[zoneId] = true
         elseif shape == ACUR.WARNING_COUNT then
-            Warn(zo_strformat(SI_ACUR_WARN_ZONE_COUNT, counts.zoneName, counts.verySoon, veryText))
+            Warn(zo_strformat(SI_ACUR_WARN_ZONE_COUNT, counts.zoneName, counts.verySoon, veryText), counts)
             announced[zoneId] = true
         end
     end
