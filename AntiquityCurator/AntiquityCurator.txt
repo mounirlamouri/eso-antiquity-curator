@@ -5,7 +5,7 @@
 ## APIVersion: 101051
 ## Description: Every antiquity lead you hold in one sortable list: where to scry it, when it expires, what it rewards and how many times you have dug it up.
 ## SavedVariables: AntiquityCurator_Data
-## OptionalDependsOn: LibAddonMenu-2.0>=43
+## OptionalDependsOn: LibAddonMenu-2.0>=43 LibDebugLogger
 ## IsLibrary: false
 
 # English first so it stays the fallback for any string a translation misses.
@@ -19,6 +19,7 @@ Sources.lua
 UI.xml
 UI.lua
 Journal.lua
+Reminders.lua
 Settings.lua
 AntiquityCurator.lua
 Bindings.xml

@@ -141,6 +141,216 @@ do
     checkEqual("soon", summary.soon, 1)
 end
 
+print("\nleads with no expiry")
+do
+    -- The game returns 0 from GetAntiquityLeadTimeRemainingSeconds for a lead
+    -- that never expires; it used to show as Expired and would have become a
+    -- "very soon" reminder at every login.
+    local now = 1000000
+    local expiresAt, noExpiry = Classify.ExpiresAt(now, 0)
+    checkEqual("0 seconds left never expires", expiresAt, math.huge)
+    checkEqual("0 seconds left is flagged", noExpiry, true)
+    checkEqual("negative seconds left never expires", (Classify.ExpiresAt(now, -3)), math.huge)
+    checkEqual("nil seconds left never expires", (Classify.ExpiresAt(now, nil)), math.huge)
+    local realAt, realFlag = Classify.ExpiresAt(now, 3 * DAY)
+    checkEqual("a real time left adds to now", realAt, now + 3 * DAY)
+    checkEqual("a real time left is not flagged", realFlag, false)
+
+    local secondsLeft = expiresAt - now
+    checkEqual("infinite time left is OK", Classify.Urgency(secondsLeft, 2, 7), ACUR.URGENCY_OK)
+    checkEqual("infinite time left has no band", Classify.Band(secondsLeft, 2, 7), nil)
+    checkEqual("a real lead that ran out is still expired", Classify.Urgency(realAt - (now + 4 * DAY), 2, 7), ACUR.URGENCY_EXPIRED)
+
+    local never = { name = "Eternal", zoneId = 3, zoneName = "Glenumbra", expiresAt = expiresAt, noExpiry = true }
+    local soon = { name = "Soon", zoneId = 3, zoneName = "Glenumbra", expiresAt = now + 4 * DAY }
+    local overall, byZone = Classify.ReminderCounts({ never, soon }, now, 2, 7)
+    checkEqual("no-expiry lead counts in the total", overall.total, 2)
+    checkEqual("no-expiry lead is not very soon", overall.verySoon, 0)
+    checkEqual("only the real lead is soon", overall.soon, 1)
+    checkEqual("only the real lead sets the earliest", overall.earliestSeconds, soon.expiresAt - now)
+    checkEqual("no-expiry lead counts in its zone's total", byZone[3].total, 2)
+    checkEqual("no-expiry lead is in no zone band", byZone[3].verySoon, 0)
+
+    local summary = Classify.Summarize({ never }, now, 2, 7)
+    checkEqual("summary: total", summary.total, 1)
+    checkEqual("summary: not urgent", summary.urgent, 0)
+    checkEqual("summary: not soon", summary.soon, 0)
+
+    check("expiring filter drops it",
+        not Classify.PassesFilter(never, ACUR.FILTER_EXPIRING, { zoneId = 3, soonDays = 7, now = now }))
+
+    -- What ZO_TableOrderingFunction does with isNumeric expiresAt: compare
+    -- with < and >, and on neither go to the tiebreaker (name).
+    check("sorts after any real time", soon.expiresAt < never.expiresAt and not (never.expiresAt < soon.expiresAt))
+    check("two no-expiry leads tie, so the tiebreaker decides",
+        not (math.huge < math.huge) and not (math.huge > math.huge))
+    check("expiresAt stays a number for the sort", type(tonumber(never.expiresAt)) == "number")
+end
+
+print("\nreminder bands")
+do
+    checkEqual("expired is very soon", Classify.Band(-5, 2, 7), ACUR.BAND_VERY_SOON)
+    checkEqual("zero is very soon", Classify.Band(0, 2, 7), ACUR.BAND_VERY_SOON)
+    checkEqual("one day is very soon", Classify.Band(DAY, 2, 7), ACUR.BAND_VERY_SOON)
+    checkEqual("exactly two days is very soon", Classify.Band(2 * DAY, 2, 7), ACUR.BAND_VERY_SOON)
+    checkEqual("three days is soon", Classify.Band(3 * DAY, 2, 7), ACUR.BAND_SOON)
+    checkEqual("exactly seven days is soon", Classify.Band(7 * DAY, 2, 7), ACUR.BAND_SOON)
+    checkEqual("eight days is in no band", Classify.Band(8 * DAY, 2, 7), nil)
+    checkEqual("thresholds follow the settings", Classify.Band(3 * DAY, 4, 7), ACUR.BAND_VERY_SOON)
+end
+
+print("\nreminder counts")
+do
+    local now = 1000
+    local entries = {
+        { name = "Breton Well",   zoneId = 3,   zoneName = "Glenumbra",  expiresAt = now + DAY },       -- very soon
+        { name = "Old Coin",      zoneId = 3,   zoneName = "Glenumbra",  expiresAt = now + 4 * DAY },   -- soon
+        { name = "Pottery",       zoneId = 3,   zoneName = "Glenumbra",  expiresAt = now + 20 * DAY },  -- no band
+        { name = "Lost Lamp",     zoneId = 19,  zoneName = "Stormhaven", expiresAt = now - 10 },        -- expired: very soon
+        { name = "Stormhaven Urn", zoneId = 19, zoneName = "Stormhaven", expiresAt = now + 2 * DAY },   -- very soon
+        { name = "Anywhere Rune", zoneId = 0,   zoneName = "Any zone",   expiresAt = now + 3 * DAY },   -- soon, no zone
+        { name = "Far Off",       zoneId = 0,   zoneName = "Any zone",   expiresAt = now + 30 * DAY },  -- no band, no zone
+    }
+    local overall, byZone = Classify.ReminderCounts(entries, now, 2, 7)
+    checkEqual("overall total", overall.total, 7)
+    checkEqual("overall very soon (expired included)", overall.verySoon, 3)
+    checkEqual("overall soon (any-zone lead included)", overall.soon, 2)
+
+    local glenumbra, stormhaven = byZone[3], byZone[19]
+    checkEqual("Glenumbra total", glenumbra.total, 3)
+    checkEqual("Glenumbra very soon", glenumbra.verySoon, 1)
+    checkEqual("Glenumbra soon", glenumbra.soon, 1)
+    checkEqual("Glenumbra keeps its name", glenumbra.zoneName, "Glenumbra")
+    checkEqual("Glenumbra names its one very-soon lead", glenumbra.verySoonName, "Breton Well")
+    checkEqual("Stormhaven very soon", stormhaven.verySoon, 2)
+    checkEqual("Stormhaven soon", stormhaven.soon, 0)
+    checkEqual("zone 0 gets no zone entry", byZone[0], nil)
+
+    local emptyOverall, emptyZones = Classify.ReminderCounts({}, now, 2, 7)
+    checkEqual("no leads: total", emptyOverall.total, 0)
+    checkEqual("no leads: no earliest", emptyOverall.earliestSeconds, nil)
+
+    local timed, timedZones = Classify.ReminderCounts({
+        { name = "Gone",  zoneId = 3,  zoneName = "Glenumbra",  expiresAt = now - DAY },
+        { name = "Later", zoneId = 3,  zoneName = "Glenumbra",  expiresAt = now + 6 * DAY },
+        { name = "First", zoneId = 3,  zoneName = "Glenumbra",  expiresAt = now + 5 * DAY },
+        { name = "Any",   zoneId = 0,  zoneName = "Any zone",   expiresAt = now + 3 * DAY },
+        { name = "Far",   zoneId = 20, zoneName = "Rivenspire", expiresAt = now + 20 * DAY },
+    }, now, 2, 7)
+    checkEqual("earliest overall, not the expired one", timed.earliestSeconds, 3 * DAY)
+    checkEqual("earliest in the zone, whatever the order", timedZones[3].earliestSeconds, 5 * DAY)
+    checkEqual("a zone with no lead in a band has none", timedZones[20].earliestSeconds, nil)
+    -- "Gone" is very soon but has no time; a warning must not borrow a soon lead's.
+    checkEqual("no very-soon time from an expired or soon lead", timed.verySoonSeconds, nil)
+    local very = Classify.ReminderCounts({
+        { name = "Two", zoneId = 3, zoneName = "Glenumbra", expiresAt = now + 1.5 * DAY },
+        { name = "One", zoneId = 3, zoneName = "Glenumbra", expiresAt = now + DAY },
+    }, now, 2, 7)
+    checkEqual("earliest of the very-soon leads", very.verySoonSeconds, DAY)
+    checkEqual("no leads: no zones", next(emptyZones), nil)
+end
+
+print("\nlogin reminder")
+do
+    check("very soon only", Classify.HasBandedLeads({ total = 3, verySoon = 1, soon = 0 }))
+    check("soon only", Classify.HasBandedLeads({ total = 3, verySoon = 0, soon = 2 }))
+    check("both bands empty says nothing", not Classify.HasBandedLeads({ total = 9, verySoon = 0, soon = 0 }))
+    check("nil counts says nothing", not Classify.HasBandedLeads(nil))
+end
+
+print("\nzone announcement")
+do
+    local banded = { total = 3, verySoon = 1, soon = 0 }
+    local quiet = { total = 2, verySoon = 0, soon = 0 }
+    check("leads, setting on", Classify.ShouldAnnounceZone(quiet, true, false))
+    check("setting off", not Classify.ShouldAnnounceZone(banded, false, false))
+    check("no leads in the zone", not Classify.ShouldAnnounceZone(nil, true, false))
+    check("empty counts", not Classify.ShouldAnnounceZone({ total = 0, verySoon = 0, soon = 0 }, true, false))
+    check("only expiring: banded zone announces", Classify.ShouldAnnounceZone(banded, true, true))
+    check("only expiring: quiet zone does not", not Classify.ShouldAnnounceZone(quiet, true, true))
+    check("only expiring: soon counts", Classify.ShouldAnnounceZone({ total = 1, verySoon = 0, soon = 1 }, true, true))
+end
+
+print("\nchat clauses")
+do
+    local both = Classify.ReminderClauses({ verySoon = 2, soon = 4 })
+    checkEqual("both: two clauses", #both, 2)
+    checkEqual("both: very soon first", both[1].band, ACUR.BAND_VERY_SOON)
+    checkEqual("both: very soon count", both[1].count, 2)
+    checkEqual("both: very soon is long", both[1].short, false)
+    checkEqual("both: soon second", both[2].band, ACUR.BAND_SOON)
+    checkEqual("both: soon count", both[2].count, 4)
+    checkEqual("both: soon is short", both[2].short, true)
+
+    local soonOnly = Classify.ReminderClauses({ verySoon = 0, soon = 3 })
+    checkEqual("soon only: one clause", #soonOnly, 1)
+    checkEqual("soon only: band", soonOnly[1].band, ACUR.BAND_SOON)
+    checkEqual("soon only: long form", soonOnly[1].short, false)
+
+    local verySoonOnly = Classify.ReminderClauses({ verySoon = 1, soon = 0 })
+    checkEqual("very soon only: one clause", #verySoonOnly, 1)
+    checkEqual("very soon only: band", verySoonOnly[1].band, ACUR.BAND_VERY_SOON)
+
+    checkEqual("neither: no clause", #Classify.ReminderClauses({ verySoon = 0, soon = 0 }), 0)
+end
+
+print("\ncentre-screen warning shape")
+do
+    checkEqual("no very-soon lead: no warning", Classify.WarningShape({ verySoon = 0, soon = 5 }), nil)
+    checkEqual("nil counts: no warning", Classify.WarningShape(nil), nil)
+    checkEqual("one: by name", Classify.WarningShape({ verySoon = 1, soon = 0 }), ACUR.WARNING_ONE)
+    checkEqual("two: a count", Classify.WarningShape({ verySoon = 2, soon = 0 }), ACUR.WARNING_COUNT)
+end
+
+print("\nlogin warning vs login zone warning")
+do
+    local overall = { total = 5, verySoon = 2, soon = 1 }
+    check("zone holds every very-soon lead: zone warning covers it",
+        Classify.ZoneWarningCoversLogin(overall, { total = 3, verySoon = 2, soon = 0 }))
+    check("one very-soon lead, in the login zone",
+        Classify.ZoneWarningCoversLogin({ total = 1, verySoon = 1, soon = 0 }, { total = 1, verySoon = 1, soon = 0 }))
+    check("zone holds only some: both warnings",
+        not Classify.ZoneWarningCoversLogin(overall, { total = 3, verySoon = 1, soon = 0 }))
+    check("zone has no very-soon lead: login warning",
+        not Classify.ZoneWarningCoversLogin(overall, { total = 3, verySoon = 0, soon = 1 }))
+    check("no leads in the login zone: login warning", not Classify.ZoneWarningCoversLogin(overall, nil))
+    check("nothing very soon anywhere: nothing to cover",
+        not Classify.ZoneWarningCoversLogin({ total = 2, verySoon = 0, soon = 0 }, { total = 2, verySoon = 0, soon = 0 }))
+
+    -- End to end on counts: every very-soon lead in Glenumbra, one elsewhere only soon.
+    local now = 0
+    local overallCounts, byZone = Classify.ReminderCounts({
+        { name = "Breton Well", zoneId = 3,  zoneName = "Glenumbra",  expiresAt = DAY },
+        { name = "Urn",         zoneId = 19, zoneName = "Stormhaven", expiresAt = 5 * DAY },
+        { name = "Rune",        zoneId = 0,  zoneName = "Any zone",   expiresAt = 3 * DAY },
+    }, now, 2, 7)
+    check("login in Glenumbra: only the zone warning", Classify.ZoneWarningCoversLogin(overallCounts, byZone[3]))
+    check("login in Stormhaven: the login warning", not Classify.ZoneWarningCoversLogin(overallCounts, byZone[19]))
+end
+
+print("\nlogin or reload")
+do
+    local limit = ACUR.RELOAD_MAX_SECONDS
+    local now = 50000
+    check("no reload noted is a login", not Classify.IsReload(now, 0, limit))
+    check("nil is a login", not Classify.IsReload(now, nil, limit))
+    check("20 seconds after ReloadUI is the reload", Classify.IsReload(now, now - 20, limit))
+    check("the same second is the reload", Classify.IsReload(now, now, limit))
+    check("a note left by a crash is a login", not Classify.IsReload(now, now - limit - 1, limit))
+    check("a note in the future (clock change) is a login", not Classify.IsReload(now, now + 60, limit))
+end
+
+print("\nreminder defaults")
+do
+    local defaults = ACUR.defaults
+    checkEqual("login chat on", defaults.remindLoginChat, true)
+    checkEqual("zone chat on", defaults.remindZoneChat, true)
+    checkEqual("only expiring zones off", defaults.remindZoneOnlyExpiring, false)
+    checkEqual("centre-screen warning on", defaults.remindCenterScreen, true)
+    checkEqual("no reload noted", defaults.reminderSession.reloadAt, 0)
+    checkEqual("login reminder not shown", defaults.reminderSession.loginShown, false)
+end
+
 print(string.format("\n%d checks, %d failed", checks, failures))
 if failures > 0 then
     error(string.format("%d of %d checks failed", failures, checks))

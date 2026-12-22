@@ -1,8 +1,9 @@
 """Runs the addon's Lua tests outside the game.
 
 Classify.lua calls no game API, so it loads into a plain Lua runtime with
-nothing stubbed. Everything that reads the game (Model, UI, Sources) is only
-exercised in the client.
+nothing stubbed. reminders_test.lua stubs what Reminders.lua calls and drives
+it through logins, reloads and zone changes. Everything else that reads the
+game (Model, UI, Sources) is only exercised in the client.
 
 Usage:  py -3 tests/run.py
 Needs:  py -3 -m pip install lupa
@@ -25,6 +26,7 @@ SOURCES = [
     os.path.join(ADDON, "Constants.lua"),
     os.path.join(ADDON, "Classify.lua"),
     os.path.join(ROOT, "tests", "classify_test.lua"),
+    os.path.join(ROOT, "tests", "reminders_test.lua"),
 ]
 
 
@@ -41,6 +43,15 @@ def main():
             return ""
         end
     """)
+
+    def load_addon_file(name):
+        with io.open(os.path.join(ADDON, name), encoding="utf-8") as handle:
+            error = run(handle.read(), "@" + name)
+        if error:
+            raise RuntimeError(error)
+
+    # reminders_test.lua loads Reminders.lua again for each simulated /reloadui.
+    lua.globals().LoadAddonFile = load_addon_file
 
     for path in SOURCES:
         with io.open(path, encoding="utf-8") as handle:

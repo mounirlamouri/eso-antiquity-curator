@@ -68,6 +68,7 @@ local function OnAddOnLoaded(_, addOnName)
         d(zo_strformat(SI_ACUR_CHAT_NO_JOURNAL, tostring(err)))
     end
     ACUR.Settings.Initialize()
+    ACUR.Reminders.Initialize()
 
     for _, event in ipairs({
         EVENT_ANTIQUITY_LEAD_ACQUIRED,
