@@ -51,9 +51,20 @@
                     <Anchor point="TOPLEFT" />
                 </Control>
 
+                <!-- Hidden without LibAddonMenu, which draws the settings panel. -->
+                <Button name="$(parent)Settings" mouseOverBlendMode="ADD" inherits="ZO_ButtonBehaviorClickSound">
+                    <Dimensions x="32" y="32" />
+                    <Anchor point="TOPRIGHT" offsetY="-2" />
+                    <Textures normal="EsoUI/Art/ChatWindow/chat_options_up.dds" pressed="EsoUI/Art/ChatWindow/chat_options_down.dds" mouseOver="EsoUI/Art/ChatWindow/chat_options_over.dds" />
+                    <OnInitialized>self:SetHidden(LibAddonMenu2 == nil)</OnInitialized>
+                    <OnClicked>AntiquityCurator.UI.OpenSettings()</OnClicked>
+                    <OnMouseEnter>AntiquityCurator.UI.SettingsButton_OnMouseEnter(self)</OnMouseEnter>
+                    <OnMouseExit>ClearTooltip(InformationTooltip)</OnMouseExit>
+                </Button>
+
                 <Backdrop name="$(parent)Search" tier="HIGH" inherits="ZO_SingleLineEditBackdrop_Keyboard">
                     <Dimensions x="260" />
-                    <Anchor point="TOPRIGHT" offsetX="-4" />
+                    <Anchor point="TOPRIGHT" offsetX="-40" />
                     <Controls>
                         <EditBox name="$(parent)Box" inherits="ZO_DefaultEditForBackdrop" defaultText="SI_ACUR_SEARCH_DEFAULT">
                             <OnTextChanged>AntiquityCurator.UI.OnSearchChanged(self)</OnTextChanged>

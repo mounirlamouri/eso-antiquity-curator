@@ -337,6 +337,18 @@ function UI.OnSearchChanged(editBox)
     if contents.view then contents.view:SetSearch(editBox:GetText()) end
 end
 
+function UI.SettingsButton_OnMouseEnter(button)
+    InitializeTooltip(InformationTooltip, button, BOTTOM, 0, -4, TOP)
+    SetTooltipText(InformationTooltip, GetString(SI_GAME_MENU_SETTINGS))
+end
+
+-- The settings panel is a screen of its own: the Journal closes by itself when
+-- it opens, the floating window has to be told.
+function UI.OpenSettings()
+    UI.HideWindow()
+    ACUR.Settings.Open()
+end
+
 --------------------------------------------------------------------------------
 -- Lists
 --------------------------------------------------------------------------------

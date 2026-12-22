@@ -38,7 +38,8 @@ scrying progress once started, codex entries found and, when known, where the
 lead came from. Click a row to track it and open the map; right-click to scry
 or link the reward in chat.
 
-`/curator expiring` lists the leads running out soon in chat.
+`/curator expiring` lists the leads running out soon in chat. The gear button
+next to the search box, or `/curator settings`, opens the settings.
 
 ## Reminders
 
@@ -113,6 +114,7 @@ Layout of `AntiquityCurator/`:
 | `Sources.lua` | Lead-origin log and the (empty) known-sources table |
 | `UI.xml`, `UI.lua` | The list (a `ZO_SortFilterList`), shared by the window and the Journal tab |
 | `Journal.lua` | Adds the Journal tab |
+| `Textures/` | The tab icon, drawn by `tools/make_icons.py` |
 | `Reminders.lua` | Login and zone-arrival reminders in chat and centre screen |
 | `Settings.lua` | LibAddonMenu panel |
 | `AntiquityCurator.lua` | Boot, events, slash commands |
