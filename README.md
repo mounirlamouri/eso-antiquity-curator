@@ -10,6 +10,14 @@ and which you have already dug up enough times to finish the codex.
 ![The Antiquity Curator tab in the Journal: a list of 87 leads sorted by expiry,
 with the zone, time left, reward and codex progress of each](img/journal-tab.png)
 
+## Install
+
+Download it from
+[ESOUI](https://www.esoui.com/downloads/info5286-AntiquityCurator.html), or take
+the zip from the
+[latest GitHub release](https://github.com/mounirlamouri/eso-antiquity-curator/releases/latest)
+and extract it into `Documents\Elder Scrolls Online\live\AddOns`.
+
 ## Where it lives
 
 - **A Journal tab**, right after Antiquities, in the keyboard UI.
