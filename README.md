@@ -7,6 +7,9 @@ The game's Antiquities codex has no way to sort your leads. With dozens of them
 it is hard to tell which ones are about to run out, which are worth the trip,
 and which you have already dug up enough times to finish the codex.
 
+![The Antiquity Curator tab in the Journal: a list of 87 leads sorted by expiry,
+with the zone, time left, reward and codex progress of each](img/journal-tab.png)
+
 ## Where it lives
 
 - **A Journal tab**, right after Antiquities, in the keyboard UI.
@@ -34,6 +37,9 @@ Hovering a row adds difficulty (in red when your Scrying skill is too low),
 scrying progress once started and codex entries found. Click a row to track it
 and open the map; right-click to scry or link the reward in chat.
 
+![A lead's tooltip: Infinite Tome Cover, a fragment of Infinite Tome with 0 of 3
+found, its reward, Master difficulty and 0 of 3 codex entries](img/tooltip.png)
+
 `/curator expiring` lists the leads running out soon in chat. The gear button
 next to the search box, or `/curator settings`, opens the settings.
 
@@ -59,6 +65,9 @@ totals. Reminders end with the time left on the first lead to expire.
   for leads expiring very soon: "2 leads expire very soon (earliest in 1d 4h)" at
   login (the lead's name when there is one), "Glenumbra: Breton Well expires very
   soon (in 1d 4h)" on arriving in a zone.
+
+![The centre-screen warning: "2 leads expire very soon (earliest in 7d
+12h)"](img/centre-screen-warning.png)
 
 After a loading screen, reminders wait 4 seconds: before that the chat windows
 may not exist and lead timers may not be loaded. With LibDebugLogger installed,
