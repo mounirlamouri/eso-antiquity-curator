@@ -280,13 +280,6 @@ local function TooltipText(entry)
     end
     table.insert(lines, zo_strformat(SI_ACUR_TT_RECOVERED, entry.numRecovered))
 
-    local source = entry.source
-    if source.known then
-        table.insert(lines, zo_strformat(SI_ACUR_TT_SOURCE, source.known))
-    elseif source.loggedZoneId then
-        table.insert(lines, zo_strformat(SI_ACUR_TT_LOGGED, GetZoneNameById(source.loggedZoneId)))
-    end
-
     return table.concat(lines, "\n")
 end
 
@@ -335,6 +328,18 @@ end
 function UI.OnSearchChanged(editBox)
     local contents = editBox:GetParent():GetParent()
     if contents.view then contents.view:SetSearch(editBox:GetText()) end
+end
+
+function UI.SettingsButton_OnMouseEnter(button)
+    InitializeTooltip(InformationTooltip, button, BOTTOM, 0, -4, TOP)
+    SetTooltipText(InformationTooltip, GetString(SI_GAME_MENU_SETTINGS))
+end
+
+-- The settings panel is a screen of its own: the Journal closes by itself when
+-- it opens, the floating window has to be told.
+function UI.OpenSettings()
+    UI.HideWindow()
+    ACUR.Settings.Open()
 end
 
 --------------------------------------------------------------------------------

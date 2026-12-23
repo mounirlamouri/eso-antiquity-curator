@@ -7,7 +7,7 @@ It is named after the ## Version in the manifest, so a file sitting on disk
 always says which build it is.
 
 Usage:
-    py -3 package.py                    # -> dist/AntiquityCurator-0.1.0.zip
+    py -3 package.py                    # -> dist/AntiquityCurator-1.0.0.zip
     py -3 package.py --out-dir .        # write it somewhere else
     py -3 package.py --dry-run          # list the contents, write nothing
 """

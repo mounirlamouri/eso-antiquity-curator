@@ -1,0 +1,6 @@
+[b]1.0.0[/b]
+[list]
+[*]First release.
+[*]Every antiquity lead you hold in one sortable list, with filters and search, in its own Journal tab or a movable window.
+[*]Reminders at login and on arriving in a zone, and a centre-screen warning for leads that expire very soon.
+[/list]

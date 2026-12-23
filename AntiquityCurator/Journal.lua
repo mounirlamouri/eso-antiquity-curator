@@ -59,13 +59,14 @@ local function CreateScene(panel)
     return scene
 end
 
+-- The icon is drawn by tools/make_icons.py.
 local function InsertTab(menuBarIconData)
     local tab = {
         categoryName = SI_ACUR_TITLE,
         descriptor   = Journal.SCENE_NAME,
-        normal    = "EsoUI/Art/TreeIcons/antiquities_indexIcon_scryable_UP.dds",
-        pressed   = "EsoUI/Art/TreeIcons/antiquities_indexIcon_scryable_DOWN.dds",
-        highlight = "EsoUI/Art/TreeIcons/antiquities_indexIcon_scryable_OVER.dds",
+        normal    = "AntiquityCurator/Textures/tab_up.dds",
+        pressed   = "AntiquityCurator/Textures/tab_down.dds",
+        highlight = "AntiquityCurator/Textures/tab_over.dds",
     }
 
     -- Right after Antiquities; at the end if that tab ever moves away.

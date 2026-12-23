@@ -2,7 +2,7 @@ local ADDON_NAME = "AntiquityCurator"
 
 local ACUR = {}
 ACUR.name = ADDON_NAME
-ACUR.version = "0.1.0"
+ACUR.version = "1.0.0"
 _G[ADDON_NAME] = ACUR
 
 -- What a lead pays out, as the list shows it. A set fragment reports the kind of
@@ -103,11 +103,6 @@ ACUR.defaults = {
     -- ReloadUI was called, whether the login reminder was shown, and the zones
     -- announced ({ [zoneId] = true }).
     reminderSession = { reloadAt = 0, loginShown = false, zones = {} },
-
-    -- Where the player was when each lead dropped, since the game keeps no
-    -- record of it: [antiquityId] = { zoneId = n, at = timestamp }.
-    -- Only covers leads picked up while the addon was installed.
-    leadLog = {},
 
     window = { point = CENTER, relPoint = CENTER, x = 0, y = 0 },
 }

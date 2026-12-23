@@ -1,5 +1,5 @@
 ZO_CreateStringId("SI_ACUR_TITLE", "Antiquity Curator")
-ZO_CreateStringId("SI_BINDING_NAME_ACUR_TOGGLE", "Toggle the leads window")
+ZO_CreateStringId("SI_BINDING_NAME_ACUR_TOGGLE", "Open the leads list")
 
 -- Window
 ZO_CreateStringId("SI_ACUR_SEARCH_DEFAULT", "Search name, zone or reward")
@@ -52,8 +52,6 @@ ZO_CreateStringId("SI_ACUR_TT_PROGRESS", "Scrying in progress: <<1>>/<<2>>")
 ZO_CreateStringId("SI_ACUR_TT_SKILL_LOW", "(scrying skill too low)")
 ZO_CreateStringId("SI_ACUR_TT_LORE", "Codex: <<1>>/<<2>> entries")
 ZO_CreateStringId("SI_ACUR_TT_RECOVERED", "Recovered <<1>> <<1[time/times]>>")
-ZO_CreateStringId("SI_ACUR_TT_SOURCE", "Lead from: <<1>>")
-ZO_CreateStringId("SI_ACUR_TT_LOGGED", "Lead found in: <<1>>")
 
 -- Row menu
 ZO_CreateStringId("SI_ACUR_MENU_TRACK", "Track and show on map")
@@ -99,5 +97,3 @@ ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL", "Open in the Journal")
 ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL_TT", "/curator and the keybind open the Antiquity Curator tab in the Journal. Off, or in gamepad mode, they open the floating window instead.")
 ZO_CreateStringId("SI_ACUR_SET_LOCK", "Lock window position")
 ZO_CreateStringId("SI_ACUR_SET_RESET_POS", "Reset position")
-ZO_CreateStringId("SI_ACUR_SET_FORGET_LOG", "Forget where leads were found")
-ZO_CreateStringId("SI_ACUR_SET_FORGET_LOG_TT", "Clears the zones the addon recorded when each lead dropped. The game keeps no copy.")

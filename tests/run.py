@@ -3,7 +3,7 @@
 Classify.lua calls no game API, so it loads into a plain Lua runtime with
 nothing stubbed. reminders_test.lua stubs what Reminders.lua calls and drives
 it through logins, reloads and zone changes. Everything else that reads the
-game (Model, UI, Sources) is only exercised in the client.
+game (Model, UI) is only exercised in the client.
 
 Usage:  py -3 tests/run.py
 Needs:  py -3 -m pip install lupa

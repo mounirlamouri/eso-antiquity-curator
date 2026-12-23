@@ -1,5 +1,5 @@
 ZO_CreateStringId("SI_ACUR_TITLE", "Antiquity Curator")
-ZO_CreateStringId("SI_BINDING_NAME_ACUR_TOGGLE", "Afficher la fenêtre des pistes")
+ZO_CreateStringId("SI_BINDING_NAME_ACUR_TOGGLE", "Ouvrir la liste des pistes")
 
 -- Window
 ZO_CreateStringId("SI_ACUR_SEARCH_DEFAULT", "Chercher un nom, une zone, une récompense")
@@ -52,8 +52,6 @@ ZO_CreateStringId("SI_ACUR_TT_PROGRESS", "Sondage en cours : <<1>>/<<2>>")
 ZO_CreateStringId("SI_ACUR_TT_SKILL_LOW", "(compétence de sondage insuffisante)")
 ZO_CreateStringId("SI_ACUR_TT_LORE", "Codex : <<1>>/<<2>> entrées")
 ZO_CreateStringId("SI_ACUR_TT_RECOVERED", "Récupérée <<1>> <<1[fois/fois]>>")
-ZO_CreateStringId("SI_ACUR_TT_SOURCE", "Piste obtenue : <<1>>")
-ZO_CreateStringId("SI_ACUR_TT_LOGGED", "Piste trouvée à : <<1>>")
 
 -- Row menu
 ZO_CreateStringId("SI_ACUR_MENU_TRACK", "Suivre et afficher sur la carte")
@@ -99,5 +97,3 @@ ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL", "Ouvrir dans le Journal")
 ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL_TT", "/curator et le raccourci ouvrent l'onglet Antiquity Curator du Journal. Désactivé, ou en mode manette, ils ouvrent la fenêtre flottante.")
 ZO_CreateStringId("SI_ACUR_SET_LOCK", "Verrouiller la position de la fenêtre")
 ZO_CreateStringId("SI_ACUR_SET_RESET_POS", "Réinitialiser la position")
-ZO_CreateStringId("SI_ACUR_SET_FORGET_LOG", "Oublier où les pistes ont été trouvées")
-ZO_CreateStringId("SI_ACUR_SET_FORGET_LOG_TT", "Efface les zones notées par l'addon à l'obtention de chaque piste. Le jeu n'en garde aucune copie.")
