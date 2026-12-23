@@ -31,9 +31,8 @@ furnishings, treasures, motifs, set fragments, never dug up; plus a free-text
 search.
 
 Hovering a row adds difficulty (in red when your Scrying skill is too low),
-scrying progress once started, codex entries found and, when known, where the
-lead came from. Click a row to track it and open the map; right-click to scry
-or link the reward in chat.
+scrying progress once started and codex entries found. Click a row to track it
+and open the map; right-click to scry or link the reward in chat.
 
 `/curator expiring` lists the leads running out soon in chat. The gear button
 next to the search box, or `/curator settings`, opens the settings.
@@ -71,11 +70,8 @@ leads expiring very soon (on).
 
 ## Where a lead comes from
 
-The game has no API for this. The addon records the zone you were in each time
-a lead drops (`EVENT_ANTIQUITY_LEAD_ACQUIRED`), so leads picked up after you
-install it show where they were found. `Sources.KNOWN` in `Sources.lua` is the
-place for a hand-made table of specific sources (bosses, fishing, quests); it
-is empty for now.
+Not shown: the game has no API for it. It would take a hand-made table of every
+lead's source, kept up to date with each patch.
 
 ## Requirements
 
@@ -108,7 +104,6 @@ Layout of `AntiquityCurator/`:
 | `Constants.lua` | Namespace, enums, saved-variable defaults |
 | `Classify.lua` | Reward kinds, urgency, codex progress, filters, sort keys, reminder bands and message shapes. No game API, unit tested |
 | `Model.lua` | Reads leads from the antiquity API into plain entries |
-| `Sources.lua` | Lead-origin log and the (empty) known-sources table |
 | `UI.xml`, `UI.lua` | The list (a `ZO_SortFilterList`), shared by the window and the Journal tab |
 | `Journal.lua` | Adds the Journal tab |
 | `Textures/` | The tab icon, drawn by `tools/make_icons.py` |

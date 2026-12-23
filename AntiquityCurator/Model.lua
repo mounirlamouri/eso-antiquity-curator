@@ -153,7 +153,6 @@ local function BuildEntry(antiquityId, now)
         entry.setFound, entry.setTotal = SetProgress(entry.setId)
     end
 
-    entry.source = ACUR.Sources.Describe(antiquityId)
     return entry
 end
 

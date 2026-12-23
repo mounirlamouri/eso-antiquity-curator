@@ -280,13 +280,6 @@ local function TooltipText(entry)
     end
     table.insert(lines, zo_strformat(SI_ACUR_TT_RECOVERED, entry.numRecovered))
 
-    local source = entry.source
-    if source.known then
-        table.insert(lines, zo_strformat(SI_ACUR_TT_SOURCE, source.known))
-    elseif source.loggedZoneId then
-        table.insert(lines, zo_strformat(SI_ACUR_TT_LOGGED, GetZoneNameById(source.loggedZoneId)))
-    end
-
     return table.concat(lines, "\n")
 end
 

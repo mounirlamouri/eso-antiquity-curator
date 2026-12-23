@@ -104,10 +104,5 @@ ACUR.defaults = {
     -- announced ({ [zoneId] = true }).
     reminderSession = { reloadAt = 0, loginShown = false, zones = {} },
 
-    -- Where the player was when each lead dropped, since the game keeps no
-    -- record of it: [antiquityId] = { zoneId = n, at = timestamp }.
-    -- Only covers leads picked up while the addon was installed.
-    leadLog = {},
-
     window = { point = CENTER, relPoint = CENTER, x = 0, y = 0 },
 }

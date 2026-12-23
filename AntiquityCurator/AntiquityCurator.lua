@@ -59,7 +59,6 @@ local function OnAddOnLoaded(_, addOnName)
 
     ACUR.db = ZO_SavedVars:NewAccountWide("AntiquityCurator_Data", 1, nil, ACUR.defaults)
 
-    ACUR.Sources.Initialize()
     ACUR.UI.Initialize()
     -- Guarded: the tab leans on main-menu internals. If a patch breaks them,
     -- say so once and carry on with the floating window.

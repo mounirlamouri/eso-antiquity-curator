@@ -15,7 +15,7 @@ Antiquity Curator puts every antiquity lead you hold in one sortable list: where
 [*][b]Expires[/b]: the time left, in red when it is urgent and yellow when it is soon. You choose how many days each means.
 [*][b]Reward[/b]: furnishing, motif, mythic, treasure with its gold value, and so on. For a set fragment, what the set gives and how many fragments you have.
 [*][b]Done[/b]: how many times you dug it up, against its number of codex entries (1/3).
-[*][b]Tooltip[/b]: difficulty, scrying progress, codex entries, and the zone you found the lead in.
+[*][b]Tooltip[/b]: difficulty, scrying progress and codex entries.
 [/list]
 Filters: scryable in this zone, expiring soon, furnishings, treasures, motifs, set fragments, never dug up.
 
@@ -37,15 +37,15 @@ Each one can be turned off in the settings.
 
 [size=3][b]Limits[/b][/size]
 [list]
-[*]The game does not tell addons where a lead comes from. The addon notes the zone you are in when you find one, so this only covers leads found after you install it.
+[*]It does not say where to find a lead: the game does not share that with addons.
 [*]PC only, made for the keyboard interface. In gamepad mode the list opens in the movable window, which has not been tested there yet.
 [*]In English and French. Other languages show the addon's own text in English.
 [/list]
 
 [size=3][b]Dependencies[/b][/size]
 None required.
-[b]Optional:[/b] [url=https://www.esoui.com/downloads/info7-LibAddonMenu.html]LibAddonMenu-2.0[/url] (the settings panel), [url=https://www.esoui.com/downloads/info2275-LibDebugLogger.html]LibDebugLogger[/url] (logs what the reminders did).
+[b]Optional:[/b] [url=https://www.esoui.com/downloads/info7-LibAddonMenu.html]LibAddonMenu-2.0[/url] (the settings panel).
 
-[b]AI disclosure:[/b] this addon was written with the help of an AI coding assistant (Claude). I review every change and test it in game.
+[b]AI disclosure:[/b] this addon was written with the help of an AI coding assistant. I review every change and test it in game.
 
 Source code and issues: [url=https://github.com/mounirlamouri/eso-antiquity-curator]github.com/mounirlamouri/eso-antiquity-curator[/url] (GPL-3.0).

@@ -111,16 +111,6 @@ function Settings.Initialize()
             name = GetString(SI_ACUR_SET_RESET_POS),
             func = function() ACUR.UI.ResetPosition() end,
         },
-        {
-            type = "button",
-            name = GetString(SI_ACUR_SET_FORGET_LOG),
-            tooltip = GetString(SI_ACUR_SET_FORGET_LOG_TT),
-            isDangerous = true,
-            func = function()
-                ZO_ClearTable(db.leadLog)
-                ACUR.UI.Refresh()
-            end,
-        },
     })
 end
 

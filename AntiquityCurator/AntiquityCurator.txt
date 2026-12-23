@@ -15,7 +15,6 @@ Localization/$(language).lua
 Constants.lua
 Classify.lua
 Model.lua
-Sources.lua
 UI.xml
 UI.lua
 Journal.lua
