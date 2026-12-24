@@ -4,11 +4,17 @@ local ACUR = AntiquityCurator
 -- Slash commands
 --------------------------------------------------------------------------------
 
+local USAGE = {
+    { "/curator",          SI_ACUR_HELP_OPEN },
+    { "/curator window",   SI_ACUR_HELP_WINDOW },
+    { "/curator expiring", SI_ACUR_HELP_EXPIRING },
+    { "/curator settings", SI_ACUR_HELP_SETTINGS },
+}
+
 local function PrintUsage()
-    d("|c9FD3FF/curator|r - open the leads list (Journal tab, or the window)")
-    d("|c9FD3FF/curator window|r - toggle the floating window")
-    d("|c9FD3FF/curator expiring|r - list leads running out soon in chat")
-    d("|c9FD3FF/curator settings|r - open the settings panel")
+    for _, line in ipairs(USAGE) do
+        d(ACUR.COLOR.head .. line[1] .. ACUR.COLOR.r .. " - " .. GetString(line[2]))
+    end
 end
 
 -- Chat summary of what is about to expire, soonest first.

@@ -47,7 +47,7 @@
         <Control name="AntiquityCuratorContents" virtual="true">
             <Controls>
                 <Control name="$(parent)Filter" inherits="ZO_ComboBox">
-                    <Dimensions x="220" />
+                    <Dimensions x="240" />
                     <Anchor point="TOPLEFT" />
                 </Control>
 
@@ -79,12 +79,12 @@
                     <Dimensions y="32" />
                     <Controls>
                         <Control name="$(parent)Name" inherits="ZO_SortHeader">
-                            <OnInitialized>ZO_SortHeader_Initialize(self, GetString(SI_ACUR_COL_NAME), "name", ZO_SORT_ORDER_UP, TEXT_ALIGN_LEFT, "ZoFontGameLargeBold")</OnInitialized>
+                            <OnInitialized>ZO_SortHeader_Initialize(self, GetString(SI_ANTIQUITY_TOOLTIP_TAG), "name", ZO_SORT_ORDER_UP, TEXT_ALIGN_LEFT, "ZoFontGameLargeBold")</OnInitialized>
                             <Anchor point="TOPLEFT" offsetX="42" />
                             <Dimensions x="262" y="32" />
                         </Control>
                         <Control name="$(parent)Zone" inherits="ZO_SortHeader">
-                            <OnInitialized>ZO_SortHeader_Initialize(self, GetString(SI_ACUR_COL_ZONE), "zoneName", ZO_SORT_ORDER_UP, TEXT_ALIGN_LEFT, "ZoFontGameLargeBold")</OnInitialized>
+                            <OnInitialized>ZO_SortHeader_Initialize(self, GetString(SI_CHAT_CHANNEL_NAME_ZONE), "zoneName", ZO_SORT_ORDER_UP, TEXT_ALIGN_LEFT, "ZoFontGameLargeBold")</OnInitialized>
                             <Anchor point="LEFT" relativeTo="$(parent)Name" relativePoint="RIGHT" offsetX="8" />
                             <Dimensions x="150" y="32" />
                         </Control>
@@ -94,7 +94,7 @@
                             <Dimensions x="90" y="32" />
                         </Control>
                         <Control name="$(parent)Reward" inherits="ZO_SortHeader">
-                            <OnInitialized>ZO_SortHeader_Initialize(self, GetString(SI_ACUR_COL_REWARD), "rewardOrder", ZO_SORT_ORDER_UP, TEXT_ALIGN_LEFT, "ZoFontGameLargeBold")</OnInitialized>
+                            <OnInitialized>ZO_SortHeader_Initialize(self, GetString(SI_LEVEL_UP_REWARDS_GAMEPAD_REWARD_SECTION_HEADER_SINGULAR), "rewardOrder", ZO_SORT_ORDER_UP, TEXT_ALIGN_LEFT, "ZoFontGameLargeBold")</OnInitialized>
                             <Anchor point="LEFT" relativeTo="$(parent)Expires" relativePoint="RIGHT" offsetX="8" />
                             <Dimensions x="236" y="32" />
                         </Control>
