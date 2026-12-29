@@ -1,0 +1,7 @@
+{
+  "id": 5286,
+  "title": "Antiquity Curator",
+  "zip": "AntiquityCurator-{version}.zip",
+  "description": "docs/esoui-description.txt",
+  "changelog": "docs/esoui-changelog-{version}.txt"
+}
