@@ -2,7 +2,7 @@
     <Controls>
         <Label name="AntiquityCuratorRowLabel" font="ZoFontGame" verticalAlignment="CENTER" wrapMode="ELLIPSIS" virtual="true" />
 
-        <!-- One lead. Column widths must match the headers below. -->
+        <!-- One lead. Column widths must match the headers below. UI.lua changes both for some languages. -->
         <Control name="AntiquityCuratorRow" mouseEnabled="true" virtual="true">
             <Dimensions y="34" />
             <OnMouseEnter>AntiquityCurator.UI.Row_OnMouseEnter(self)</OnMouseEnter>

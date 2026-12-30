@@ -62,7 +62,7 @@ local function ExpiresText(entry, now)
     if urgency == ACUR.URGENCY_EXPIRED then
         return ACUR.COLOR.urgent .. GetString(SI_ACUR_EXPIRED) .. ACUR.COLOR.r
     end
-    local text = ZO_FormatTimeLargestTwo(secondsLeft, TIME_FORMAT_STYLE_DESCRIPTIVE_MINIMAL_HIDE_ZEROES)
+    local text = ACUR.Classify.TidySpaces(ZO_FormatTimeLargestTwo(secondsLeft, TIME_FORMAT_STYLE_DESCRIPTIVE_MINIMAL_HIDE_ZEROES))
     return URGENCY_COLOR[urgency] .. text .. ACUR.COLOR.r
 end
 
@@ -106,6 +106,24 @@ end
 -- The list
 --------------------------------------------------------------------------------
 
+-- Languages whose countdown does not fit the Expires column of UI.xml (90): the
+-- game writes "33 Tage 12 h" in German for "33d 12h", and "23小时 59分钟" in
+-- Chinese for "23h 59m". The room comes from the antiquity name (262), so the
+-- two must add up to 352.
+local COLUMN_WIDTHS = {
+    de = { Name = 236, Expires = 116 },
+    zh = { Name = 236, Expires = 116 },
+}
+
+-- `parent` holds the columns: a row, or the headers.
+local function ApplyColumnWidths(parent)
+    local widths = COLUMN_WIDTHS[GetCVar("Language.2")]
+    if not widths then return end
+    for column, width in pairs(widths) do
+        parent:GetNamedChild(column):SetWidth(width)
+    end
+end
+
 local LeadList = ZO_SortFilterList:Subclass()
 
 function LeadList:New(...)
@@ -122,6 +140,7 @@ function LeadList:Initialize(control)
     self:SetAlternateRowBackgrounds(true)
     self:SetAutomaticallyColorRows(false)
     self:SetEmptyText(GetString(SI_ACUR_EMPTY))
+    ApplyColumnWidths(control:GetNamedChild("Headers"))
 
     self.masterList = {}
     self.searchText = ""
@@ -237,6 +256,9 @@ end
 
 function LeadList:SetupRow(row, data)
     local now = GetTimeStamp()
+    if not row.view then
+        ApplyColumnWidths(row)
+    end
     row.data = data
     row.view = self
 

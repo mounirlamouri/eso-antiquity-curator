@@ -340,6 +340,14 @@ do
     check("a note in the future (clock change) is a login", not Classify.IsReload(now, now + 60, limit))
 end
 
+print("\ntidy spaces")
+do
+    checkEqual("German days and hours", Classify.TidySpaces("33 Tage  12 h   "), "33 Tage 12 h")
+    checkEqual("no-break spaces", Classify.TidySpaces("33 Tage  12\194\160h\194\160  "), "33 Tage 12 h")
+    checkEqual("Chinese is left whole", Classify.TidySpaces("33天  12小时 "), "33天 12小时")
+    checkEqual("nothing to tidy", Classify.TidySpaces("33d 12h"), "33d 12h")
+end
+
 print("\nreminder defaults")
 do
     local defaults = ACUR.defaults

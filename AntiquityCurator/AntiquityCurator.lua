@@ -26,7 +26,7 @@ local function PrintExpiring()
     local shown = 0
     for _, entry in ipairs(leads) do
         if entry.expiresAt - now > ACUR.db.soonDays * ACUR.DAY then break end
-        local timeLeft = ZO_FormatTimeLargestTwo(math.max(entry.expiresAt - now, 0), TIME_FORMAT_STYLE_DESCRIPTIVE_MINIMAL_HIDE_ZEROES)
+        local timeLeft = ACUR.Classify.TidySpaces(ZO_FormatTimeLargestTwo(math.max(entry.expiresAt - now, 0), TIME_FORMAT_STYLE_DESCRIPTIVE_MINIMAL_HIDE_ZEROES))
         d(zo_strformat(SI_ACUR_CHAT_EXPIRING, entry.name, entry.zoneName, timeLeft))
         shown = shown + 1
     end

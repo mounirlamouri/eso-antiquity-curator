@@ -54,6 +54,17 @@ function Classify.RewardOrder(kind)
 end
 
 --------------------------------------------------------------------------------
+-- Text
+--------------------------------------------------------------------------------
+
+-- The game's German and Chinese countdowns leave doubled and trailing spaces
+-- where a unit is zero: "33 Tage  12 h   ". Some are no-break spaces, which
+-- are the two bytes 194 160.
+function Classify.TidySpaces(text)
+    return (text:gsub("\194\160", " "):gsub(" +", " "):gsub("^ ", ""):gsub(" $", ""))
+end
+
+--------------------------------------------------------------------------------
 -- Sort keys
 --------------------------------------------------------------------------------
 
