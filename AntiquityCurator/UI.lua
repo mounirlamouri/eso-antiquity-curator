@@ -107,10 +107,12 @@ end
 --------------------------------------------------------------------------------
 
 -- Languages whose countdown does not fit the Expires column of UI.xml (90): the
--- game writes "33 Tage 12 h" in German for "33d 12h". The room comes from the
--- antiquity name (262), so the two must add up to 352.
+-- game writes "33 Tage 12 h" in German for "33d 12h", and "23小时 59分钟" in
+-- Chinese for "23h 59m". The room comes from the antiquity name (262), so the
+-- two must add up to 352.
 local COLUMN_WIDTHS = {
     de = { Name = 236, Expires = 116 },
+    zh = { Name = 236, Expires = 116 },
 }
 
 -- `parent` holds the columns: a row, or the headers.
