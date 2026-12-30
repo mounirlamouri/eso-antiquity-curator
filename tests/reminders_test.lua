@@ -1,5 +1,6 @@
 -- Drives Reminders.lua through logins, reloads and zone changes with a stubbed
 -- game: when it reads the leads, what it sends, and what it does not repeat.
+-- Then the other chat lines, from AntiquityCurator.lua.
 -- The stubs are not the game: zo_strformat here only knows <<n>> and
 -- <<n[one/many]>>. Run with: py -3 tests/run.py
 -- run.py provides LoadAddonFile(name).
@@ -72,6 +73,7 @@ LibDebugLogger = function()
 end
 
 LoadAddonFile("Localization/en.lua")
+LoadAddonFile("Chat.lua")
 
 --------------------------------------------------------------------------------
 -- Helpers
@@ -132,7 +134,9 @@ local function Travel(zoneId)
     RunTimers()
 end
 
-local LOGIN_SOON = "chat: Antiquity Curator: 1 lead expiring soon (in 5d). Type /curator to see your leads."
+-- How every chat line starts, unlike the centre-screen ones.
+local CHAT = "chat: [Antiquity Curator] "
+local LOGIN_SOON = CHAT .. "1 lead expiring soon (in 5d). Type /curator to see your leads."
 
 --------------------------------------------------------------------------------
 
@@ -150,7 +154,7 @@ do
     checkSent("the log says what was read and sent", logged, {
         "login",
         "1 leads: 0 very soon (2 days), 1 soon (7 days), 0 with no timer",
-        "chat: Antiquity Curator: 1 lead expiring |cE8C15Asoon|r (in 5d). Type /curator to see your leads.",
+        "chat: 1 lead expiring |cE8C15Asoon|r (in 5d). Type /curator to see your leads.",
     })
 
     now = now + 10 * 60
@@ -191,7 +195,7 @@ do
     zone = 3
     leads = { Lead("Coin", 3, "Glenumbra", 0) }
     Activate(); RunTimers()
-    checkSent("a timer of 0 is in no band", Take(), { "chat: Glenumbra: 1 lead" })
+    checkSent("a timer of 0 is in no band", Take(), { CHAT .. "Glenumbra: 1 lead" })
     leads = { Lead("Coin", 3, "Glenumbra", 5) }
     now = now + 5
     handlers[EVENT_ANTIQUITIES_UPDATED](); RunTimers()
@@ -218,9 +222,9 @@ do
     }
     Activate(); RunTimers()
     checkSent("login line first, then the zone's", Take(), {
-        "chat: Antiquity Curator: 2 leads expiring very soon, 1 soon (earliest in 1d). Type /curator to see your leads.",
+        CHAT .. "2 leads expiring very soon, 1 soon (earliest in 1d). Type /curator to see your leads.",
         "screen: 2 leads expire very soon (earliest in 1d)",
-        "chat: Glenumbra: 2 leads, 1 expiring very soon, 1 soon (earliest in 1d)",
+        CHAT .. "Glenumbra: 2 leads, 1 expiring very soon, 1 soon (earliest in 1d)",
         "screen: Glenumbra: Breton Well expires very soon (in 1d)",
     })
     handlers[EVENT_ZONE_CHANGED]()
@@ -228,7 +232,7 @@ do
     zone = 19
     handlers[EVENT_ZONE_CHANGED]()
     checkSent("walking into a zone speaks at once", Take(), {
-        "chat: Stormhaven: 1 lead, 1 expiring very soon (in 1d)", "screen: Stormhaven: Urn expires very soon (in 1d)",
+        CHAT .. "Stormhaven: 1 lead, 1 expiring very soon (in 1d)", "screen: Stormhaven: Urn expires very soon (in 1d)",
     })
     Travel(3)
     checkSent("a zone speaks once per session", Take(), {})
@@ -244,7 +248,7 @@ do
     ACUR.db.remindLoginChat = false
     Activate(); RunTimers()
     checkSent("the zone warning replaces a login warning it covers", Take(), {
-        "chat: Glenumbra: 1 lead, 1 expiring very soon (in 1d)", "screen: Glenumbra: Breton Well expires very soon (in 1d)",
+        CHAT .. "Glenumbra: 1 lead, 1 expiring very soon (in 1d)", "screen: Glenumbra: Breton Well expires very soon (in 1d)",
     })
     handlers[EVENT_ANTIQUITIES_UPDATED](); RunTimers()
     checkSent("and the login warning does not follow later", Take(), {})
@@ -256,9 +260,9 @@ do
     zone = 3
     leads = { Lead("Pot", 3, "Glenumbra", 20) }
     Activate(); RunTimers()
-    checkSent("the zone line", Take(), { "chat: Glenumbra: 1 lead" })
+    checkSent("the zone line", Take(), { CHAT .. "Glenumbra: 1 lead" })
     LoadUI(); Activate(); RunTimers()
-    checkSent("again after logging back in", Take(), { "chat: Glenumbra: 1 lead" })
+    checkSent("again after logging back in", Take(), { CHAT .. "Glenumbra: 1 lead" })
 end
 
 print("\nreminders: a second loading screen before the check")
@@ -272,6 +276,47 @@ do
     checkSent("nothing behind the loading screen", Take(), {})
     Activate(); RunTimers()
     checkSent("the login line comes after it", Take(), { LOGIN_SOON })
+end
+
+print("\nchat: the other lines")
+do
+    -- Load the addon the way the game does, with a Journal tab that fails.
+    EVENT_ADD_ON_LOADED = 5
+    function EVENT_MANAGER:UnregisterForEvent() end
+    SLASH_COMMANDS = {}
+    zo_strlower, zo_strtrim = string.lower, function(text) return text end
+    local function Nothing() end
+    ACUR.UI = { Initialize = Nothing }
+    ACUR.Settings = { Initialize = Nothing }
+    ACUR.Journal = { Initialize = function() error("no menu", 0) end }
+    ACUR.Reminders = { Initialize = Nothing }
+    NewDb()
+    local db = ACUR.db
+    ZO_SavedVars = { NewAccountWide = function() return db end }
+    LoadAddonFile("AntiquityCurator.lua")
+    handlers[EVENT_ADD_ON_LOADED](EVENT_ADD_ON_LOADED, "AntiquityCurator")
+    checkSent("the Journal error", Take(), {
+        CHAT .. "Could not add the Journal tab, using the floating window (no menu)",
+    })
+
+    local slash = SLASH_COMMANDS["/curator"]
+    leads = { Lead("Coin", 19, "Stormhaven", 5), Lead("Urn", 3, "Glenumbra", 1), Lead("Pot", 3, "Glenumbra", 20) }
+    -- Reminders and this command cover leads the list's checkbox hides.
+    leads[1].skillTooLow, db.hideSkillTooLow = true, true
+    slash("expiring")
+    checkSent("/curator expiring", Take(), {
+        CHAT .. "Urn (Glenumbra): 1d left", CHAT .. "Coin (Stormhaven): 5d left",
+    })
+    leads = {}
+    slash("expiring")
+    checkSent("/curator expiring with nothing to say", Take(), { CHAT .. "No lead expires within 7 days." })
+    slash("help")
+    checkSent("the help", Take(), {
+        CHAT .. "/curator - open the leads list (Journal tab, or the window)",
+        CHAT .. "/curator window - toggle the floating window",
+        CHAT .. "/curator expiring - list leads running out soon in chat",
+        CHAT .. "/curator settings - open the settings panel",
+    })
 end
 
 print(string.format("\n%d checks, %d failed", checks, failures))

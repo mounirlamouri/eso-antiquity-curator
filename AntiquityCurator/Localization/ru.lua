@@ -12,6 +12,7 @@ ZO_CreateStringId("SI_ACUR_SEARCH_DEFAULT", "Название, область и
 ZO_CreateStringId("SI_ACUR_HINT", "Щелчок: показать на карте  -  Правая кнопка: меню")
 ZO_CreateStringId("SI_ACUR_EMPTY", "Нет зацепок, соответствующих фильтру.")
 ZO_CreateStringId("SI_ACUR_SUMMARY", "<<1>> <<1[зацепок/зацепка/зацепки/зацепок]>>  ·  <<2>> в течение <<4>> <<4[дня/дней/дней]>>  ·  еще <<3>> в течение <<5>> <<5[дня/дней/дней]>>")
+ZO_CreateStringId("SI_ACUR_SUMMARY_HIDDEN", "скрыто: <<1>>")
 
 -- Columns. The other headers are the game's own strings (UI.xml).
 ZO_CreateStringId("SI_ACUR_COL_EXPIRES", "Истекает")
@@ -30,6 +31,7 @@ ZO_CreateStringId("SI_ACUR_REWARD_LIST", "Одна из нескольких")
 ZO_CreateStringId("SI_ACUR_FILTER_ZONE", "Можно лоцировать здесь")
 ZO_CreateStringId("SI_ACUR_FILTER_EXPIRING", "Скоро истекают")
 ZO_CreateStringId("SI_ACUR_FILTER_NEVER", "Ни разу не выкопаны")
+ZO_CreateStringId("SI_ACUR_HIDE_SKILL_LOW", "Скрыть недоступные по навыку")
 
 -- Tooltip
 ZO_CreateStringId("SI_ACUR_TT_SET", "Фрагмент набора реликвий: <<1>> (найдено <<2>>/<<3>>)")
@@ -43,7 +45,7 @@ ZO_CreateStringId("SI_ACUR_MENU_TRACK", "Отслеживать и показа�
 
 -- Chat
 ZO_CreateStringId("SI_ACUR_CHAT_EXPIRING", "<<1>> (<<2>>): осталось <<3>>")
-ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "Antiquity Curator: не удалось добавить вкладку в журнал, используется отдельное окно (<<1>>)")
+ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "Не удалось добавить вкладку в журнал, используется отдельное окно (<<1>>)")
 ZO_CreateStringId("SI_ACUR_CHAT_NONE_EXPIRING", "Ни одна зацепка не истекает в течение <<1>> <<1[дня/дней/дней]>>.")
 
 -- Help: what each /curator command does, shown after its name.
@@ -55,7 +57,7 @@ ZO_CreateStringId("SI_ACUR_HELP_SETTINGS", "открыть настройки")
 -- Reminders. The band words come in coloured as <<2>> (or <<3>>).
 ZO_CreateStringId("SI_ACUR_BAND_VERY_SOON", "очень скоро")
 ZO_CreateStringId("SI_ACUR_BAND_SOON", "скоро")
-ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>: <<2>>. Введите /curator, чтобы увидеть свои зацепки.")
+ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>. Введите /curator, чтобы увидеть свои зацепки.")
 ZO_CreateStringId("SI_ACUR_REMIND_LOGIN_CLAUSE", "<<1>> <<1[зацепка истекает/зацепки истекают/зацепок истекают]>> <<2>>")
 ZO_CreateStringId("SI_ACUR_REMIND_SHORT_CLAUSE", "<<1>> <<2>>")
 -- <<1>> the counts, <<3>> the time left on the first to expire. Worded to fit

@@ -14,6 +14,8 @@ ZO_CreateStringId("SI_ACUR_SEARCH_DEFAULT", "Search name, zone or reward")
 ZO_CreateStringId("SI_ACUR_HINT", "Click: track on map  -  Right-click: more")
 ZO_CreateStringId("SI_ACUR_EMPTY", "No lead matches this filter.")
 ZO_CreateStringId("SI_ACUR_SUMMARY", "<<1>> <<1[lead/leads]>>  ·  <<2>> within <<4>> <<4[day/days]>>  ·  <<3>> more within <<5>> <<5[day/days]>>")
+-- Follows the summary: leads the checkbox hides.
+ZO_CreateStringId("SI_ACUR_SUMMARY_HIDDEN", "<<1>> hidden")
 
 -- Columns. The other headers are the game's own strings (UI.xml).
 ZO_CreateStringId("SI_ACUR_COL_EXPIRES", "Expires")
@@ -32,6 +34,8 @@ ZO_CreateStringId("SI_ACUR_REWARD_LIST", "One of several rewards")
 ZO_CreateStringId("SI_ACUR_FILTER_ZONE", "Scryable in this zone")
 ZO_CreateStringId("SI_ACUR_FILTER_EXPIRING", "Expiring soon")
 ZO_CreateStringId("SI_ACUR_FILTER_NEVER", "Never dug up")
+-- The checkbox next to the filters. At most about 310 wide (UI.xml).
+ZO_CreateStringId("SI_ACUR_HIDE_SKILL_LOW", "Hide leads I lack the skill for")
 
 -- Tooltip
 ZO_CreateStringId("SI_ACUR_TT_SET", "Fragment of <<1>> (<<2>>/<<3>> found)")
@@ -43,9 +47,9 @@ ZO_CreateStringId("SI_ACUR_TT_RECOVERED", "Recovered <<1>> <<1[time/times]>>")
 -- Row menu
 ZO_CreateStringId("SI_ACUR_MENU_TRACK", "Track and show on map")
 
--- Chat
+-- Chat. Chat.lua starts every line with the addon's name.
 ZO_CreateStringId("SI_ACUR_CHAT_EXPIRING", "<<1>> (<<2>>): <<3>> left")
-ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "Antiquity Curator: could not add the Journal tab, using the floating window (<<1>>)")
+ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "Could not add the Journal tab, using the floating window (<<1>>)")
 ZO_CreateStringId("SI_ACUR_CHAT_NONE_EXPIRING", "No lead expires within <<1>> <<1[day/days]>>.")
 
 -- Help: what each /curator command does, shown after its name.
@@ -57,7 +61,7 @@ ZO_CreateStringId("SI_ACUR_HELP_SETTINGS", "open the settings panel")
 -- Reminders. The band words come in coloured as <<2>> (or <<3>>).
 ZO_CreateStringId("SI_ACUR_BAND_VERY_SOON", "very soon")
 ZO_CreateStringId("SI_ACUR_BAND_SOON", "soon")
-ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>: <<2>>. Type /curator to see your leads.")
+ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>. Type /curator to see your leads.")
 ZO_CreateStringId("SI_ACUR_REMIND_LOGIN_CLAUSE", "<<1>> <<1[lead/leads]>> expiring <<2>>")
 ZO_CreateStringId("SI_ACUR_REMIND_SHORT_CLAUSE", "<<1>> <<2>>")
 -- <<1>> the counts, <<2>> how many leads they add up to, <<3>> the time left on the first to expire.

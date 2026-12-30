@@ -13,6 +13,7 @@ Localization/en.lua
 Localization/$(language).lua
 
 Constants.lua
+Chat.lua
 Classify.lua
 Model.lua
 UI.xml

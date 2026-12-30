@@ -9,6 +9,7 @@ ZO_CreateStringId("SI_ACUR_SEARCH_DEFAULT", "Nombre, zona o recompensa")
 ZO_CreateStringId("SI_ACUR_HINT", "Clic: rastrear en el mapa  -  Clic derecho: menú")
 ZO_CreateStringId("SI_ACUR_EMPTY", "Ninguna pista coincide con este filtro.")
 ZO_CreateStringId("SI_ACUR_SUMMARY", "<<1>> <<1[pista/pistas]>>  ·  <<2>> en menos de <<4>> <<4[día/días]>>  ·  <<3>> más en menos de <<5>> <<5[día/días]>>")
+ZO_CreateStringId("SI_ACUR_SUMMARY_HIDDEN", "<<1>> <<1[oculta/ocultas]>>")
 
 -- Columns. The other headers are the game's own strings (UI.xml).
 ZO_CreateStringId("SI_ACUR_COL_EXPIRES", "Caduca")
@@ -27,6 +28,7 @@ ZO_CreateStringId("SI_ACUR_REWARD_LIST", "Una entre varias")
 ZO_CreateStringId("SI_ACUR_FILTER_ZONE", "Videncia en esta zona")
 ZO_CreateStringId("SI_ACUR_FILTER_EXPIRING", "Caducan pronto")
 ZO_CreateStringId("SI_ACUR_FILTER_NEVER", "Nunca desenterradas")
+ZO_CreateStringId("SI_ACUR_HIDE_SKILL_LOW", "Ocultar si falta nivel de habilidad")
 
 -- Tooltip
 ZO_CreateStringId("SI_ACUR_TT_SET", "Fragmento de conjunto de antigüedad: <<1>> (<<2>>/<<3>> encontrados)")
@@ -40,7 +42,7 @@ ZO_CreateStringId("SI_ACUR_MENU_TRACK", "Rastrear y mostrar en el mapa")
 
 -- Chat
 ZO_CreateStringId("SI_ACUR_CHAT_EXPIRING", "<<1>> (<<2>>): caduca en <<3>>")
-ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "Antiquity Curator: no se ha podido añadir la pestaña al diario, se usará la ventana flotante (<<1>>)")
+ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "No se ha podido añadir la pestaña al diario, se usará la ventana flotante (<<1>>)")
 ZO_CreateStringId("SI_ACUR_CHAT_NONE_EXPIRING", "Ninguna pista caduca en menos de <<1>> <<1[día/días]>>.")
 
 -- Help: what each /curator command does, shown after its name.
@@ -52,7 +54,7 @@ ZO_CreateStringId("SI_ACUR_HELP_SETTINGS", "abrir los ajustes")
 -- Reminders. The band words come in coloured as <<2>> (or <<3>>).
 ZO_CreateStringId("SI_ACUR_BAND_VERY_SOON", "muy pronto")
 ZO_CreateStringId("SI_ACUR_BAND_SOON", "pronto")
-ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>: <<2>>. Escribe /curator para ver tus pistas.")
+ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>. Escribe /curator para ver tus pistas.")
 ZO_CreateStringId("SI_ACUR_REMIND_LOGIN_CLAUSE", "<<1>> <<1[pista caduca/pistas caducan]>> <<2>>")
 ZO_CreateStringId("SI_ACUR_REMIND_SHORT_CLAUSE", "<<1>> <<2>>")
 -- <<1>> the counts, <<2>> how many leads they add up to, <<3>> the time left on the first to expire.

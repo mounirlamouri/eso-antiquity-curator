@@ -45,8 +45,8 @@ local FILTER_LABEL = {
 }
 
 -- The floating window and its list, and the Journal tab's list. Each list is
--- its own LeadList over its own copy of AntiquityCuratorContents; filter and
--- sort are shared through the saved variables, search is per list.
+-- its own LeadList over its own copy of AntiquityCuratorContents; filter,
+-- checkbox and sort are shared through the saved variables, search is per list.
 local window, windowView, journalView
 
 --------------------------------------------------------------------------------
@@ -144,6 +144,7 @@ function LeadList:Initialize(control)
 
     self.masterList = {}
     self.searchText = ""
+    self.numHiddenBySkill = 0
     self.summaryLabel = control:GetNamedChild("Summary")
     self.sortFunction = function(a, b)
         return ZO_TableOrderingFunction(a.data, b.data, self.currentSortKey, ACUR.Classify.SORT_KEYS, self.currentSortOrder)
@@ -152,6 +153,7 @@ function LeadList:Initialize(control)
     control.view = self
 
     self:InitializeFilter()
+    self:InitializeSkillCheckBox()
     self:ApplySavedState()
 
     -- Redraws the visible rows, not the data, so the countdowns tick.
@@ -177,14 +179,27 @@ function LeadList:InitializeFilter()
     end
 end
 
--- Filter and sort live in the saved variables, so the window and the Journal
--- tab agree. Each list re-reads them when it is about to show.
+function LeadList:InitializeSkillCheckBox()
+    self.skillCheckBox = self.control:GetNamedChild("HideSkillTooLow")
+    ZO_CheckButton_SetLabelText(self.skillCheckBox, GetString(SI_ACUR_HIDE_SKILL_LOW))
+    ZO_CheckButton_SetToggleFunction(self.skillCheckBox, function(_, checked)
+        UI.SetHideSkillTooLow(checked)
+    end)
+end
+
+function LeadList:ApplySkillCheckBox()
+    ZO_CheckButton_SetCheckState(self.skillCheckBox, ACUR.db.hideSkillTooLow)
+end
+
+-- Filter, checkbox and sort live in the saved variables, so the window and the
+-- Journal tab agree. Each list re-reads them when it is about to show.
 function LeadList:ApplySavedState()
     local filterId = ACUR.db.lastFilter
     if not self.filterItems[filterId] then filterId = ACUR.FILTER_ALL end
     self.filterId = filterId
     local IGNORE_CALLBACK = true
     self.filterComboBox:SelectItem(self.filterItems[filterId], IGNORE_CALLBACK)
+    self:ApplySkillCheckBox()
 
     -- 0.1.0 saved "secondsLeft", which no column uses.
     if not ACUR.Classify.SORT_KEYS[ACUR.db.sortKey] then
@@ -206,10 +221,16 @@ function LeadList:Open()
     self:RefreshData()
 end
 
+-- The counts are of every lead held, whatever is filtered out, so an expiring
+-- lead the checkbox hides still shows up in them.
 function LeadList:RefreshSummary()
     local summary = ACUR.Classify.Summarize(self.masterList, GetTimeStamp(), ACUR.db.urgentDays, ACUR.db.soonDays)
-    self.summaryLabel:SetText(zo_strformat(SI_ACUR_SUMMARY, summary.total, summary.urgent, summary.soon,
-        ACUR.db.urgentDays, ACUR.db.soonDays))
+    local text = zo_strformat(SI_ACUR_SUMMARY, summary.total, summary.urgent, summary.soon,
+        ACUR.db.urgentDays, ACUR.db.soonDays)
+    if self.numHiddenBySkill > 0 then
+        text = text .. "  ·  " .. zo_strformat(SI_ACUR_SUMMARY_HIDDEN, self.numHiddenBySkill)
+    end
+    self.summaryLabel:SetText(text)
 end
 
 function LeadList:SetSearch(text)
@@ -225,16 +246,19 @@ function LeadList:FilterScrollList()
     local scrollData = ZO_ScrollList_GetDataList(self.list)
     ZO_ClearNumericallyIndexedTable(scrollData)
 
-    local context = {
-        zoneId   = ACUR.Model.CurrentZoneId(),
-        soonDays = ACUR.db.soonDays,
-        now      = GetTimeStamp(),
-    }
-    for _, entry in ipairs(self.masterList) do
-        if ACUR.Classify.PassesFilter(entry, self.filterId, context)
-            and ACUR.Classify.MatchesSearch(entry, self.searchText) then
-            table.insert(scrollData, ZO_ScrollList_CreateDataEntry(ROW_TYPE, entry))
-        end
+    local shown
+    shown, self.numHiddenBySkill = ACUR.Classify.SelectEntries(self.masterList, {
+        filterId        = self.filterId,
+        search          = self.searchText,
+        hideSkillTooLow = ACUR.db.hideSkillTooLow,
+        context = {
+            zoneId   = ACUR.Model.CurrentZoneId(),
+            soonDays = ACUR.db.soonDays,
+            now      = GetTimeStamp(),
+        },
+    })
+    for _, entry in ipairs(shown) do
+        table.insert(scrollData, ZO_ScrollList_CreateDataEntry(ROW_TYPE, entry))
     end
 end
 
@@ -312,6 +336,51 @@ local function TooltipText(entry)
     return table.concat(lines, "\n")
 end
 
+-- Both tooltips go to the left of the row, clear of the list.
+local function ShowLeadTooltip(row)
+    InitializeTooltip(InformationTooltip, row, RIGHT, -10, 0, LEFT)
+    SetTooltipText(InformationTooltip, TooltipText(row.data))
+end
+
+-- Whether the character knows the motif, in the words of the game's gamepad
+-- tooltip (ZO_Tooltip:LayoutBook in itemtooltips.lua). What the keyboard one
+-- says is not in the game's Lua, so this may repeat it. Read on each hover, as
+-- learning the motif changes it.
+local function AddMotifKnowledge(itemLink)
+    if not IsItemLinkBookPartOfCollection(itemLink) then return end
+    local text
+    if IsItemLinkBookKnown(itemLink) then
+        text = GetString(SI_LORE_LIBRARY_IN_LIBRARY)
+    else
+        text = ZO_SUCCEEDED_TEXT:Colorize(GetString(SI_LORE_LIBRARY_USE_TO_LEARN))
+    end
+    ItemTooltip:AddVerticalPadding(18)
+    ItemTooltip:AddLine(text, "ZoFontGameMedium", ZO_TOOLTIP_DEFAULT_COLOR:UnpackRGB())
+end
+
+-- The game's own tooltip for the reward, as its Antiquities tab shows it
+-- (ZO_Rewards_Shared_ShowRewardTooltip in rewards_manager.lua), but without the
+-- comparison with equipped gear: there is no room for it left of the list.
+-- Returns false when there is no reward to show.
+local function ShowRewardTooltip(row)
+    local entry = row.data
+    local rewardType = entry.rewardId ~= 0 and GetRewardType(entry.rewardId)
+    if not rewardType then return false end
+
+    local isList = rewardType == REWARD_ENTRY_TYPE_REWARD_LIST or rewardType == REWARD_ENTRY_TYPE_CHOICE
+    local tooltip = isList and InformationTooltip or ItemTooltip
+    local QUANTITY = 1
+    InitializeTooltip(tooltip, row, RIGHT, -10, 0, LEFT)
+    tooltip:SetReward(entry.rewardId, QUANTITY)
+    if not isList then
+        ItemTooltip:HideComparativeTooltips()
+        if entry.rewardKind == ACUR.REWARD_MOTIF then
+            AddMotifKnowledge(entry.reward.link)
+        end
+    end
+    return true
+end
+
 local function TrackOnMap(entry)
     SetTrackedAntiquityId(entry.antiquityId)
     WORLD_MAP_MANAGER:ShowAntiquityOnMap(entry.antiquityId)
@@ -335,8 +404,7 @@ end
 function UI.Row_OnMouseEnter(row)
     if not row.view then return end
     row.view:Row_OnMouseEnter(row)
-    InitializeTooltip(InformationTooltip, row, RIGHT, -10, 0, LEFT)
-    SetTooltipText(InformationTooltip, TooltipText(row.data))
+    ShowLeadTooltip(row)
 end
 
 function UI.Row_OnMouseExit(row)
@@ -351,6 +419,26 @@ function UI.Row_OnMouseUp(row, button, upInside)
     elseif button == MOUSE_BUTTON_INDEX_RIGHT then
         ShowRowMenu(row)
     end
+end
+
+-- The Reward column is a control of its own over the row: the row gets an exit
+-- when the mouse enters it, so it highlights the row again.
+function UI.Reward_OnMouseEnter(label)
+    local row = label:GetParent()
+    if not row.view then return end
+    row.view:Row_OnMouseEnter(row)
+    if not ShowRewardTooltip(row) then
+        ShowLeadTooltip(row)
+    end
+end
+
+function UI.Reward_OnMouseExit(label)
+    UI.Row_OnMouseExit(label:GetParent())
+    ClearTooltip(ItemTooltip)
+end
+
+function UI.Reward_OnMouseUp(label, button, upInside)
+    UI.Row_OnMouseUp(label:GetParent(), button, upInside)
 end
 
 -- Box -> Search backdrop -> Contents, which carries its list as `view`.
@@ -380,11 +468,21 @@ local function EachView(callback)
     if journalView then callback(journalView) end
 end
 
--- Lead and dig events call this: rebuild whichever list is on screen; a
+-- Lead, dig and skill events call this: rebuild whichever list is on screen; a
 -- hidden one rebuilds when it next opens.
 function UI.Refresh()
     EachView(function(view)
         if view:IsShown() then view:RefreshData() end
+    end)
+end
+
+-- The checkbox above either list. Both follow it at once, in case the window is
+-- open along with the Journal.
+function UI.SetHideSkillTooLow(hide)
+    ACUR.db.hideSkillTooLow = hide
+    EachView(function(view)
+        view:ApplySkillCheckBox()
+        if view:IsShown() then view:RefreshFilters() end
     end)
 end
 

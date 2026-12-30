@@ -15,9 +15,9 @@ Antiquity Curator puts every antiquity lead you hold in one sortable list: where
 [*][b]Expires[/b]: the time left, in red when it is urgent and yellow when it is soon. You choose how many days each means.
 [*][b]Reward[/b]: furnishing, motif, mythic, treasure with its gold value, and so on. For a set fragment, what the set gives and how many fragments you have.
 [*][b]Done[/b]: how many times you dug it up, against its number of codex entries (1/3).
-[*][b]Tooltip[/b]: difficulty, scrying progress and codex entries.
+[*][b]Tooltip[/b]: difficulty, scrying progress and codex entries. Over the reward, the game's own tooltip for it, and whether your character already knows the motif.
 [/list]
-Filters: scryable in this zone, expiring soon, furnishings, treasures, motifs, set fragments, never dug up.
+Filters: scryable in this zone, expiring soon, furnishings, treasures, motifs, set fragments, never dug up. A checkbox hides the leads your character lacks the skills to scry.
 
 [size=3][b]Reminders[/b][/size]
 [list]

@@ -10,6 +10,7 @@ ZO_CreateStringId("SI_ACUR_SEARCH_DEFAULT", "搜索名称、区域或奖励")
 ZO_CreateStringId("SI_ACUR_HINT", "点击：在地图上追踪  -  右键点击：菜单")
 ZO_CreateStringId("SI_ACUR_EMPTY", "没有符合筛选条件的线索。")
 ZO_CreateStringId("SI_ACUR_SUMMARY", "<<1>>条线索  ·  <<4>>天内过期：<<2>>条  ·  <<5>>天内过期：另有<<3>>条")
+ZO_CreateStringId("SI_ACUR_SUMMARY_HIDDEN", "已隐藏<<1>>条")
 
 -- Columns. The other headers are the game's own strings (UI.xml).
 ZO_CreateStringId("SI_ACUR_COL_EXPIRES", "剩余时间")
@@ -28,6 +29,7 @@ ZO_CreateStringId("SI_ACUR_REWARD_LIST", "多种奖励之一")
 ZO_CreateStringId("SI_ACUR_FILTER_ZONE", "可在此区域探知")
 ZO_CreateStringId("SI_ACUR_FILTER_EXPIRING", "即将过期")
 ZO_CreateStringId("SI_ACUR_FILTER_NEVER", "从未发掘")
+ZO_CreateStringId("SI_ACUR_HIDE_SKILL_LOW", "隐藏技能等级不足的线索")
 
 -- Tooltip
 ZO_CreateStringId("SI_ACUR_TT_SET", "古物套装碎片：<<1>>（已找到<<2>>/<<3>>）")
@@ -41,7 +43,7 @@ ZO_CreateStringId("SI_ACUR_MENU_TRACK", "追踪并展示于地图中")
 
 -- Chat
 ZO_CreateStringId("SI_ACUR_CHAT_EXPIRING", "<<1>>（<<2>>）：剩余<<3>>")
-ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "Antiquity Curator：无法在日志中添加标签页，将使用浮动窗口（<<1>>）")
+ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "无法在日志中添加标签页，将使用浮动窗口（<<1>>）")
 ZO_CreateStringId("SI_ACUR_CHAT_NONE_EXPIRING", "<<1>>天内没有线索过期。")
 
 -- Help: what each /curator command does, shown after its name.
@@ -53,7 +55,7 @@ ZO_CreateStringId("SI_ACUR_HELP_SETTINGS", "打开设置")
 -- Reminders. The band words come in coloured as <<2>> (or <<3>>).
 ZO_CreateStringId("SI_ACUR_BAND_VERY_SOON", "马上")
 ZO_CreateStringId("SI_ACUR_BAND_SOON", "即将")
-ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>：<<2>>。输入 /curator 查看你的线索。")
+ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>。输入 /curator 查看你的线索。")
 ZO_CreateStringId("SI_ACUR_REMIND_LOGIN_CLAUSE", "<<1>>条线索<<2>>过期")
 ZO_CreateStringId("SI_ACUR_REMIND_SHORT_CLAUSE", "<<1>>条<<2>>过期")
 -- <<1>> the counts, <<2>> how many leads they add up to, <<3>> the time left on the first to expire.
