@@ -62,7 +62,7 @@ local function ExpiresText(entry, now)
     if urgency == ACUR.URGENCY_EXPIRED then
         return ACUR.COLOR.urgent .. GetString(SI_ACUR_EXPIRED) .. ACUR.COLOR.r
     end
-    local text = ZO_FormatTimeLargestTwo(secondsLeft, TIME_FORMAT_STYLE_DESCRIPTIVE_MINIMAL_HIDE_ZEROES)
+    local text = ACUR.Classify.TidySpaces(ZO_FormatTimeLargestTwo(secondsLeft, TIME_FORMAT_STYLE_DESCRIPTIVE_MINIMAL_HIDE_ZEROES))
     return URGENCY_COLOR[urgency] .. text .. ACUR.COLOR.r
 end
 

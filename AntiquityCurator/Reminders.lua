@@ -58,7 +58,7 @@ end
 -- the list's Expires column: "4 soon (earliest in 1d 4h)".
 local function WithEarliest(text, leadCount, seconds)
     if not seconds then return text end
-    local timeLeft = ZO_FormatTimeLargestTwo(seconds, TIME_FORMAT_STYLE_DESCRIPTIVE_MINIMAL_HIDE_ZEROES)
+    local timeLeft = Classify.TidySpaces(ZO_FormatTimeLargestTwo(seconds, TIME_FORMAT_STYLE_DESCRIPTIVE_MINIMAL_HIDE_ZEROES))
     return zo_strformat(SI_ACUR_REMIND_EARLIEST, text, leadCount, timeLeft)
 end
 

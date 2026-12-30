@@ -57,7 +57,7 @@ ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>: <<2>>. Gebt /curator ein, um E
 ZO_CreateStringId("SI_ACUR_REMIND_LOGIN_CLAUSE", "<<1>> <<1[Spur läuft/Spuren laufen]>> <<2>> ab")
 ZO_CreateStringId("SI_ACUR_REMIND_SHORT_CLAUSE", "<<1>> <<2>>")
 -- <<1>> the counts, <<2>> how many leads they add up to, <<3>> the time left on the first to expire.
-ZO_CreateStringId("SI_ACUR_REMIND_EARLIEST", "<<1>> (<<2[in/die erste in]>> <<3>>)")
+ZO_CreateStringId("SI_ACUR_REMIND_EARLIEST", "<<1>> (<<2[noch/die erste noch]>> <<3>>)")
 ZO_CreateStringId("SI_ACUR_REMIND_ZONE", "<<1>>: <<2>> <<2[Spur/Spuren]>>")
 ZO_CreateStringId("SI_ACUR_REMIND_ZONE_CLAUSE", "<<1>> <<1[läuft/laufen]>> <<2>> ab")
 ZO_CreateStringId("SI_ACUR_WARN_ONE", "<<1>> läuft <<2>> ab")
