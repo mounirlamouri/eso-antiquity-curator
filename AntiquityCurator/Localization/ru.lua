@@ -31,7 +31,7 @@ ZO_CreateStringId("SI_ACUR_REWARD_LIST", "Одна из нескольких")
 ZO_CreateStringId("SI_ACUR_FILTER_ZONE", "Можно лоцировать здесь")
 ZO_CreateStringId("SI_ACUR_FILTER_EXPIRING", "Скоро истекают")
 ZO_CreateStringId("SI_ACUR_FILTER_NEVER", "Ни разу не выкопаны")
-ZO_CreateStringId("SI_ACUR_HIDE_SKILL_LOW", "Скрыть недоступные по уровню")
+ZO_CreateStringId("SI_ACUR_HIDE_SKILL_LOW", "Скрыть недоступные по навыку")
 
 -- Tooltip
 ZO_CreateStringId("SI_ACUR_TT_SET", "Фрагмент набора реликвий: <<1>> (найдено <<2>>/<<3>>)")
