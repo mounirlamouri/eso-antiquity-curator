@@ -27,9 +27,13 @@
                     <Dimensions x="90" y="34" />
                     <Anchor point="LEFT" relativeTo="$(parent)Zone" relativePoint="RIGHT" offsetX="8" />
                 </Label>
-                <Label name="$(parent)Reward" inherits="AntiquityCuratorRowLabel">
+                <!-- Takes the mouse from the row to show the reward's own tooltip, and passes the rest on to it. -->
+                <Label name="$(parent)Reward" inherits="AntiquityCuratorRowLabel" mouseEnabled="true">
                     <Dimensions x="236" y="34" />
                     <Anchor point="LEFT" relativeTo="$(parent)Expires" relativePoint="RIGHT" offsetX="8" />
+                    <OnMouseEnter>AntiquityCurator.UI.Reward_OnMouseEnter(self)</OnMouseEnter>
+                    <OnMouseExit>AntiquityCurator.UI.Reward_OnMouseExit(self)</OnMouseExit>
+                    <OnMouseUp>AntiquityCurator.UI.Reward_OnMouseUp(self, button, upInside)</OnMouseUp>
                 </Label>
                 <Label name="$(parent)Done" inherits="AntiquityCuratorRowLabel" horizontalAlignment="RIGHT">
                     <Dimensions x="56" y="34" />

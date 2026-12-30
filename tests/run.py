@@ -3,8 +3,9 @@
 Classify.lua calls no game API, so it loads into a plain Lua runtime with
 nothing stubbed. reminders_test.lua stubs what Reminders.lua calls and drives
 it through logins, reloads and zone changes, then checks the other chat lines
-(AntiquityCurator.lua). Everything else that reads the game (Model, UI) is only
-exercised in the client.
+(AntiquityCurator.lua). tooltip_test.lua does the same for the tooltips over a
+row (UI.lua). Everything else that reads the game (Model, the rest of UI) is
+only exercised in the client.
 
 Usage:  py -3 tests/run.py
 Needs:  py -3 -m pip install lupa
@@ -28,6 +29,8 @@ SOURCES = [
     os.path.join(ADDON, "Classify.lua"),
     os.path.join(ROOT, "tests", "classify_test.lua"),
     os.path.join(ROOT, "tests", "reminders_test.lua"),
+    # Last: it replaces the string functions reminders_test.lua stubs.
+    os.path.join(ROOT, "tests", "tooltip_test.lua"),
 ]
 
 
@@ -51,7 +54,8 @@ def main():
         if error:
             raise RuntimeError(error)
 
-    # reminders_test.lua loads Reminders.lua again for each simulated /reloadui.
+    # For the tests that stub the game first, and for reminders_test.lua to load
+    # Reminders.lua again at each simulated /reloadui.
     lua.globals().LoadAddonFile = load_addon_file
 
     for path in SOURCES:

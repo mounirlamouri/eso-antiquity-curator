@@ -48,7 +48,9 @@ unticking it would bring back. Reminders and `/curator expiring` ignore the
 checkbox, since another character may be able to do those leads.
 
 Hovering a row adds difficulty (in red when your Scrying skill is too low),
-scrying progress once started and codex entries found. Click a row to track it
+scrying progress once started and codex entries found. Hovering its reward shows
+the game's own tooltip for it instead, with a line saying whether your character
+already knows the motif. Click a row to track it
 and open the map; right-click to scry or link the reward in chat.
 
 ![A lead's tooltip: Infinite Tome Cover, a fragment of Infinite Tome with 0 of 3
@@ -108,7 +110,7 @@ Tests run outside the game with [lupa](https://pypi.org/project/lupa/)
 (`py -3 -m pip install lupa`):
 
 ```
-py -3 tests/run.py                 # Classify.lua unit tests, reminders and chat lines against a stubbed game
+py -3 tests/run.py                 # Classify.lua unit tests; reminders, chat lines and row tooltips against a stubbed game
 py -3 tests/check_syntax.py        # every .lua compiles as Lua 5.1, every .xml parses
 py -3 tests/check_globals.py       # fails if the addon leaks a global
 py -3 tests/check_localization.py  # every translation matches en.lua

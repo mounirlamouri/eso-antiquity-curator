@@ -336,6 +336,51 @@ local function TooltipText(entry)
     return table.concat(lines, "\n")
 end
 
+-- Both tooltips go to the left of the row, clear of the list.
+local function ShowLeadTooltip(row)
+    InitializeTooltip(InformationTooltip, row, RIGHT, -10, 0, LEFT)
+    SetTooltipText(InformationTooltip, TooltipText(row.data))
+end
+
+-- Whether the character knows the motif, in the words of the game's gamepad
+-- tooltip (ZO_Tooltip:LayoutBook in itemtooltips.lua). What the keyboard one
+-- says is not in the game's Lua, so this may repeat it. Read on each hover, as
+-- learning the motif changes it.
+local function AddMotifKnowledge(itemLink)
+    if not IsItemLinkBookPartOfCollection(itemLink) then return end
+    local text
+    if IsItemLinkBookKnown(itemLink) then
+        text = GetString(SI_LORE_LIBRARY_IN_LIBRARY)
+    else
+        text = ZO_SUCCEEDED_TEXT:Colorize(GetString(SI_LORE_LIBRARY_USE_TO_LEARN))
+    end
+    ItemTooltip:AddVerticalPadding(18)
+    ItemTooltip:AddLine(text, "ZoFontGameMedium", ZO_TOOLTIP_DEFAULT_COLOR:UnpackRGB())
+end
+
+-- The game's own tooltip for the reward, as its Antiquities tab shows it
+-- (ZO_Rewards_Shared_ShowRewardTooltip in rewards_manager.lua), but without the
+-- comparison with equipped gear: there is no room for it left of the list.
+-- Returns false when there is no reward to show.
+local function ShowRewardTooltip(row)
+    local entry = row.data
+    local rewardType = entry.rewardId ~= 0 and GetRewardType(entry.rewardId)
+    if not rewardType then return false end
+
+    local isList = rewardType == REWARD_ENTRY_TYPE_REWARD_LIST or rewardType == REWARD_ENTRY_TYPE_CHOICE
+    local tooltip = isList and InformationTooltip or ItemTooltip
+    local QUANTITY = 1
+    InitializeTooltip(tooltip, row, RIGHT, -10, 0, LEFT)
+    tooltip:SetReward(entry.rewardId, QUANTITY)
+    if not isList then
+        ItemTooltip:HideComparativeTooltips()
+        if entry.rewardKind == ACUR.REWARD_MOTIF then
+            AddMotifKnowledge(entry.reward.link)
+        end
+    end
+    return true
+end
+
 local function TrackOnMap(entry)
     SetTrackedAntiquityId(entry.antiquityId)
     WORLD_MAP_MANAGER:ShowAntiquityOnMap(entry.antiquityId)
@@ -359,8 +404,7 @@ end
 function UI.Row_OnMouseEnter(row)
     if not row.view then return end
     row.view:Row_OnMouseEnter(row)
-    InitializeTooltip(InformationTooltip, row, RIGHT, -10, 0, LEFT)
-    SetTooltipText(InformationTooltip, TooltipText(row.data))
+    ShowLeadTooltip(row)
 end
 
 function UI.Row_OnMouseExit(row)
@@ -375,6 +419,26 @@ function UI.Row_OnMouseUp(row, button, upInside)
     elseif button == MOUSE_BUTTON_INDEX_RIGHT then
         ShowRowMenu(row)
     end
+end
+
+-- The Reward column is a control of its own over the row: the row gets an exit
+-- when the mouse enters it, so it highlights the row again.
+function UI.Reward_OnMouseEnter(label)
+    local row = label:GetParent()
+    if not row.view then return end
+    row.view:Row_OnMouseEnter(row)
+    if not ShowRewardTooltip(row) then
+        ShowLeadTooltip(row)
+    end
+end
+
+function UI.Reward_OnMouseExit(label)
+    UI.Row_OnMouseExit(label:GetParent())
+    ClearTooltip(ItemTooltip)
+end
+
+function UI.Reward_OnMouseUp(label, button, upInside)
+    UI.Row_OnMouseUp(label:GetParent(), button, upInside)
 end
 
 -- Box -> Search backdrop -> Contents, which carries its list as `view`.
