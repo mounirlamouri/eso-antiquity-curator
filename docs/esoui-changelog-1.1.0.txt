@@ -1,0 +1,8 @@
+[b]1.1.0[/b]
+[list]
+[*]New checkbox to hide the leads your character lacks the skills to scry. It is off by default and works with the filters and the search.
+[*]Hovering a reward shows the game's own tooltip for it, and whether your character already knows the motif.
+[*]Now in German, Spanish, Russian, Japanese and Chinese. These are drafts that no native speaker has checked yet: corrections are welcome in the comments.
+[*]The French translation now uses the game's own wording.
+[*]Every chat message now starts with [Antiquity Curator].
+[/list]
