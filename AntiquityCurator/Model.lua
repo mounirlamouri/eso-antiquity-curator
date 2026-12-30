@@ -92,7 +92,7 @@ end
 
 local function ZoneName(zoneId)
     if zoneId == 0 then
-        return GetString(SI_ACUR_ANY_ZONE)
+        return GetString(SI_GROUP_FINDER_ENTRY_ANY_ZONE)
     end
     return zo_strformat(SI_ZONE_NAME, GetZoneNameById(zoneId))
 end

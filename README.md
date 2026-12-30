@@ -32,9 +32,9 @@ opens the window.
 | Column    | What it means | Read from |
 |-----------|---------------|-----------|
 | Antiquity | Name, coloured by quality | `GetAntiquityName`, `GetAntiquityQuality` |
-| Zone      | Where to scry it ("Any zone" for zone 0) | `GetAntiquityZoneId` |
+| Zone      | Where to scry it ("Any Zone" for zone 0) | `GetAntiquityZoneId` |
 | Expires   | Time left on the lead: red under 2 days, yellow under 7 (both configurable). "No expiry" for a lead the game gives no time limit, which reminders ignore | `GetAntiquityLeadTimeRemainingSeconds` |
-| Reward    | Furnishing, treasure (with sell value), mythic, motif, recipe, gear, collectible... For a set fragment, the set's reward and how many fragments you have | `GetAntiquityRewardId`, `GetAntiquitySetRewardId` |
+| Reward    | Furnishing, treasure (with sell value), mythic, motif, recipe, equipment, collectible... For a set fragment, the set's reward and how many fragments you have | `GetAntiquityRewardId`, `GetAntiquitySetRewardId` |
 | Done      | Times recovered against codex entries: `1/3`, `4/3` once past the codex. Green when never dug up, grey once the codex is complete | `GetNumAntiquitiesRecovered`, `GetNumAntiquityLoreEntries` |
 
 Every column sorts. Filters: all leads, scryable in this zone, expiring soon,
@@ -123,6 +123,7 @@ Layout of `AntiquityCurator/`:
 | `Model.lua` | Reads leads from the antiquity API into plain entries |
 | `UI.xml`, `UI.lua` | The list (a `ZO_SortFilterList`), shared by the window and the Journal tab |
 | `Journal.lua` | Adds the Journal tab |
+| `Localization/` | English and French. Holds only what the game does not say: where it has the same word, the code uses the game's own `SI_*` string |
 | `Textures/` | The tab icon, drawn by `tools/make_icons.py` |
 | `Reminders.lua` | Login and zone-arrival reminders in chat and centre screen |
 | `Settings.lua` | LibAddonMenu panel |

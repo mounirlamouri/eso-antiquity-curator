@@ -13,28 +13,35 @@ local URGENCY_COLOR = {
     [ACUR.URGENCY_OK]      = ACUR.COLOR.value,
 }
 
+-- Where the game has the same word, these tables, the column headers and the
+-- tooltip use its string, so it is right in every language the game has. Only
+-- what the game does not say is in Localization/.
 local REWARD_LABEL = {
-    [ACUR.REWARD_FURNISHING]  = SI_ACUR_REWARD_FURNISHING,
-    [ACUR.REWARD_TREASURE]    = SI_ACUR_REWARD_TREASURE,
-    [ACUR.REWARD_MYTHIC]      = SI_ACUR_REWARD_MYTHIC,
-    [ACUR.REWARD_GEAR]        = SI_ACUR_REWARD_GEAR,
-    [ACUR.REWARD_MOTIF]       = SI_ACUR_REWARD_MOTIF,
-    [ACUR.REWARD_RECIPE]      = SI_ACUR_REWARD_RECIPE,
-    [ACUR.REWARD_COLLECTIBLE] = SI_ACUR_REWARD_COLLECTIBLE,
-    [ACUR.REWARD_CURRENCY]    = SI_ACUR_REWARD_CURRENCY,
-    [ACUR.REWARD_OTHER]       = SI_ACUR_REWARD_OTHER,
-    [ACUR.REWARD_NONE]        = SI_ACUR_REWARD_NONE,
+    [ACUR.REWARD_FURNISHING]  = GetString("SI_ITEMTYPE", ITEMTYPE_FURNISHING),
+    [ACUR.REWARD_TREASURE]    = GetString("SI_SPECIALIZEDITEMTYPE", SPECIALIZED_ITEMTYPE_TREASURE),
+    [ACUR.REWARD_MYTHIC]      = GetString("SI_ITEMDISPLAYQUALITY", ITEM_DISPLAY_QUALITY_MYTHIC_OVERRIDE),
+    [ACUR.REWARD_GEAR]        = GetString(SI_ARMORY_EQUIPMENT_LABEL),
+    [ACUR.REWARD_MOTIF]       = GetString("SI_ITEMTYPE", ITEMTYPE_RACIAL_STYLE_MOTIF),
+    -- Formatted to drop the grammar mark in the French "Recette^f".
+    [ACUR.REWARD_RECIPE]      = zo_strformat(GetString("SI_ITEMTYPE", ITEMTYPE_RECIPE)),
+    [ACUR.REWARD_COLLECTIBLE] = GetString(SI_ITEM_FORMAT_STR_COLLECTIBLE),
+    [ACUR.REWARD_CURRENCY]    = GetString(SI_INVENTORY_MODE_CURRENCY),
+    -- The game has many "Other" and "None": these two read right on their own
+    -- in every language, and this "None" is feminine, like "reward".
+    [ACUR.REWARD_OTHER]       = GetString(SI_GAMEPAD_HOUSING_PERMISSIONS_GUILD_OTHER),
+    [ACUR.REWARD_NONE]        = GetString(SI_HOUSE_TOURS_LISTING_TAGS_NONE),
 }
 
 local FILTER_LABEL = {
-    [ACUR.FILTER_ALL]          = SI_ACUR_FILTER_ALL,
-    [ACUR.FILTER_CURRENT_ZONE] = SI_ACUR_FILTER_ZONE,
-    [ACUR.FILTER_EXPIRING]     = SI_ACUR_FILTER_EXPIRING,
-    [ACUR.FILTER_FURNISHING]   = SI_ACUR_FILTER_FURNISHING,
-    [ACUR.FILTER_TREASURE]     = SI_ACUR_FILTER_TREASURE,
-    [ACUR.FILTER_MOTIFS]       = SI_ACUR_FILTER_MOTIFS,
-    [ACUR.FILTER_FRAGMENTS]    = SI_ACUR_FILTER_FRAGMENTS,
-    [ACUR.FILTER_NEVER_DONE]   = SI_ACUR_FILTER_NEVER,
+    [ACUR.FILTER_ALL]          = GetString(SI_ANTIQUITY_SCRYABLE_ALL_LEADS_SUBCATEGORY),
+    [ACUR.FILTER_CURRENT_ZONE] = GetString(SI_ACUR_FILTER_ZONE),
+    [ACUR.FILTER_EXPIRING]     = GetString(SI_ACUR_FILTER_EXPIRING),
+    [ACUR.FILTER_FURNISHING]   = GetString("SI_ITEMFILTERTYPE", ITEMFILTERTYPE_FURNISHING),
+    -- Plural in French, unlike the reward's own label.
+    [ACUR.FILTER_TREASURE]     = GetString("SI_ITEMTYPE", ITEMTYPE_TREASURE),
+    [ACUR.FILTER_MOTIFS]       = GetString("SI_ITEMTYPEDISPLAYCATEGORY", ITEM_TYPE_DISPLAY_CATEGORY_STYLE_MOTIF),
+    [ACUR.FILTER_FRAGMENTS]    = GetString(SI_ANTIQUITY_FRAGMENTS),
+    [ACUR.FILTER_NEVER_DONE]   = GetString(SI_ACUR_FILTER_NEVER),
 }
 
 -- The floating window and its list, and the Journal tab's list. Each list is
@@ -60,10 +67,10 @@ local function ExpiresText(entry, now)
 end
 
 local function RewardText(entry)
-    local kind = GetString(REWARD_LABEL[entry.rewardKind])
+    local kind = REWARD_LABEL[entry.rewardKind]
     local detail = entry.rewardName
     if entry.rewardKind == ACUR.REWARD_TREASURE and entry.rewardValue > 0 then
-        detail = zo_strformat(SI_ACUR_GOLD, ZO_CommaDelimitNumber(entry.rewardValue))
+        detail = zo_strformat(SI_MONEY_FORMAT, ZO_CommaDelimitNumber(entry.rewardValue))
     end
     if entry.isFragment then
         kind = zo_strformat(SI_ACUR_FRAGMENT_OF, entry.setFound or 0, entry.setTotal or 0, kind)
@@ -144,7 +151,7 @@ function LeadList:InitializeFilter()
     end
 
     for _, filterId in ipairs(ACUR.FILTERS) do
-        local item = comboBox:CreateItemEntry(GetString(FILTER_LABEL[filterId]), OnSelected)
+        local item = comboBox:CreateItemEntry(FILTER_LABEL[filterId], OnSelected)
         item.filterId = filterId
         comboBox:AddItem(item, ZO_COMBOBOX_SUPPRESS_UPDATE)
         self.filterItems[filterId] = item
@@ -276,7 +283,7 @@ local function TooltipText(entry)
         table.insert(lines, zo_strformat(SI_ACUR_TT_PROGRESS, entry.goalsDone, entry.goalsTotal))
     end
     if entry.loreTotal > 0 then
-        table.insert(lines, zo_strformat(SI_ACUR_TT_LORE, entry.loreFound, entry.loreTotal))
+        table.insert(lines, zo_strformat(SI_ANTIQUITY_CODEX_ENTRIES_FOUND, entry.loreFound, entry.loreTotal))
     end
     table.insert(lines, zo_strformat(SI_ACUR_TT_RECOVERED, entry.numRecovered))
 
@@ -293,7 +300,7 @@ local function ShowRowMenu(row)
     ClearMenu()
     AddMenuItem(GetString(SI_ACUR_MENU_TRACK), function() TrackOnMap(entry) end)
     if CanScryForAntiquity(entry.antiquityId) == ANTIQUITY_SCRYING_RESULT_SUCCESS then
-        AddMenuItem(GetString(SI_ACUR_MENU_SCRY), function() ScryForAntiquity(entry.antiquityId) end)
+        AddMenuItem(GetString(SI_ANTIQUITY_SCRY), function() ScryForAntiquity(entry.antiquityId) end)
     end
     if entry.reward.link then
         AddMenuItem(GetString(SI_ITEM_ACTION_LINK_TO_CHAT), function()
