@@ -42,7 +42,7 @@ ZO_CreateStringId("SI_ACUR_MENU_TRACK", "Rastrear y mostrar en el mapa")
 
 -- Chat
 ZO_CreateStringId("SI_ACUR_CHAT_EXPIRING", "<<1>> (<<2>>): caduca en <<3>>")
-ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "Antiquity Curator: no se ha podido añadir la pestaña al diario, se usará la ventana flotante (<<1>>)")
+ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "No se ha podido añadir la pestaña al diario, se usará la ventana flotante (<<1>>)")
 ZO_CreateStringId("SI_ACUR_CHAT_NONE_EXPIRING", "Ninguna pista caduca en menos de <<1>> <<1[día/días]>>.")
 
 -- Help: what each /curator command does, shown after its name.
@@ -54,7 +54,7 @@ ZO_CreateStringId("SI_ACUR_HELP_SETTINGS", "abrir los ajustes")
 -- Reminders. The band words come in coloured as <<2>> (or <<3>>).
 ZO_CreateStringId("SI_ACUR_BAND_VERY_SOON", "muy pronto")
 ZO_CreateStringId("SI_ACUR_BAND_SOON", "pronto")
-ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>: <<2>>. Escribe /curator para ver tus pistas.")
+ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>. Escribe /curator para ver tus pistas.")
 ZO_CreateStringId("SI_ACUR_REMIND_LOGIN_CLAUSE", "<<1>> <<1[pista caduca/pistas caducan]>> <<2>>")
 ZO_CreateStringId("SI_ACUR_REMIND_SHORT_CLAUSE", "<<1>> <<2>>")
 -- <<1>> the counts, <<2>> how many leads they add up to, <<3>> the time left on the first to expire.

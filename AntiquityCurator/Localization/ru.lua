@@ -45,7 +45,7 @@ ZO_CreateStringId("SI_ACUR_MENU_TRACK", "Отслеживать и показа�
 
 -- Chat
 ZO_CreateStringId("SI_ACUR_CHAT_EXPIRING", "<<1>> (<<2>>): осталось <<3>>")
-ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "Antiquity Curator: не удалось добавить вкладку в журнал, используется отдельное окно (<<1>>)")
+ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "Не удалось добавить вкладку в журнал, используется отдельное окно (<<1>>)")
 ZO_CreateStringId("SI_ACUR_CHAT_NONE_EXPIRING", "Ни одна зацепка не истекает в течение <<1>> <<1[дня/дней/дней]>>.")
 
 -- Help: what each /curator command does, shown after its name.
@@ -57,7 +57,7 @@ ZO_CreateStringId("SI_ACUR_HELP_SETTINGS", "открыть настройки")
 -- Reminders. The band words come in coloured as <<2>> (or <<3>>).
 ZO_CreateStringId("SI_ACUR_BAND_VERY_SOON", "очень скоро")
 ZO_CreateStringId("SI_ACUR_BAND_SOON", "скоро")
-ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>: <<2>>. Введите /curator, чтобы увидеть свои зацепки.")
+ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>. Введите /curator, чтобы увидеть свои зацепки.")
 ZO_CreateStringId("SI_ACUR_REMIND_LOGIN_CLAUSE", "<<1>> <<1[зацепка истекает/зацепки истекают/зацепок истекают]>> <<2>>")
 ZO_CreateStringId("SI_ACUR_REMIND_SHORT_CLAUSE", "<<1>> <<2>>")
 -- <<1>> the counts, <<3>> the time left on the first to expire. Worded to fit

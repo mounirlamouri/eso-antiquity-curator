@@ -43,7 +43,7 @@ ZO_CreateStringId("SI_ACUR_MENU_TRACK", "追踪并展示于地图中")
 
 -- Chat
 ZO_CreateStringId("SI_ACUR_CHAT_EXPIRING", "<<1>>（<<2>>）：剩余<<3>>")
-ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "Antiquity Curator：无法在日志中添加标签页，将使用浮动窗口（<<1>>）")
+ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "无法在日志中添加标签页，将使用浮动窗口（<<1>>）")
 ZO_CreateStringId("SI_ACUR_CHAT_NONE_EXPIRING", "<<1>>天内没有线索过期。")
 
 -- Help: what each /curator command does, shown after its name.
@@ -55,7 +55,7 @@ ZO_CreateStringId("SI_ACUR_HELP_SETTINGS", "打开设置")
 -- Reminders. The band words come in coloured as <<2>> (or <<3>>).
 ZO_CreateStringId("SI_ACUR_BAND_VERY_SOON", "马上")
 ZO_CreateStringId("SI_ACUR_BAND_SOON", "即将")
-ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>：<<2>>。输入 /curator 查看你的线索。")
+ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>。输入 /curator 查看你的线索。")
 ZO_CreateStringId("SI_ACUR_REMIND_LOGIN_CLAUSE", "<<1>>条线索<<2>>过期")
 ZO_CreateStringId("SI_ACUR_REMIND_SHORT_CLAUSE", "<<1>>条<<2>>过期")
 -- <<1>> the counts, <<2>> how many leads they add up to, <<3>> the time left on the first to expire.

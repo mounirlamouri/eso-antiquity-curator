@@ -42,7 +42,7 @@ ZO_CreateStringId("SI_ACUR_MENU_TRACK", "Verfolgen und auf der Karte zeigen")
 
 -- Chat
 ZO_CreateStringId("SI_ACUR_CHAT_EXPIRING", "<<1>> (<<2>>): noch <<3>>")
-ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "Antiquity Curator: Der Reiter konnte nicht zum Tagebuch hinzugefügt werden, stattdessen wird das schwebende Fenster verwendet (<<1>>)")
+ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "Der Reiter konnte nicht zum Tagebuch hinzugefügt werden, stattdessen wird das schwebende Fenster verwendet (<<1>>)")
 ZO_CreateStringId("SI_ACUR_CHAT_NONE_EXPIRING", "Keine Spur läuft binnen <<1>> <<1[Tag/Tagen]>> ab.")
 
 -- Help: what each /curator command does, shown after its name.
@@ -54,7 +54,7 @@ ZO_CreateStringId("SI_ACUR_HELP_SETTINGS", "die Einstellungen öffnen")
 -- Reminders. The band words come in coloured as <<2>> (or <<3>>).
 ZO_CreateStringId("SI_ACUR_BAND_VERY_SOON", "sehr bald")
 ZO_CreateStringId("SI_ACUR_BAND_SOON", "bald")
-ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>: <<2>>. Gebt /curator ein, um Eure Spuren zu sehen.")
+ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>. Gebt /curator ein, um Eure Spuren zu sehen.")
 ZO_CreateStringId("SI_ACUR_REMIND_LOGIN_CLAUSE", "<<1>> <<1[Spur läuft/Spuren laufen]>> <<2>> ab")
 ZO_CreateStringId("SI_ACUR_REMIND_SHORT_CLAUSE", "<<1>> <<2>>")
 -- <<1>> the counts, <<2>> how many leads they add up to, <<3>> the time left on the first to expire.

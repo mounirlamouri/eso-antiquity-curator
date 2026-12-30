@@ -43,7 +43,7 @@ ZO_CreateStringId("SI_ACUR_MENU_TRACK", "追跡してマップに表示")
 
 -- Chat
 ZO_CreateStringId("SI_ACUR_CHAT_EXPIRING", "<<1>> (<<2>>): 残り<<3>>")
-ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "Antiquity Curator: 日記にタブを追加できなかったため、フローティングウィンドウを使用します (<<1>>)")
+ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "日記にタブを追加できなかったため、フローティングウィンドウを使用します (<<1>>)")
 ZO_CreateStringId("SI_ACUR_CHAT_NONE_EXPIRING", "<<1>>日以内に期限切れになる手掛かりはありません。")
 
 -- Help: what each /curator command does, shown after its name.
@@ -55,7 +55,7 @@ ZO_CreateStringId("SI_ACUR_HELP_SETTINGS", "設定を開く")
 -- Reminders. The band words come in coloured as <<2>> (or <<3>>).
 ZO_CreateStringId("SI_ACUR_BAND_VERY_SOON", "まもなく")
 ZO_CreateStringId("SI_ACUR_BAND_SOON", "近いうちに")
-ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>: <<2>>。/curatorと入力すると手掛かりを確認できます。")
+ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>。/curatorと入力すると手掛かりを確認できます。")
 ZO_CreateStringId("SI_ACUR_REMIND_LOGIN_CLAUSE", "<<2>>期限切れになる手掛かり<<1>>件")
 ZO_CreateStringId("SI_ACUR_REMIND_SHORT_CLAUSE", "<<2>><<1>>件")
 -- <<1>> the counts, <<2>> how many leads they add up to, <<3>> the time left on the first to expire.

@@ -66,11 +66,12 @@ threshold (7 days) expire **soon**, in yellow. Leads further out only count in
 totals. Reminders end with the time left on the first lead to expire.
 
 - **At login**, one chat line when any lead is in either band:
-  "Antiquity Curator: 2 leads expiring very soon, 4 soon (earliest in 1d 4h).
+  "[Antiquity Curator] 2 leads expiring very soon, 4 soon (earliest in 1d 4h).
   Type /curator to see your leads." Nothing when both bands are empty. Every
   login shows it; a `/reloadui` does not repeat it.
-- **On arriving in a zone** where you hold leads, one chat line: "Glenumbra: 3
-  leads, 1 expiring very soon, 1 soon (earliest in 1d 4h)". The zone you log in
+- **On arriving in a zone** where you hold leads, one chat line:
+  "[Antiquity Curator] Glenumbra: 3 leads, 1 expiring very soon, 1 soon
+  (earliest in 1d 4h)". The zone you log in
   to gets its line right after the login line. Each zone speaks once per
   session, so wayshrine hops, delves and subzones do not repeat it. Leads
   scryable in any zone are left out of zone lines, or every zone would announce
@@ -107,7 +108,7 @@ Tests run outside the game with [lupa](https://pypi.org/project/lupa/)
 (`py -3 -m pip install lupa`):
 
 ```
-py -3 tests/run.py                 # Classify.lua unit tests, Reminders.lua against a stubbed game
+py -3 tests/run.py                 # Classify.lua unit tests, reminders and chat lines against a stubbed game
 py -3 tests/check_syntax.py        # every .lua compiles as Lua 5.1, every .xml parses
 py -3 tests/check_globals.py       # fails if the addon leaks a global
 py -3 tests/check_localization.py  # every translation matches en.lua
@@ -125,6 +126,7 @@ Layout of `AntiquityCurator/`:
 | File | Role |
 |------|------|
 | `Constants.lua` | Namespace, enums, saved-variable defaults |
+| `Chat.lua` | The one way to print a chat line, starting with the addon's name |
 | `Classify.lua` | Reward kinds, urgency, codex progress, filters, sort keys, reminder bands and message shapes. No game API, unit tested |
 | `Model.lua` | Reads leads from the antiquity API into plain entries |
 | `UI.xml`, `UI.lua` | The list (a `ZO_SortFilterList`), shared by the window and the Journal tab |

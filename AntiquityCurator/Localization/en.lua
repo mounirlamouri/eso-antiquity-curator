@@ -47,9 +47,9 @@ ZO_CreateStringId("SI_ACUR_TT_RECOVERED", "Recovered <<1>> <<1[time/times]>>")
 -- Row menu
 ZO_CreateStringId("SI_ACUR_MENU_TRACK", "Track and show on map")
 
--- Chat
+-- Chat. Chat.lua starts every line with the addon's name.
 ZO_CreateStringId("SI_ACUR_CHAT_EXPIRING", "<<1>> (<<2>>): <<3>> left")
-ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "Antiquity Curator: could not add the Journal tab, using the floating window (<<1>>)")
+ZO_CreateStringId("SI_ACUR_CHAT_NO_JOURNAL", "Could not add the Journal tab, using the floating window (<<1>>)")
 ZO_CreateStringId("SI_ACUR_CHAT_NONE_EXPIRING", "No lead expires within <<1>> <<1[day/days]>>.")
 
 -- Help: what each /curator command does, shown after its name.
@@ -61,7 +61,7 @@ ZO_CreateStringId("SI_ACUR_HELP_SETTINGS", "open the settings panel")
 -- Reminders. The band words come in coloured as <<2>> (or <<3>>).
 ZO_CreateStringId("SI_ACUR_BAND_VERY_SOON", "very soon")
 ZO_CreateStringId("SI_ACUR_BAND_SOON", "soon")
-ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>: <<2>>. Type /curator to see your leads.")
+ZO_CreateStringId("SI_ACUR_REMIND_LOGIN", "<<1>>. Type /curator to see your leads.")
 ZO_CreateStringId("SI_ACUR_REMIND_LOGIN_CLAUSE", "<<1>> <<1[lead/leads]>> expiring <<2>>")
 ZO_CreateStringId("SI_ACUR_REMIND_SHORT_CLAUSE", "<<1>> <<2>>")
 -- <<1>> the counts, <<2>> how many leads they add up to, <<3>> the time left on the first to expire.
