@@ -126,6 +126,43 @@ do
     check("pattern characters are literal", not Classify.MatchesSearch(entry, "a.c"))
 end
 
+print("\nhiding leads the character lacks the skills for")
+do
+    local now = 1000000
+    local entries = {
+        { name = "Easy lamp", zoneId = 101, expiresAt = now + 3 * DAY },
+        { name = "Hard lamp", zoneId = 101, expiresAt = now + 3 * DAY, skillTooLow = true },
+        { name = "Hard urn",  zoneId = 202, expiresAt = now + 30 * DAY, skillTooLow = true },
+        { name = "Easy urn",  zoneId = 202, expiresAt = now + 30 * DAY, skillTooLow = false },
+    }
+    local function Select(hide, filterId, search)
+        local shown, hidden = Classify.SelectEntries(entries, {
+            filterId = filterId or ACUR.FILTER_ALL, search = search or "", hideSkillTooLow = hide,
+            context = { zoneId = 101, soonDays = 7, now = now },
+        })
+        local names = {}
+        for index, entry in ipairs(shown) do names[index] = entry.name end
+        return table.concat(names, ", "), hidden
+    end
+    local function checkSelect(label, wantNames, wantHidden, ...)
+        local names, hidden = Select(...)
+        checkEqual(label, names, wantNames)
+        checkEqual(label .. ": count", hidden, wantHidden)
+    end
+
+    checkEqual("off by default", ACUR.defaults.hideSkillTooLow, false)
+    checkSelect("off hides nothing", "Easy lamp, Hard lamp, Hard urn, Easy urn", 0, false)
+    checkSelect("on hides skill-too-low leads", "Easy lamp, Easy urn", 2, true)
+    checkSelect("combines with the filter", "Easy lamp", 1, true, ACUR.FILTER_EXPIRING)
+    checkSelect("combines with the search", "Easy urn", 1, true, nil, "urn")
+    checkSelect("counts only what it hides itself", "", 0, true, ACUR.FILTER_EXPIRING, "urn")
+
+    local summary = Classify.Summarize(entries, now, 2, 7)
+    checkEqual("the summary still counts every lead", summary.total, 4)
+    checkEqual("and every expiring one", summary.soon, 2)
+    checkEqual("so do reminders", Classify.ReminderCounts(entries, now, 2, 7).soon, 2)
+end
+
 print("\nsummary")
 do
     local now = 0

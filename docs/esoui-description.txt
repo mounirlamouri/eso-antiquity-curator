@@ -17,7 +17,7 @@ Antiquity Curator puts every antiquity lead you hold in one sortable list: where
 [*][b]Done[/b]: how many times you dug it up, against its number of codex entries (1/3).
 [*][b]Tooltip[/b]: difficulty, scrying progress and codex entries.
 [/list]
-Filters: scryable in this zone, expiring soon, furnishings, treasures, motifs, set fragments, never dug up.
+Filters: scryable in this zone, expiring soon, furnishings, treasures, motifs, set fragments, never dug up. A checkbox hides the leads your character lacks the skills to scry.
 
 [size=3][b]Reminders[/b][/size]
 [list]

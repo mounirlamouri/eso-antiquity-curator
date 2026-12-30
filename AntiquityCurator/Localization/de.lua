@@ -9,6 +9,7 @@ ZO_CreateStringId("SI_ACUR_SEARCH_DEFAULT", "Name, Gebiet oder Belohnung")
 ZO_CreateStringId("SI_ACUR_HINT", "Klick: auf Karte verfolgen  -  Rechtsklick: Menü")
 ZO_CreateStringId("SI_ACUR_EMPTY", "Keine Spur passt zu diesem Filter.")
 ZO_CreateStringId("SI_ACUR_SUMMARY", "<<1>> <<1[Spur/Spuren]>>  ·  <<2>> binnen <<4>> <<4[Tag/Tagen]>>  ·  <<3>> weitere binnen <<5>> <<5[Tag/Tagen]>>")
+ZO_CreateStringId("SI_ACUR_SUMMARY_HIDDEN", "<<1>> verborgen")
 
 -- Columns. The other headers are the game's own strings (UI.xml).
 ZO_CreateStringId("SI_ACUR_COL_EXPIRES", "Läuft ab")
@@ -27,6 +28,7 @@ ZO_CreateStringId("SI_ACUR_REWARD_LIST", "Eine von mehreren")
 ZO_CreateStringId("SI_ACUR_FILTER_ZONE", "In diesem Gebiet erspähbar")
 ZO_CreateStringId("SI_ACUR_FILTER_EXPIRING", "Laufen bald ab")
 ZO_CreateStringId("SI_ACUR_FILTER_NEVER", "Nie ausgegraben")
+ZO_CreateStringId("SI_ACUR_HIDE_SKILL_LOW", "Zu schwierige Spuren verbergen")
 
 -- Tooltip
 ZO_CreateStringId("SI_ACUR_TT_SET", "Antiquitätsset-Fragment: <<1>> (<<2>>/<<3>> gefunden)")

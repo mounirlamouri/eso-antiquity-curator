@@ -10,6 +10,7 @@ ZO_CreateStringId("SI_ACUR_SEARCH_DEFAULT", "名前、ゾーン、報酬で検�
 ZO_CreateStringId("SI_ACUR_HINT", "クリック: マップで追跡  -  右クリック: メニュー")
 ZO_CreateStringId("SI_ACUR_EMPTY", "フィルターに一致する手掛かりがありません。")
 ZO_CreateStringId("SI_ACUR_SUMMARY", "手掛かり<<1>>件  ·  <<4>>日以内に<<2>>件  ·  <<5>>日以内にさらに<<3>>件")
+ZO_CreateStringId("SI_ACUR_SUMMARY_HIDDEN", "<<1>>件非表示")
 
 -- Columns. The other headers are the game's own strings (UI.xml).
 ZO_CreateStringId("SI_ACUR_COL_EXPIRES", "期限")
@@ -28,6 +29,7 @@ ZO_CreateStringId("SI_ACUR_REWARD_LIST", "複数のうち1つ")
 ZO_CreateStringId("SI_ACUR_FILTER_ZONE", "このゾーンで占い可能")
 ZO_CreateStringId("SI_ACUR_FILTER_EXPIRING", "期限切れ間近")
 ZO_CreateStringId("SI_ACUR_FILTER_NEVER", "未発掘")
+ZO_CreateStringId("SI_ACUR_HIDE_SKILL_LOW", "スキル不足の手掛かりを非表示")
 
 -- Tooltip
 ZO_CreateStringId("SI_ACUR_TT_SET", "古遺物セットの破片: <<1>> (<<2>>/<<3>> 発見済み)")

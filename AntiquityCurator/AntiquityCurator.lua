@@ -55,7 +55,7 @@ end
 -- Boot
 --------------------------------------------------------------------------------
 
-local function OnAntiquitiesChanged()
+local function OnLeadsOrSkillsChanged()
     ACUR.UI.Refresh()
 end
 
@@ -80,8 +80,16 @@ local function OnAddOnLoaded(_, addOnName)
         EVENT_ANTIQUITY_UPDATED,
         EVENT_ANTIQUITIES_UPDATED,
         EVENT_ANTIQUITY_DIG_SITES_UPDATED,
+        -- What the character can scry follows the Scrying skill line and its
+        -- passives. These are what the game's own antiquity data listens to
+        -- (antiquitydatamanager.lua, through SKILLS_DATA_MANAGER) minus active
+        -- ability progress, plus skill points spent or refunded.
+        EVENT_SKILLS_FULL_UPDATE,
+        EVENT_SKILL_LINE_ADDED,
+        EVENT_SKILL_RANK_UPDATE,
+        EVENT_SKILL_POINTS_CHANGED,
     }) do
-        EVENT_MANAGER:RegisterForEvent(ACUR.name .. "Refresh", event, OnAntiquitiesChanged)
+        EVENT_MANAGER:RegisterForEvent(ACUR.name .. "Refresh", event, OnLeadsOrSkillsChanged)
     end
 
     SLASH_COMMANDS["/curator"] = HandleSlash

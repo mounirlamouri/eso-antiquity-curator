@@ -14,6 +14,8 @@ ZO_CreateStringId("SI_ACUR_SEARCH_DEFAULT", "Search name, zone or reward")
 ZO_CreateStringId("SI_ACUR_HINT", "Click: track on map  -  Right-click: more")
 ZO_CreateStringId("SI_ACUR_EMPTY", "No lead matches this filter.")
 ZO_CreateStringId("SI_ACUR_SUMMARY", "<<1>> <<1[lead/leads]>>  ·  <<2>> within <<4>> <<4[day/days]>>  ·  <<3>> more within <<5>> <<5[day/days]>>")
+-- Follows the summary: leads the checkbox hides.
+ZO_CreateStringId("SI_ACUR_SUMMARY_HIDDEN", "<<1>> hidden")
 
 -- Columns. The other headers are the game's own strings (UI.xml).
 ZO_CreateStringId("SI_ACUR_COL_EXPIRES", "Expires")
@@ -32,6 +34,8 @@ ZO_CreateStringId("SI_ACUR_REWARD_LIST", "One of several rewards")
 ZO_CreateStringId("SI_ACUR_FILTER_ZONE", "Scryable in this zone")
 ZO_CreateStringId("SI_ACUR_FILTER_EXPIRING", "Expiring soon")
 ZO_CreateStringId("SI_ACUR_FILTER_NEVER", "Never dug up")
+-- The checkbox next to the filters. At most about 310 wide (UI.xml).
+ZO_CreateStringId("SI_ACUR_HIDE_SKILL_LOW", "Hide leads I lack the skill for")
 
 -- Tooltip
 ZO_CreateStringId("SI_ACUR_TT_SET", "Fragment of <<1>> (<<2>>/<<3>> found)")

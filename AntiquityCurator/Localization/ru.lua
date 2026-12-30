@@ -12,6 +12,7 @@ ZO_CreateStringId("SI_ACUR_SEARCH_DEFAULT", "Название, область и
 ZO_CreateStringId("SI_ACUR_HINT", "Щелчок: показать на карте  -  Правая кнопка: меню")
 ZO_CreateStringId("SI_ACUR_EMPTY", "Нет зацепок, соответствующих фильтру.")
 ZO_CreateStringId("SI_ACUR_SUMMARY", "<<1>> <<1[зацепок/зацепка/зацепки/зацепок]>>  ·  <<2>> в течение <<4>> <<4[дня/дней/дней]>>  ·  еще <<3>> в течение <<5>> <<5[дня/дней/дней]>>")
+ZO_CreateStringId("SI_ACUR_SUMMARY_HIDDEN", "скрыто: <<1>>")
 
 -- Columns. The other headers are the game's own strings (UI.xml).
 ZO_CreateStringId("SI_ACUR_COL_EXPIRES", "Истекает")
@@ -30,6 +31,7 @@ ZO_CreateStringId("SI_ACUR_REWARD_LIST", "Одна из нескольких")
 ZO_CreateStringId("SI_ACUR_FILTER_ZONE", "Можно лоцировать здесь")
 ZO_CreateStringId("SI_ACUR_FILTER_EXPIRING", "Скоро истекают")
 ZO_CreateStringId("SI_ACUR_FILTER_NEVER", "Ни разу не выкопаны")
+ZO_CreateStringId("SI_ACUR_HIDE_SKILL_LOW", "Скрыть недоступные по уровню")
 
 -- Tooltip
 ZO_CreateStringId("SI_ACUR_TT_SET", "Фрагмент набора реликвий: <<1>> (найдено <<2>>/<<3>>)")

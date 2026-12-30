@@ -91,6 +91,7 @@ ACUR.defaults = {
     lockWindow   = false,
     useJournal   = true,   -- open the Journal tab rather than the floating window
     lastFilter   = ACUR.FILTER_ALL,
+    hideSkillTooLow = false,  -- leave out leads the character lacks the skills to scry
     sortKey      = "expiresAt",
     sortAscending = true,
 

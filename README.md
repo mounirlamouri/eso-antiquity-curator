@@ -39,7 +39,13 @@ opens the window.
 
 Every column sorts. Filters: all leads, scryable in this zone, expiring soon,
 furnishings, treasures, motifs, set fragments, never dug up; plus a free-text
-search.
+search. A checkbox, off by default, combines with them to hide the leads the
+current character lacks the skills to scry.
+
+The line under the list counts every lead you hold, whatever the filters leave
+out. When the checkbox hides some, it ends with how many: the rows that
+unticking it would bring back. Reminders and `/curator expiring` ignore the
+checkbox, since another character may be able to do those leads.
 
 Hovering a row adds difficulty (in red when your Scrying skill is too low),
 scrying progress once started and codex entries found. Click a row to track it

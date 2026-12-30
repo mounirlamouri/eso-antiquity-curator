@@ -39,7 +39,7 @@
         </Control>
 
         <!--
-            The list and everything around it: filter, search, sortable headers,
+            The list and everything around it: filter, checkbox, search, sortable headers,
             rows, summary. Used twice, by the floating window and by the Journal
             tab, each with its own copy. About 900 wide; the columns need 868,
             which leaves room for the scroll bar and a margin on the right.
@@ -50,6 +50,11 @@
                     <Dimensions x="240" />
                     <Anchor point="TOPLEFT" />
                 </Control>
+
+                <!-- UI.lua gives it its label, which has about 310 up to the search box. -->
+                <Button name="$(parent)HideSkillTooLow" inherits="ZO_CheckButton">
+                    <Anchor point="LEFT" relativeTo="$(parent)Filter" relativePoint="RIGHT" offsetX="16" />
+                </Button>
 
                 <!-- Hidden without LibAddonMenu, which draws the settings panel. -->
                 <Button name="$(parent)Settings" mouseOverBlendMode="ADD" inherits="ZO_ButtonBehaviorClickSound">
@@ -114,7 +119,9 @@
                 <Label name="$(parent)Summary" font="ZoFontGame" color="9A9A9A">
                     <Anchor point="BOTTOMLEFT" offsetX="2" />
                 </Label>
-                <Label name="$(parent)Hint" font="ZoFontGameSmall" color="9A9A9A" text="SI_ACUR_HINT">
+                <!-- Takes the room the summary leaves, and is the one cut short if that is too little. -->
+                <Label name="$(parent)Hint" font="ZoFontGameSmall" color="9A9A9A" text="SI_ACUR_HINT" horizontalAlignment="RIGHT" wrapMode="ELLIPSIS" maxLineCount="1">
+                    <Anchor point="BOTTOMLEFT" relativeTo="$(parent)Summary" relativePoint="BOTTOMRIGHT" offsetX="20" offsetY="-2" />
                     <Anchor point="BOTTOMRIGHT" offsetX="-4" offsetY="-2" />
                 </Label>
             </Controls>

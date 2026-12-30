@@ -9,6 +9,7 @@ ZO_CreateStringId("SI_ACUR_SEARCH_DEFAULT", "Nombre, zona o recompensa")
 ZO_CreateStringId("SI_ACUR_HINT", "Clic: rastrear en el mapa  -  Clic derecho: menú")
 ZO_CreateStringId("SI_ACUR_EMPTY", "Ninguna pista coincide con este filtro.")
 ZO_CreateStringId("SI_ACUR_SUMMARY", "<<1>> <<1[pista/pistas]>>  ·  <<2>> en menos de <<4>> <<4[día/días]>>  ·  <<3>> más en menos de <<5>> <<5[día/días]>>")
+ZO_CreateStringId("SI_ACUR_SUMMARY_HIDDEN", "<<1>> <<1[oculta/ocultas]>>")
 
 -- Columns. The other headers are the game's own strings (UI.xml).
 ZO_CreateStringId("SI_ACUR_COL_EXPIRES", "Caduca")
@@ -27,6 +28,7 @@ ZO_CreateStringId("SI_ACUR_REWARD_LIST", "Una entre varias")
 ZO_CreateStringId("SI_ACUR_FILTER_ZONE", "Videncia en esta zona")
 ZO_CreateStringId("SI_ACUR_FILTER_EXPIRING", "Caducan pronto")
 ZO_CreateStringId("SI_ACUR_FILTER_NEVER", "Nunca desenterradas")
+ZO_CreateStringId("SI_ACUR_HIDE_SKILL_LOW", "Ocultar si falta nivel de habilidad")
 
 -- Tooltip
 ZO_CreateStringId("SI_ACUR_TT_SET", "Fragmento de conjunto de antigüedad: <<1>> (<<2>>/<<3>> encontrados)")
