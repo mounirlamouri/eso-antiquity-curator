@@ -123,7 +123,7 @@ Layout of `AntiquityCurator/`:
 | `Model.lua` | Reads leads from the antiquity API into plain entries |
 | `UI.xml`, `UI.lua` | The list (a `ZO_SortFilterList`), shared by the window and the Journal tab |
 | `Journal.lua` | Adds the Journal tab |
-| `Localization/` | English, French, German, Spanish, Russian, Japanese and Chinese. The last five are drafts that nobody who plays in those languages has checked yet; corrections are welcome. Holds only what the game does not say: where it has the same word, the code uses the game's own `SI_*` string |
+| `Localization/` | English, French, German, Spanish, Russian, Japanese and Chinese. Holds only what the game does not say: where it has the same word, the code uses the game's own `SI_*` string |
 | `Textures/` | The tab icon, drawn by `tools/make_icons.py` |
 | `Reminders.lua` | Login and zone-arrival reminders in chat and centre screen |
 | `Settings.lua` | LibAddonMenu panel |

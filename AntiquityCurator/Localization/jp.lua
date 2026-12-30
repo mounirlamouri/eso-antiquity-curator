@@ -1,4 +1,3 @@
--- Draft: not yet checked by someone who plays in Japanese.
 -- Words follow the game's Japanese client: 手掛かり, 占う, 発掘, 期限切れ, ゾーン.
 -- As there, a half-width ":" and a space separate a label from its value.
 -- Nouns have no plural, so most plural choices are left out.

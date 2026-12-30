@@ -1,4 +1,3 @@
--- Draft: not yet checked by someone who plays in Russian.
 -- Words follow the game's Russian client: зацепка, лоцирование, выкопать,
 -- область, сообщение в чате.
 -- Plural choices go one/few/many (1 зацепка, 2 зацепки, 5 зацепок). With four

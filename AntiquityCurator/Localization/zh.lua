@@ -1,4 +1,3 @@
--- Draft: not yet checked by someone who plays in Chinese.
 -- Words follow the game's Simplified Chinese client: 线索, 探知, 发掘, 过期, 区域.
 -- As there, punctuation is full-width: ：（）“”。
 -- Nouns have no plural, so most plural choices are left out.

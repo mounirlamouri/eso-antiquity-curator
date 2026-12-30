@@ -1,4 +1,3 @@
--- Draft: not yet checked by someone who plays in German.
 -- Words follow the game's German client: Spur, spähen, erspähbar, ausgraben,
 -- Chatnachricht, Reiter, and Ihr/Euch for the player.
 

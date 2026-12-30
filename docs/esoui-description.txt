@@ -39,7 +39,7 @@ Each one can be turned off in the settings.
 [list]
 [*]It does not say where to find a lead: the game does not share that with addons.
 [*]PC only, made for the keyboard interface. In gamepad mode the list opens in the movable window, which has not been tested there yet.
-[*]In English and French. Other languages show the addon's own text in English.
+[*]In English, French, German, Spanish, Russian, Japanese and Chinese.
 [/list]
 
 [size=3][b]Dependencies[/b][/size]

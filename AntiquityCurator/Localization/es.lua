@@ -1,4 +1,3 @@
--- Draft: not yet checked by someone who plays in Spanish.
 -- Words follow the game's Spanish client: pista, videncia, desenterrar, caducar,
 -- mensaje de chat, pestaña, and tú for the player.
 
