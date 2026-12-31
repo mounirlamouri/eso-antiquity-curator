@@ -7,8 +7,9 @@ The game's Antiquities codex has no way to sort your leads. With dozens of them
 it is hard to tell which ones are about to run out, which are worth the trip,
 and which you have already dug up enough times to finish the codex.
 
-![The Antiquity Curator tab in the Journal: a list of 87 leads sorted by expiry,
-with the zone, time left, reward and codex progress of each](img/journal-tab.png)
+![The Antiquity Curator tab in the Journal: a list of 79 leads sorted by expiry,
+with the zone, time left, reward and codex progress of each, and the checkbox that
+hides leads the character lacks the skill for](img/journal-tab.png)
 
 ## Install
 
@@ -53,8 +54,11 @@ the game's own tooltip for it instead, with a line saying whether your character
 already knows the motif. Click a row to track it
 and open the map; right-click to scry or link the reward in chat.
 
-![A lead's tooltip: Infinite Tome Cover, a fragment of Infinite Tome with 0 of 3
-found, its reward, Master difficulty and 0 of 3 codex entries](img/tooltip.png)
+![A lead's tooltip: Stone-Nest Pendulum, its reward, Advanced difficulty, 2 of 3
+codex entries and recovered 2 times](img/tooltip.png)
+
+![The reward's tooltip: the game's own item card for Fool's Gold Pile, a gallery
+furnishing, beside its highlighted row in the list](img/reward-tooltip.png)
 
 `/curator expiring` lists the leads running out soon in chat. The gear button
 next to the search box, or `/curator settings`, opens the settings.
