@@ -24,6 +24,7 @@ Filters: scryable in this zone, expiring soon, furnishings, treasures, motifs, s
 [*][b]At login[/b]: a chat line counting the leads that expire soon.
 [*][b]On arriving in a zone[/b] where you hold leads: a chat line about them, once per session.
 [*][b]In the middle of the screen[/b]: a warning when leads expire very soon.
+[*][b]On the Journal tab[/b]: a red timer on the vase icon while at least one lead expires very soon.
 [/list]
 Each one can be turned off in the settings.
 

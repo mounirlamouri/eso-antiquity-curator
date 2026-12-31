@@ -82,6 +82,8 @@ ZO_CreateStringId("SI_ACUR_SET_REMIND_ZONE_ONLY", "仅限有线索即将过期�
 ZO_CreateStringId("SI_ACUR_SET_REMIND_ZONE_ONLY_TT", "除非该区域至少有一条线索马上过期或即将过期，否则不显示区域消息。")
 ZO_CreateStringId("SI_ACUR_SET_REMIND_CENTER", "屏幕中央警告")
 ZO_CreateStringId("SI_ACUR_SET_REMIND_CENTER_TT", "登录时，以及每次登录后首次进入某个区域时，如果有线索马上过期，则在屏幕中央显示警告。")
+ZO_CreateStringId("SI_ACUR_SET_REMIND_BADGE", "日志标签页上的警告图标")
+ZO_CreateStringId("SI_ACUR_SET_REMIND_BADGE_TT", "只要至少有一条线索马上过期，日志中的 Antiquity Curator 标签页上就会显示红色计时器图标。")
 ZO_CreateStringId("SI_ACUR_SET_WINDOW", "窗口")
 ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL", "在日志中打开")
 ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL_TT", "/curator 和快捷键会打开日志中的 Antiquity Curator 标签页。关闭此选项或使用手柄模式时，则会打开浮动窗口。")

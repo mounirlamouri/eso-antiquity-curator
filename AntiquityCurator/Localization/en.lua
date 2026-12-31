@@ -88,6 +88,8 @@ ZO_CreateStringId("SI_ACUR_SET_REMIND_ZONE_ONLY", "Only zones with leads expirin
 ZO_CreateStringId("SI_ACUR_SET_REMIND_ZONE_ONLY_TT", "Skip the zone message unless one of the zone's leads expires very soon or soon.")
 ZO_CreateStringId("SI_ACUR_SET_REMIND_CENTER", "Centre-screen warning for leads expiring very soon")
 ZO_CreateStringId("SI_ACUR_SET_REMIND_CENTER_TT", "At login, and the first time each session you arrive in a zone, a warning in the middle of the screen when leads there expire very soon.")
+ZO_CreateStringId("SI_ACUR_SET_REMIND_BADGE", "Alert icon on the Journal tab")
+ZO_CreateStringId("SI_ACUR_SET_REMIND_BADGE_TT", "A red timer on the Antiquity Curator tab in the Journal while at least one lead expires very soon.")
 ZO_CreateStringId("SI_ACUR_SET_WINDOW", "Window")
 ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL", "Open in the Journal")
 ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL_TT", "/curator and the keybind open the Antiquity Curator tab in the Journal. Off, or in gamepad mode, they open the floating window instead.")

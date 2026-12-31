@@ -81,6 +81,8 @@ ZO_CreateStringId("SI_ACUR_SET_REMIND_ZONE_ONLY", "Seulement si des pistes expir
 ZO_CreateStringId("SI_ACUR_SET_REMIND_ZONE_ONLY_TT", "Pas de message de zone, sauf si au moins une des pistes de la zone expire très bientôt ou bientôt.")
 ZO_CreateStringId("SI_ACUR_SET_REMIND_CENTER", "Avertissement au centre de l'écran")
 ZO_CreateStringId("SI_ACUR_SET_REMIND_CENTER_TT", "À la connexion, et à chaque session la première fois que vous arrivez dans une zone, un avertissement au centre de l'écran quand des pistes y expirent très bientôt.")
+ZO_CreateStringId("SI_ACUR_SET_REMIND_BADGE", "Icône d'alerte sur l'onglet du Journal")
+ZO_CreateStringId("SI_ACUR_SET_REMIND_BADGE_TT", "Un minuteur rouge sur l'onglet Antiquity Curator du Journal tant qu'au moins une piste expire très bientôt.")
 ZO_CreateStringId("SI_ACUR_SET_WINDOW", "Fenêtre")
 ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL", "Ouvrir dans le Journal")
 ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL_TT", "/curator et le raccourci clavier ouvrent l'onglet Antiquity Curator du Journal. Si l'option est désactivée, ou en mode manette, ils ouvrent la fenêtre flottante.")

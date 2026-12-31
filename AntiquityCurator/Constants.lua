@@ -95,11 +95,12 @@ ACUR.defaults = {
     sortKey      = "expiresAt",
     sortAscending = true,
 
-    -- Reminders (Reminders.lua)
+    -- Reminders (Reminders.lua, and Journal.lua for the badge)
     remindLoginChat        = true,   -- chat line at login
     remindZoneChat         = true,   -- chat line on arriving in a zone with leads
     remindZoneOnlyExpiring = false,  -- ...only when one of them is in a band
     remindCenterScreen     = true,   -- centre-screen warning for very-soon leads
+    remindTabBadge         = true,   -- badge on the Journal tab while a lead is very soon
     -- Kept so a /reloadui does not repeat reminders, cleared at each login: when
     -- ReloadUI was called, whether the login reminder was shown, and the zones
     -- announced ({ [zoneId] = true }).

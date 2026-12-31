@@ -57,6 +57,7 @@ end
 
 local function OnLeadsOrSkillsChanged()
     ACUR.UI.Refresh()
+    ACUR.Journal.OnLeadsChanged()
 end
 
 local function OnAddOnLoaded(_, addOnName)

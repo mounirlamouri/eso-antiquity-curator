@@ -81,6 +81,8 @@ ZO_CreateStringId("SI_ACUR_SET_REMIND_ZONE_ONLY", "Nur wenn dort Spuren bald abl
 ZO_CreateStringId("SI_ACUR_SET_REMIND_ZONE_ONLY_TT", "Keine Gebietsnachricht, es sei denn, mindestens eine Spur des Gebiets läuft sehr bald oder bald ab.")
 ZO_CreateStringId("SI_ACUR_SET_REMIND_CENTER", "Warnung in der Bildmitte")
 ZO_CreateStringId("SI_ACUR_SET_REMIND_CENTER_TT", "Beim Einloggen und beim ersten Betreten eines Gebiets in jeder Sitzung erscheint eine Warnung in der Bildmitte, wenn dort Spuren sehr bald ablaufen.")
+ZO_CreateStringId("SI_ACUR_SET_REMIND_BADGE", "Warnsymbol am Reiter im Tagebuch")
+ZO_CreateStringId("SI_ACUR_SET_REMIND_BADGE_TT", "Ein rotes Timer-Symbol am Reiter „Antiquity Curator“ im Tagebuch, solange mindestens eine Spur sehr bald abläuft.")
 ZO_CreateStringId("SI_ACUR_SET_WINDOW", "Fenster")
 ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL", "Im Tagebuch öffnen")
 ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL_TT", "/curator und die zugewiesene Taste öffnen den Reiter „Antiquity Curator“ im Tagebuch. Ist die Option deaktiviert oder der Controller-Modus aktiv, öffnen sie stattdessen das schwebende Fenster.")

@@ -82,6 +82,8 @@ ZO_CreateStringId("SI_ACUR_SET_REMIND_ZONE_ONLY", "期限切れ間近の手掛�
 ZO_CreateStringId("SI_ACUR_SET_REMIND_ZONE_ONLY_TT", "ゾーンの手掛かりのうち、まもなく、または近いうちに期限切れになるものが1つもない場合、ゾーンのメッセージを表示しません。")
 ZO_CreateStringId("SI_ACUR_SET_REMIND_CENTER", "画面中央に警告を表示")
 ZO_CreateStringId("SI_ACUR_SET_REMIND_CENTER_TT", "ログイン時と、セッション中初めてゾーンに到着した時、まもなく期限切れになる手掛かりがあれば画面中央に警告を表示します。")
+ZO_CreateStringId("SI_ACUR_SET_REMIND_BADGE", "日記のタブに警告アイコンを表示")
+ZO_CreateStringId("SI_ACUR_SET_REMIND_BADGE_TT", "まもなく期限切れになる手掛かりが1つでもある間、日記のAntiquity Curatorタブに赤いタイマーアイコンを表示します。")
 ZO_CreateStringId("SI_ACUR_SET_WINDOW", "ウィンドウ")
 ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL", "日記で開く")
 ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL_TT", "/curatorと割り当てたキーで、日記のAntiquity Curatorタブを開きます。オフの場合、またはゲームパッドモードでは、フローティングウィンドウを開きます。")
