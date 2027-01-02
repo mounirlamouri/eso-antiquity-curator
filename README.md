@@ -92,6 +92,9 @@ totals. Reminders end with the time left on the first lead to expire.
   marker. It follows leads gained, dug up or expired, also while the Journal is
   open.
 
+![The Journal's tab bar with the Antiquity Curator tab open: a red timer on the
+corner of its vase icon](img/journal-tab-badge.png)
+
 ![The centre-screen warning: "2 leads expire very soon (earliest in 7d
 12h)"](img/centre-screen-warning.png)
 
