@@ -276,6 +276,13 @@ function Classify.HasBandedLeads(counts)
     return counts ~= nil and (counts.verySoon + counts.soon) > 0
 end
 
+-- Whether the Journal tab gets its badge: any held lead in the very-soon band,
+-- wherever it can be scryed.
+function Classify.HasVerySoonLeads(entries, now, urgentDays, soonDays)
+    local overall = Classify.ReminderCounts(entries, now, urgentDays, soonDays)
+    return overall.verySoon > 0
+end
+
 -- Whether arriving in a zone gets a chat line. `counts` is the zone's entry
 -- from ReminderCounts (nil when no lead is there).
 function Classify.ShouldAnnounceZone(counts, enabled, onlyExpiring)

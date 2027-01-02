@@ -21,7 +21,8 @@ and extract it into `Documents\Elder Scrolls Online\live\AddOns`.
 
 ## Where it lives
 
-- **A Journal tab**, right after Antiquities, in the keyboard UI.
+- **A Journal tab**, right after Antiquities, in the keyboard UI. Its icon
+  carries a red timer while a lead expires very soon (see Reminders).
 - **A floating window**, in gamepad mode, when the "Open in the Journal" setting
   is off, or if a game patch ever stops the tab from being added.
 
@@ -86,6 +87,13 @@ totals. Reminders end with the time left on the first lead to expire.
   for leads expiring very soon: "2 leads expire very soon (earliest in 1d 4h)" at
   login (the lead's name when there is one), "Glenumbra: Breton Well expires very
   soon (in 1d 4h)" on arriving in a zone.
+- **A badge on the Journal tab's icon** while at least one lead expires very
+  soon: the red timer the game puts on mail about to expire, not its "new"
+  marker. It follows leads gained, dug up or expired, also while the Journal is
+  open.
+
+![The Journal's tab bar with the Antiquity Curator tab open: a red timer on the
+corner of its vase icon](img/journal-tab-badge.png)
 
 ![The centre-screen warning: "2 leads expire very soon (earliest in 7d
 12h)"](img/centre-screen-warning.png)
@@ -96,7 +104,7 @@ each check logs the leads it counted and every line it sent.
 
 Settings, under "Reminders": chat at login (on), chat on arriving in a zone
 (on), only zones with leads expiring soon (off), centre-screen warning for
-leads expiring very soon (on).
+leads expiring very soon (on), alert icon on the Journal tab (on).
 
 ## Where a lead comes from
 
@@ -114,7 +122,7 @@ Tests run outside the game with [lupa](https://pypi.org/project/lupa/)
 (`py -3 -m pip install lupa`):
 
 ```
-py -3 tests/run.py                 # Classify.lua unit tests; reminders, chat lines and row tooltips against a stubbed game
+py -3 tests/run.py                 # Classify.lua unit tests; reminders, chat lines, the Journal tab's badge and row tooltips against a stubbed game
 py -3 tests/check_syntax.py        # every .lua compiles as Lua 5.1, every .xml parses
 py -3 tests/check_globals.py       # fails if the addon leaks a global
 py -3 tests/check_localization.py  # every translation matches en.lua
@@ -136,7 +144,7 @@ Layout of `AntiquityCurator/`:
 | `Classify.lua` | Reward kinds, urgency, codex progress, filters, sort keys, reminder bands and message shapes. No game API, unit tested |
 | `Model.lua` | Reads leads from the antiquity API into plain entries |
 | `UI.xml`, `UI.lua` | The list (a `ZO_SortFilterList`), shared by the window and the Journal tab |
-| `Journal.lua` | Adds the Journal tab |
+| `Journal.lua` | Adds the Journal tab and its badge |
 | `Localization/` | English, French, German, Spanish, Russian, Japanese and Chinese. Holds only what the game does not say: where it has the same word, the code uses the game's own `SI_*` string |
 | `Textures/` | The tab icon, drawn by `tools/make_icons.py` |
 | `Reminders.lua` | Login and zone-arrival reminders in chat and centre screen |

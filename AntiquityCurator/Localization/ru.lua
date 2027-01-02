@@ -85,6 +85,8 @@ ZO_CreateStringId("SI_ACUR_SET_REMIND_ZONE_ONLY", "Только если зац�
 ZO_CreateStringId("SI_ACUR_SET_REMIND_ZONE_ONLY_TT", "Не показывать сообщение об области, если ни одна из ее зацепок не истекает очень скоро или скоро.")
 ZO_CreateStringId("SI_ACUR_SET_REMIND_CENTER", "Предупреждение в центре экрана")
 ZO_CreateStringId("SI_ACUR_SET_REMIND_CENTER_TT", "При входе в игру, а также когда вы впервые за сеанс попадаете в область, в центре экрана появляется предупреждение, если есть зацепки, которые истекают очень скоро.")
+ZO_CreateStringId("SI_ACUR_SET_REMIND_BADGE", "Значок предупреждения на вкладке журнала")
+ZO_CreateStringId("SI_ACUR_SET_REMIND_BADGE_TT", "Красный значок таймера на вкладке Antiquity Curator в журнале, пока хотя бы одна зацепка истекает очень скоро.")
 ZO_CreateStringId("SI_ACUR_SET_WINDOW", "Окно")
 ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL", "Открывать в журнале")
 ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL_TT", "/curator и назначенная клавиша открывают вкладку Antiquity Curator в журнале. Если параметр отключен или включен режим геймпада, они открывают отдельное окно.")

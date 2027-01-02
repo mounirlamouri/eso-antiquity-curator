@@ -81,6 +81,8 @@ ZO_CreateStringId("SI_ACUR_SET_REMIND_ZONE_ONLY", "Solo si hay pistas que caduca
 ZO_CreateStringId("SI_ACUR_SET_REMIND_ZONE_ONLY_TT", "No se muestra el mensaje de zona a menos que alguna de las pistas de la zona caduque muy pronto o pronto.")
 ZO_CreateStringId("SI_ACUR_SET_REMIND_CENTER", "Aviso en el centro de la pantalla")
 ZO_CreateStringId("SI_ACUR_SET_REMIND_CENTER_TT", "Al iniciar sesión, y la primera vez en cada sesión que llegas a una zona, aparece un aviso en el centro de la pantalla si hay pistas que caducan muy pronto.")
+ZO_CreateStringId("SI_ACUR_SET_REMIND_BADGE", "Icono de aviso en la pestaña del diario")
+ZO_CreateStringId("SI_ACUR_SET_REMIND_BADGE_TT", "Un temporizador rojo en la pestaña Antiquity Curator del diario mientras haya al menos una pista que caduque muy pronto.")
 ZO_CreateStringId("SI_ACUR_SET_WINDOW", "Ventana")
 ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL", "Abrir en el diario")
 ZO_CreateStringId("SI_ACUR_SET_USE_JOURNAL_TT", "/curator y el atajo abren la pestaña Antiquity Curator del diario. Si la opción está desactivada, o en modo mando, abren la ventana flotante.")

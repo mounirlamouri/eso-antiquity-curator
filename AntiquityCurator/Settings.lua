@@ -34,6 +34,7 @@ function Settings.Initialize()
                 db.urgentDays = value
                 if db.soonDays < value then db.soonDays = value end
                 ACUR.UI.RefreshVisible()
+                ACUR.Journal.RefreshBadge()
             end,
             default = defaults.urgentDays,
         },
@@ -84,6 +85,18 @@ function Settings.Initialize()
             getFunc = function() return db.remindCenterScreen end,
             setFunc = function(value) db.remindCenterScreen = value end,
             default = defaults.remindCenterScreen,
+        },
+        {
+            type = "checkbox",
+            name = GetString(SI_ACUR_SET_REMIND_BADGE),
+            tooltip = GetString(SI_ACUR_SET_REMIND_BADGE_TT),
+            getFunc = function() return db.remindTabBadge end,
+            setFunc = function(value)
+                db.remindTabBadge = value
+                ACUR.Journal.RefreshBadge()
+            end,
+            disabled = function() return not ACUR.Journal.IsAvailable() end,
+            default = defaults.remindTabBadge,
         },
 
         { type = "header", name = GetString(SI_ACUR_SET_WINDOW) },

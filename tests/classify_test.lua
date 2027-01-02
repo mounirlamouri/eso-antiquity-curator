@@ -287,6 +287,23 @@ do
     checkEqual("no leads: no zones", next(emptyZones), nil)
 end
 
+print("\njournal tab badge")
+do
+    local now = 1000000
+    local function Badge(...)
+        local entries = {}
+        for i, seconds in ipairs({ ... }) do
+            entries[i] = { zoneId = 0, name = "Lead", expiresAt = now + seconds }
+        end
+        return Classify.HasVerySoonLeads(entries, now, 2, 7)
+    end
+    checkEqual("no leads", Badge(), false)
+    checkEqual("a soon lead is not enough", Badge(2 * DAY + 1, 5 * DAY), false)
+    checkEqual("a lead at the urgent threshold", Badge(5 * DAY, 2 * DAY), true)
+    checkEqual("an expired lead still held", Badge(-1), true)
+    checkEqual("a lead that never expires", Badge(math.huge), false)
+end
+
 print("\nlogin reminder")
 do
     check("very soon only", Classify.HasBandedLeads({ total = 3, verySoon = 1, soon = 0 }))
@@ -392,6 +409,7 @@ do
     checkEqual("zone chat on", defaults.remindZoneChat, true)
     checkEqual("only expiring zones off", defaults.remindZoneOnlyExpiring, false)
     checkEqual("centre-screen warning on", defaults.remindCenterScreen, true)
+    checkEqual("journal tab badge on", defaults.remindTabBadge, true)
     checkEqual("no reload noted", defaults.reminderSession.reloadAt, 0)
     checkEqual("login reminder not shown", defaults.reminderSession.loginShown, false)
 end

@@ -19,8 +19,18 @@ Journal.SCENE_NAME = "antiquityCuratorKeyboard"
 local SCENE_GROUP = "journalSceneGroup"
 local AFTER_TAB = "antiquityJournalKeyboard"
 
+-- The badge on the tab icon: what the game puts on mail about to expire, in the
+-- same list where new mail gets its "new" marker (mailinbox_keyboard.lua).
+local BADGE_ICON = "EsoUI/Art/Miscellaneous/timerRed_32.dds"
+-- How often time alone can change the badge while the Journal is open: as often
+-- as the list redraws its countdowns (UI.lua).
+local BADGE_TICK_MS = 30 * 1000
+
 local available = false
+local hasBadge = false
 local view
+-- The leads the badge looks at, read when first needed; nil to read them again.
+local badgeLeads
 
 local function GetJournalInfo()
     local menu = MAIN_MENU_KEYBOARD
@@ -54,6 +64,11 @@ local function CreateScene(panel)
     scene:RegisterCallback("StateChange", function(_, newState)
         if newState == SCENE_SHOWING then
             view:Open()
+        elseif newState == SCENE_SHOWN then
+            -- The list has just read the leads again, so the badge does too.
+            -- Not before the scene is shown: until then the tab bar may have no
+            -- tab selected, and updating it would select the first one.
+            Journal.OnLeadsChanged()
         end
     end)
     return scene
@@ -78,6 +93,73 @@ local function InsertTab(menuBarIconData)
         end
     end
     table.insert(menuBarIconData, position, tab)
+    return tab
+end
+
+--------------------------------------------------------------------------------
+-- The badge: shown while a lead is in the reminders' very-soon band
+--------------------------------------------------------------------------------
+
+local function HasVerySoonLead()
+    local db = ACUR.db
+    badgeLeads = badgeLeads or ACUR.Model.BuildLeads()
+    return ACUR.Classify.HasVerySoonLeads(badgeLeads, GetTimeStamp(), db.urgentDays, db.soonDays)
+end
+
+-- The tab's `statusIcon`. The game calls it for every tab it adds or updates,
+-- so an error here would take the game's own Journal tabs down with this one.
+local function BadgeIcon()
+    if not ACUR.db.remindTabBadge then return nil end
+    local ok, verySoon = pcall(HasVerySoonLead)
+    return ok and verySoon and BADGE_ICON or nil
+end
+
+-- Redraws the tab bar if it is on screen. When it is not there is nothing to
+-- do: the game builds it anew, asking BadgeIcon, each time the Journal opens.
+function Journal.RefreshBadge()
+    if hasBadge and SCENE_MANAGER:IsSceneGroupShowing(SCENE_GROUP) then
+        MAIN_MENU_KEYBOARD:UpdateSceneGroupButtons(SCENE_GROUP)
+    end
+end
+
+function Journal.OnLeadsChanged()
+    badgeLeads = nil
+    Journal.RefreshBadge()
+end
+
+-- A lead crossed a threshold, or ran out. This looks at the leads as last read:
+-- read again, one that ran out but is still held would have 0 seconds left,
+-- like one that never expires. One no longer held is gone from the list too,
+-- should the game have sent no event for it.
+local function OnBadgeTick()
+    if not badgeLeads then return end
+    for _, entry in ipairs(badgeLeads) do
+        if not DoesAntiquityHaveLead(entry.antiquityId) then
+            ACUR.UI.Refresh()
+            Journal.OnLeadsChanged()
+            return
+        end
+    end
+    Journal.RefreshBadge()
+end
+
+-- Without what it needs from the game, the tab simply has no badge.
+local function AddBadge(menu, sceneGroup, tab)
+    if type(menu.UpdateSceneGroupButtons) ~= "function" or type(sceneGroup.RegisterCallback) ~= "function" then
+        return
+    end
+
+    local name = ACUR.name .. "Badge"
+    sceneGroup:RegisterCallback("StateChange", function(_, newState)
+        if newState == SCENE_GROUP_SHOWING then
+            EVENT_MANAGER:RegisterForUpdate(name, BADGE_TICK_MS, OnBadgeTick)
+        elseif newState == SCENE_GROUP_HIDDEN then
+            EVENT_MANAGER:UnregisterForUpdate(name)
+            badgeLeads = nil
+        end
+    end)
+    tab.statusIcon = BadgeIcon
+    hasBadge = true
 end
 
 function Journal.Initialize()
@@ -90,11 +172,12 @@ function Journal.Initialize()
 
     sceneGroup:AddScene(Journal.SCENE_NAME)
     menu:AddRawScene(Journal.SCENE_NAME, MENU_CATEGORY_JOURNAL, categoryInfo, SCENE_GROUP)
-    InsertTab(groupInfo.menuBarIconData)
+    local tab = InsertTab(groupInfo.menuBarIconData)
     -- The tab bar itself; AddSceneGroup gave it to the game's tabs only.
     scene:AddFragment(groupInfo.sceneGroupBarFragment)
 
     available = true
+    AddBadge(menu, sceneGroup, tab)
 end
 
 function Journal.IsAvailable()
